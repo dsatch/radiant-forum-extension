@@ -16,14 +16,14 @@
 <% end %>
 <% content_for :breadhead do %>
   <span class="breadhead">
-    <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+    <%= link_to forum_name, topics_path %>
     <%= t_html('reader_extension.separator') %>
     <%= yield :parent %>
   </span>
 <% end %>
 <% content_for :breadcrumbs do %>
   <p class="breadcrumbs">
-    <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+    <%= link_to forum_name, topics_path %>
     <%= t_html('reader_extension.separator') %>
     <%= yield :parent %>
     <%= t_html('reader_extension.separator') %>

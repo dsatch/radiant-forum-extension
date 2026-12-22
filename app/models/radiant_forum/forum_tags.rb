@@ -27,6 +27,7 @@ module RadiantForum
     desc %{
       Renders a standard list of recent topics.
       Pass a 'limit' parameter to set the length of the list: default is 10.
+      Topics that a signed-out visitor couldn't see are left out.
 
       <pre><code>
         <r:forum:topics:latest limit="5" />
@@ -39,7 +40,7 @@ module RadiantForum
       </code></pre>
     }
     tag "forum:topics:latest" do |tag|
-      items = each_topic(tag, Topic.latest(forum_limit(tag))) { tag.render("forum:topic:summary", tag.attr.except("limit")) }
+      items = each_topic(tag, public_topics.latest(forum_limit(tag))) { tag.render("forum:topic:summary", tag.attr.except("limit")) }
       "<ul>#{items.join}</ul>"
     end
 
@@ -48,9 +49,10 @@ module RadiantForum
       Supply a `limit` attribute to set the number of topics shown. The default is 10.
       Within the loop you can use all the usual r:forum:topic and r:forum:post tags.
       The post tags will refer to the latest reply (or to the first post if there are no replies).
+      Topics that a signed-out visitor couldn't see are left out.
     }
     tag "forum:topics:each" do |tag|
-      each_topic(tag, Topic.latest(forum_limit(tag))) { tag.expand }.join(" ")
+      each_topic(tag, public_topics.latest(forum_limit(tag))) { tag.expand }.join(" ")
     end
 
     tag "forum:topic" do |tag|
@@ -142,10 +144,11 @@ module RadiantForum
         all the usual radius tags for that page.
 
       Supply a `limit` attribute to set the number of posts shown. The default is 10.
+      Posts that a signed-out visitor couldn't see are left out.
     }
     tag "forum:posts:each" do |tag|
       page = tag.locals.page
-      Post.latest(forum_limit(tag)).map do |post|
+      latest_public_posts(forum_limit(tag)).map do |post|
         tag.locals.post = post
         tag.locals.topic = post.topic
         tag.locals.page = post.page || page
@@ -430,6 +433,21 @@ module RadiantForum
     def forum_routes = Engine.routes.url_helpers
     def forum_helpers = ActionController::Base.helpers
     def forum_limit(tag) = (tag.attr["limit"] || 10).to_i
+
+    # What the lists show: only what a signed-out visitor could see, as a
+    # page is the same for everyone.
+    def public_topics = Forum.public? ? Topic.visible_to(nil) : Topic.none
+
+    # A page's comments depend on the groups of the pages above it too, so
+    # they're checked one by one, a batch at a time.
+    def latest_public_posts(limit)
+      return [] unless limit.positive?
+
+      posts = Post.where(topic_id: public_topics.select(:id)).or(Post.where.not(page_id: nil)).latest(limit)
+      batches = (0..).lazy.map { |batch| posts.offset(batch * limit).to_a }.take_while(&:any?)
+      batches.flat_map(&:itself).select { |post| post.visible_to?(nil) && (post.page.nil? || post.page.published?) }.first(limit)
+    end
+
     def forum_date(time) = (I18n.l(time, format: :standard) if time)
     def author_name(reader) = ERB::Util.html_escape(reader&.name || I18n.t("forum_extension.reader_deleted"))
 

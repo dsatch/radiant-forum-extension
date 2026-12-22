@@ -1,4 +1,4 @@
-<% content_for :title, t('forum_extension.topics_heading') %>
+<% content_for :title, forum_name(t('forum_extension.topics_heading')) %>
 <% content_for :introduction do %>
   <p><%= t_html('forum_extension.topics_introduction') %></p>
 <% end %>
@@ -10,7 +10,7 @@
 <% content_for :feedurl, topics_path(format: :rss) %>
 <% content_for :feedlink, feed_link(topics_path(format: :rss)) %>
 <% content_for :breadcrumbs do %>
-  <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+  <%= link_to forum_name, topics_path %>
   <%= t_html('reader_extension.separator') %>
   <%= yield :title %>
 <% end %>

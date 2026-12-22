@@ -4,6 +4,7 @@ module RadiantForum
   # and their defaults stored once, by the migration.
   module Settings
     DEFINITIONS = {
+      "forum.name" => {},
       "forum.public?" => { default: true },
       "forum.cached?" => { default: true },
       "forum.cache_duration" => { default: 60, type: :integer, units: "minutes" },
@@ -23,7 +24,7 @@ module RadiantForum
     }.freeze
 
     # On the reader's settings page, in this order, as before.
-    SHOWN = %w[forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period forum.allow_page_comments?
+    SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period forum.allow_page_comments?
                forum.commentable_period forum.allow_attachments? forum.offer_rss? forum.attachment.content_types
                forum.attachment.max_size].freeze
 

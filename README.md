@@ -36,6 +36,7 @@ On the Readers settings page, except the last six.
 
 | Setting | Default | |
 | --- | --- | --- |
+| `forum.name` | | what the site calls its forum, in headings and links; blank for "Forum" |
 | `forum.public?` | true | off: only signed-in readers see any of it |
 | `forum.cached?` | true | lets browsers and proxies keep the pages, but only those the same for everyone |
 | `forum.layout` | | |
@@ -82,12 +83,11 @@ Different:
 
 - A topic must have a category, when there are any. Administrators can choose any of them.
 - Web pages and SVG files are downloaded, not shown. A file's type comes from the file, not from the browser.
+- `r:forum:topics:latest`, `r:forum:topics:each` and `r:forum:posts:each` list what a signed-out visitor can see.
 - The search form offers people with posts the visitor can see.
 - The script needs no jQuery. Forms open in place, but saving loads the page.
 
 Not kept: moderators, which had no table; emails about new posts, which were never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.
-
-`r:forum:topics:latest`, `r:forum:topics:each` and `r:forum:posts:each` list topics from every forum, private ones included, as before. Take care where you use them.
 
 ## Tests
 

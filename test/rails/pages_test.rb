@@ -17,6 +17,25 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_select "li.topic a.title", "older"
   end
 
+  test "the forum's name is the site's, when it's set" do
+    here = forum("Growing")
+    made = topic("older", forum: here)
+    addresses = ["/forum", "/forum/forums", "/forum/forums/#{here.id}", "/forum/topics/#{made.id}", "/forum/posts"]
+    addresses.each { |address| get(address); assert_no_match(/Trees &amp; Co/, response.body) }
+    parts = %w[header section_navigation breadcrumbs].map { %(<r:content part="#{_1}" />) }.join
+    Layout.create!(name: "Whole", content: "#{parts}<r:content />")
+    settings("forum.name" => "Trees & Co archives", "forum.layout" => "Whole")
+    addresses.each do |address|
+      get address
+      assert_select "a[href='/forum/topics']", "Trees & Co archives", address
+    end
+    get "/forum"
+    assert_select "h1", /Trees & Co archives/
+    settings("forum.name" => "")
+    get "/forum"
+    assert_select "h1", /Forum/
+  end
+
   test "empty lists" do
     { "/forum" => /No talk here yet/, "/forum/forums" => /No discussion categories/, "/forum/posts" => /forum is empty/ }.each do |address, words|
       get address

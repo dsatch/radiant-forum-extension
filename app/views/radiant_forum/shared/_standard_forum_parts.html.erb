@@ -1,6 +1,6 @@
 <%# The parts every forum page gives its layout, for its r:content tags. %>
 <% content_for :section_navigation do %>
-  <%= link_to t('forum_extension.navigation.forum'), topics_path, class: 'section' %>
+  <%= link_to forum_name(t('forum_extension.navigation.forum')), topics_path, class: 'section' %>
   <%= link_to t('forum_extension.navigation.forums'), forums_path if using_forums? %>
   <%= link_to t('forum_extension.navigation.search'), posts_path %>
   <%= link_to t('forum_extension.navigation.new_topic'), new_post_path if current_reader %>

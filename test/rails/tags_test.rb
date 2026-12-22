@@ -63,6 +63,26 @@ class TagsTest < ActionDispatch::IntegrationTest
     assert_equal "Commentable older", render(%(<r:forum:posts:each limit="2"><r:forum:post:name /></r:forum:posts:each>))
   end
 
+  test "lists leave out what a signed-out visitor couldn't see" do
+    members = group("Members")
+    topic("secret", "secret words", at: 1.minute.ago, forum: forum("Members only", groups: [members]))
+    restricted = page("Restricted", parent: @page)
+    restricted.groups = [members]
+    below = page("Below", parent: restricted)
+    draft = page("Draft", parent: @page, status_id: Status[:draft].id)
+    [restricted, below, draft].each { comment(_1, "secret comment") }
+    comment(@page, "open comment", at: 1.hour.ago)
+    @page.request = ActionDispatch::TestRequest.create
+    assert_equal "older sticky", render("<r:forum:topics:each><r:forum:topic:name /></r:forum:topics:each>")
+    assert_equal "older", render(%(<r:forum:topics:each limit="1"><r:forum:topic:name /></r:forum:topics:each>))
+    assert_no_match "secret", render("<r:forum:topics:latest />")
+    assert_equal ["Commentable older older sticky", "Commentable older", ""],
+                 [10, 2, 0].map { render(%(<r:forum:posts:each limit="#{_1}"><r:forum:post:name /></r:forum:posts:each>)) }
+    settings("forum.public?" => "false")
+    assert_equal ["", "", "<ul></ul>"], ["<r:forum:posts:each>x</r:forum:posts:each>", "<r:forum:topics:each>x</r:forum:topics:each>",
+                                         "<r:forum:topics:latest />"].map { render(_1) }
+  end
+
   test "comments" do
     assert_equal "none", render("<r:if_comments>some</r:if_comments><r:unless_comments>none</r:unless_comments>")
     assert_equal "No comments yet", render("<r:comments:summary />")

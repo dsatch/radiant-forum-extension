@@ -8,7 +8,7 @@
 <% end %>
 <% content_for :pagination, pagination_and_summary_for(@posts, t('forum_extension.post')) %>
 <% content_for :breadcrumbs do %>
-  <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+  <%= link_to forum_name, topics_path %>
   <%= t_html('reader_extension.separator') %>
   <%= yield :title %>
 <% end %>

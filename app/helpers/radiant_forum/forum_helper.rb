@@ -5,6 +5,10 @@ module RadiantForum
     # The categories are only worth mentioning when there's a choice.
     def using_forums? = (defined?(@using_forums) ? @using_forums : @using_forums = Forum.count > 1)
 
+    # What the site calls its forum: the forum.name setting, or else the
+    # wording for where it's shown.
+    def forum_name(wording = t("forum_extension.forum").titlecase) = Settings["forum.name"] || wording
+
     def feed_link(url)
       return unless Settings.on?("forum.offer_rss?")
 
