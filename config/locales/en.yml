@@ -11,6 +11,7 @@ en:
       radiant_forum/forum:
         name: Name
         description: Description
+        email_posts: Email new posts to these groups
       radiant_forum/post:
         body: Your message
         reader: Reader
@@ -103,6 +104,20 @@ en:
     edit_reply: Edit reply
     edit_topic: Edit topic
     edit_your_post: edit your post
+    email:
+      account_label: Email me new forum posts
+      admin_note: Everyone in the groups is emailed each new topic and reply, unless they've turned forum emails off. Without groups, nobody is.
+      are_off: You won't be emailed new forum posts.
+      are_on: You're emailed new posts in your groups' forum categories.
+      heading: Forum emails
+      new_reply: '%{name} replied to "%{topic}" in %{forum}:'
+      new_topic: '%{name} started "%{topic}" in %{forum}:'
+      no_sender: "No emails will be sent yet: there's no sender address in the Readers settings."
+      read: "Read it, or reply, on the website:"
+      stop: "To stop all forum emails:"
+      turn_off: Stop forum emails
+      turn_on: Start forum emails again
+      why: You're sent this because you're in a group that uses %{forum}.
     error:
       no_forum: Please choose a category for your topic.
     feed:

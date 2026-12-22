@@ -8,7 +8,7 @@ module RadiantForum
     SETS = { forum: :forums, topic: :topics, post: :posts }.freeze
 
     PARTS = {
-      forum: { form: %w[edit_name edit_description edit_group],
+      forum: { form: %w[edit_name edit_description edit_group edit_emails],
                head: %w[title_header description_header latest_header modify_header],
                body: %w[title_cell description_cell latest_cell modify_cell] },
       topic: { form: %w[edit_name edit_body],
@@ -25,7 +25,8 @@ module RadiantForum
       [:reader_configuration, :show, :settings, "radiant_forum/admin/reader_configuration/forum", { after: "administration" }],
       [:reader_configuration, :edit, :form, "radiant_forum/admin/reader_configuration/edit_forum", {}],
       [:account, :dashboard, :main, "radiant_forum/dashboard/posts", {}],
-      [:account, :show, :main, "radiant_forum/accounts/posts", {}]
+      [:account, :show, :main, "radiant_forum/accounts/posts", {}],
+      [:account, :edit, :form, "radiant_forum/accounts/edit_emails", { before: "buttons" }]
     ].freeze
 
     module_function

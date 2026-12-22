@@ -1,0 +1,9 @@
+<% content_for :title, t('forum_extension.email.heading') %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <p><%= t(@reader.forum_emails? ? 'forum_extension.email.are_on' : 'forum_extension.email.are_off') %></p>
+  <%= form_tag email_choice_path(@token) do %>
+    <%= hidden_field_tag :emails, @reader.forum_emails? ? 'off' : 'on', id: nil %>
+    <p class="buttons"><%= submit_tag t(@reader.forum_emails? ? 'forum_extension.email.turn_off' : 'forum_extension.email.turn_on'), name: nil %></p>
+  <% end %>
+</div>

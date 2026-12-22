@@ -37,7 +37,8 @@ module RadiantForum
     # - Pages can have comments (CommentablePage) and gain the tags.
     # - Readers have posts, and groups forums and topics.
     # - Signing in can lead to the forum (the reader.login_to setting).
-    # - Its settings and a reader's posts are on the reader's pages (Regions).
+    # - Its settings and a reader's posts are on the reader's pages (Regions),
+    #   and the account form has a tick for its emails.
     config.to_prepare do
       ::Page.include(CommentablePage) unless ::Page < CommentablePage
       ::Page.include(ForumTags) unless ::Page < ForumTags
@@ -47,6 +48,7 @@ module RadiantForum
       pages = RadiantReader::ApplicationController
       pages.prepend(LoginToForum) unless pages < LoginToForum
       pages.helper(ForumHelper)
+      RadiantReader::Accounts.add_form_fields("forum_emails")
       Settings.register
       Regions.install
     end

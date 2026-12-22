@@ -9,6 +9,7 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 - **Forums** (shown as categories) hold topics, and topics hold posts. Readers start topics and reply, and can change a post for a while after writing it (`forum.editable_period`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
+- **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Each email has a link that stops them, and there's a tick on the reader's account page. Nothing is sent for a forum without groups, for page comments, or to the membership manager's placeholder addresses.
 - **Page comments**: put `<r:comments:all />` in a layout. Each page's edit form has ticks for whether comments are shown, and whether they're closed.
 - **Radius tags** for topics, posts, comments and a group's forums are listed under Available Tags on the page form.
 - **The Forum tab** in the admin lists the topics, categories and posts, for administrators only.
@@ -23,6 +24,12 @@ It needs the [reader extension](https://github.com/dsatch/radiant-reader-extensi
 Then copy and run its migration. The server needs [libvips](https://www.libvips.org) for thumbnails. Files are kept by Active Storage, wherever the site's `config/storage.yml` says.
 
 The pages go in the Radiant layout named by `forum.layout`, or else `reader.layout`. The layout needs `<r:content />`, with `<r:forum_css />` and `<r:forum_js />` in its head. It can also show these parts, such as `<r:content part="sidebar" />`: `header`, `section_navigation`, `introduction`, `context`, `sidebar`, `search`, `latest`, `busiest`, `forums`, `newtopic`, `pagination`, `messages`, `first_post`, `reply_form`, `signals`, `controls`, `footer`, `feedlink` and `feedurl`.
+
+### Emails
+
+They come from `email.name` and `email.address`, on the Readers settings page, and nothing is sent until there's an address. Links use the `site.host` setting, or else the address the post was written at.
+
+They're sent by Active Job, so a writer isn't kept waiting. Rails' own default queue works, but forgets what it hasn't sent when the site restarts. For a live site, use one that remembers, such as Solid Queue.
 
 ### The editor
 
@@ -87,7 +94,7 @@ Different:
 - The search form offers people with posts the visitor can see.
 - The script needs no jQuery. Forms open in place, but saving loads the page.
 
-Not kept: moderators, which had no table; emails about new posts, which were never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.
+Not kept: moderators, which had no table; the old email about new posts, which was never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.
 
 ## Tests
 

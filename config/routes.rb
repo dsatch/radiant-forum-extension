@@ -16,6 +16,9 @@ RadiantForum::Engine.routes.draw do
       get :remove, on: :member
     end
     resources :post_attachments, only: :show
+    # Turning forum emails off, from a link in one.
+    get "emails/:token", to: "email_choices#show", as: :email_choice, format: false
+    post "emails/:token", to: "email_choices#update", format: false
   end
 
   get "#{prefix}(.:format)", to: "topics#index", as: :forum_home

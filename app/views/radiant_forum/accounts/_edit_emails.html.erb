@@ -1,0 +1,8 @@
+<% reader = @reader %>
+<% if reader&.persisted? && RadiantForum::PostEmails.offered_to?(reader) %>
+  <p>
+    <%= hidden_field_tag 'reader[forum_emails]', '0', id: nil %>
+    <%= check_box_tag 'reader[forum_emails]', '1', reader.forum_emails?, id: 'reader_forum_emails' %>
+    <%= label_tag 'reader_forum_emails', t('forum_extension.email.account_label'), class: 'optional' %>
+  </p>
+<% end %>

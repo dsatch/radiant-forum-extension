@@ -18,6 +18,18 @@
       <% form.edit_group do %>
         <%= render partial: 'radiant_reader/admin/groups/edit_access', locals: { groupee: @forum } %>
       <% end %>
+      <% form.edit_emails do %>
+        <p>
+          <%= f.check_box :email_posts %>
+          <%= f.label :email_posts, class: 'checkbox' %>
+          <br>
+          <small><%= t('forum_extension.email.admin_note') %></small>
+          <% unless RadiantForum::PostEmails.sender %>
+            <br>
+            <small class="warning"><%= t('forum_extension.email.no_sender') %></small>
+          <% end %>
+        </p>
+      <% end %>
     <% end %>
   </div>
   <% render_region :form_bottom do |form_bottom| %>

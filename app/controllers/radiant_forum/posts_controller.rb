@@ -46,7 +46,7 @@ module RadiantForum
       @post.assign_attributes(written)
       start_topic(@post) if @post.topic&.new_record?
       attach_files
-      save_or(:new)
+      save_or(:new) { PostEmails.queue(@post, PostEmails.website(request)) }
     end
 
     def edit
@@ -169,6 +169,7 @@ module RadiantForum
       saved = !@no_forum && Post.transaction { @post.save && (@post.topic.nil? || @post.topic.save || raise(ActiveRecord::Rollback)) }
       if saved
         clear_page_cache
+        yield if block_given?
         return redirect_to(PostAddress.path(@post), status: :see_other)
       end
 
