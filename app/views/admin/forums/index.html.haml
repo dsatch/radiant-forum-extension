@@ -38,11 +38,11 @@
                       - if topic.replied_by
                         = t('forum_extension.new_reply_to')
                         = link_to_topic(topic, :class => 'topic')
-                        = t('forum_extension.from_reader', :name => topic.replied_by.name)
+                        = t('forum_extension.from_reader', :name => h(topic.replied_by.name))
                       - else 
                         = t('forum_extension.new_topic')
                         = link_to_topic(topic, :class => 'topic')
-                        = t('forum_extension.from_reader', :name => topic.reader.name)
+                        = t('forum_extension.from_reader', :name => h(topic.reader.name))
 
             - tbody.modify_cell do
               %td.actions

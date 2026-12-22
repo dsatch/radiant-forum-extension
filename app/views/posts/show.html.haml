@@ -20,9 +20,9 @@
   -if @post.page
     = t('forum_extension.comment_on') + @post.page.title
   - elsif @post.first?
-    = @post.topic.name
+    = h @post.topic.name
   - else
-    = t('forum_extension.reply_to') + @post.topic.name
+    = t('forum_extension.reply_to') + h(@post.topic.name)
 
 - content_for :sidebar do
   = render :partial => 'topics/latest'

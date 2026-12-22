@@ -7,7 +7,7 @@
       %br
       %span.context
         = t('forum_extension.started_by')
-        = link_to(topic.reader.name, reader_url(topic.reader)) + ', '
+        = link_to(h(topic.reader.name), reader_url(topic.reader)) + ', '
         = t('forum_extension.now_has')
         = topic.posts.count
         = t('forum_extension.posts') + '.'

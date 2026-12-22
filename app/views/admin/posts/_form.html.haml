@@ -10,7 +10,7 @@
         %p.title
           %label
             = t('forum_extension.topic_name') + ":"
-          = @post.topic.name if @post.topic
+          = h(@post.topic.name) if @post.topic
         %p.reader
           =f.label 'Reader'
           =f.collection_select :reader_id, Reader.all, :id, :name
@@ -32,7 +32,7 @@
                   - if attachment.image?
                     = link_to image_tag(post_attachment_url(attachment.id, :size => :thumbnail)), post_attachment_url(attachment.id), :class => 'thumbnail', :rel => post_attachment_url(attachment.id, :size => :original)
                   - else
-                    = link_to attachment.filename, post_attachment_url(attachment.id), :class => "attachment #{attachment.extension}", :rel => post_attachment_url(attachment.id, :size => :original)
+                    = link_to h(attachment.filename), post_attachment_url(attachment.id), :class => "attachment #{attachment.extension}", :rel => post_attachment_url(attachment.id, :size => :original)
                   %br
                   = af.check_box :_destroy, :class => 'checkbox'
                   Check to remove this file if you want to replace it with another

@@ -2,11 +2,11 @@
 .post_removal
   %p.warning
     - if post.comment?
-      = t('forum_extension.confirm_removal_of_comment', :author => post.reader.name)
+      = t('forum_extension.confirm_removal_of_comment', :author => h(post.reader.name))
     - elsif post.first?
-      = t('forum_extension.confirm_removal_of_topic', :author => post.reader.name)
+      = t('forum_extension.confirm_removal_of_topic', :author => h(post.reader.name))
     - else
-      = t('forum_extension.confirm_removal_of_post', :author => post.reader.name)
+      = t('forum_extension.confirm_removal_of_post', :author => h(post.reader.name))
   %p.buttons
     - form_for post, :html => {:method => 'delete', :class => 'friendly'} do |f|
       = f.submit t('forum_extension.definitely_remove_post')

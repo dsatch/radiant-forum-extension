@@ -9,5 +9,5 @@
       %ul.attachments
         - post.attachments.non_images.each do |att|
           %li
-            = link_to att.filename, post_attachment_url(att), :class => "attachment #{att.extension}"
+            = link_to h(att.filename), post_attachment_url(att), :class => "attachment #{att.extension}"
 
