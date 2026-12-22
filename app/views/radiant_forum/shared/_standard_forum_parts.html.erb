@@ -1,0 +1,51 @@
+<%# The parts every forum page gives its layout, for its r:content tags. %>
+<% content_for :section_navigation do %>
+  <%= link_to t('forum_extension.navigation.forum'), topics_path, class: 'section' %>
+  <%= link_to t('forum_extension.navigation.forums'), forums_path if using_forums? %>
+  <%= link_to t('forum_extension.navigation.search'), posts_path %>
+  <%= link_to t('forum_extension.navigation.new_topic'), new_post_path if current_reader %>
+  <% if (help = RadiantForum::Settings['forum.help_url']) %>
+    <%= link_to t('forum_extension.navigation.forum_help'), help %>
+  <% end %>
+<% end %>
+<% content_for :header do %>
+  <div class="header">
+    <%= yield :person %>
+    <h1 class="title">
+      <%= yield :breadhead %>
+      <%= yield :title %>
+    </h1>
+  </div>
+<% end %>
+<% content_for :controls do %>
+  <%= render 'radiant_reader/accounts/controls' %>
+<% end %>
+<% content_for :footer do %>
+  <div class="footer">
+    <%= yield :controls %>
+  </div>
+<% end %>
+<% content_for :signals do %>
+  <%= render 'radiant_reader/accounts/flasher' %>
+<% end %>
+<% content_for :search do %>
+  <%= render 'radiant_forum/posts/search_form', minimal: true %>
+<% end %>
+<% content_for :latest do %>
+  <%= render 'radiant_forum/topics/latest' %>
+<% end %>
+<% content_for :busiest do %>
+  <%= render 'radiant_forum/topics/busiest' %>
+<% end %>
+<% content_for :forums do %>
+  <%= render 'radiant_forum/forums/latest' %>
+<% end %>
+<% content_for :newtopic do %>
+  <div class="newmessage">
+    <% if using_forums? && @forum %>
+      <%= link_to t_html('forum_extension.new_topic_here'), new_post_path(forum_id: @forum.id), class: 'post' %>
+    <% else %>
+      <%= link_to t('forum_extension.new_topic'), new_post_path, class: 'post' %>
+    <% end %>
+  </div>
+<% end %>

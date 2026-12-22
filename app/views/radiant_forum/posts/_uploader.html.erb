@@ -1,0 +1,30 @@
+<% if RadiantForum::Settings.on?('forum.allow_attachments?') %>
+  <% attachments = post.attachments.to_a.select(&:persisted?) %>
+  <div class="upload_stack">
+    <% if attachments.any? %>
+      <h4><%= t('forum_extension.attached') + ':' %></h4>
+      <ul class="attachments">
+        <% attachments.each do |attachment| %>
+          <li>
+            <% if attachment.image? %>
+              <%= link_to image_tag(attachment_path(attachment, size: 'thumbnail'), alt: attachment.basename), attachment_path(attachment), class: 'thumbnail' %>
+            <% else %>
+              <%= link_to attachment.filename, attachment_path(attachment), class: "attachment #{attachment.extension}" %>
+            <% end %>
+            <button type="button" class="insert" hidden data-insert-into="<%= textarea %>" data-html="<%= attachment_html(attachment).to_str %>"><%= t('forum_extension.insert_attachment') %></button>
+            <label>
+              <%= check_box_tag 'post[remove_attachments][]', attachment.id, attachment.marked_for_destruction?, id: nil, class: 'checkbox' %>
+              <%= t('forum_extension.remove_attachment') %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <p class="selector">
+      <label><%= t('forum_extension.attach_files') %>
+        <%= file_field_tag 'post[files][]', multiple: true, id: nil, class: 'filefield', accept: RadiantForum::PostAttachment.content_types.join(',').presence %></label>
+      <br>
+      <span class="formnote"><%= t('forum_extension.insert_after_saving') %></span>
+    </p>
+  </div>
+<% end %>

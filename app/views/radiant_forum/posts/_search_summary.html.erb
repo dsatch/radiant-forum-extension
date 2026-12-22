@@ -1,0 +1,15 @@
+<% if searching? %>
+  <%= t('forum_extension.topics_and_posts') %>
+  <% if @forum %>
+    <%= t('forum_extension.in') %> <%= link_to @forum.name, forum_path(@forum) %>
+  <% end %>
+  <% if @term.present? %>
+    <%= t('forum_extension.containing') %> <strong><%= @term %></strong>
+  <% end %>
+  <% if @reader %>
+    <%= t('forum_extension.posted_by') %> <%= reader_or_link_to_reader(@reader) %>
+  <% end %>
+  <% if @topic %>
+    <%= t('forum_extension.in_topic') %> <%= link_to_topic(@topic) %>
+  <% end %>
+<% end %>

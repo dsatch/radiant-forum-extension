@@ -1,0 +1,9 @@
+<%= render layout: 'radiant_forum/admin/shared/remove', locals: { kind: 'forum', url: admin_forum_path(@forum), cancel: admin_forums_path } do %>
+  <%= t('forum_extension.remove.forum_warning', name: @forum.name) %>
+  <% topics = @forum.topics.count %>
+  <% if topics.positive? %>
+    <strong class="warning"><%= t('forum_extension.remove.forum_contents', topics: topics, posts: RadiantForum::Post.in_forum(@forum).count) %></strong>
+  <% else %>
+    <%= t('forum_extension.remove.forum_empty') %>
+  <% end %>
+<% end %>

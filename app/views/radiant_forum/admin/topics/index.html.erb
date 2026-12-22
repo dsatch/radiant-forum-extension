@@ -1,0 +1,64 @@
+<% include_stylesheet 'admin/forum' %>
+<%= render_region :top %>
+
+<div class="outset" id="topics_table">
+  <table class="index" id="topics">
+    <thead>
+      <tr>
+        <% render_region :thead do |thead| %>
+          <% thead.title_header do %>
+            <th class="topic"><%= t('forum_extension.topic').titlecase %></th>
+          <% end %>
+          <% thead.date_header do %>
+            <th class="date"></th>
+          <% end %>
+          <% thead.author_header do %>
+            <th class="author"><%= t('forum_extension.author').titlecase %></th>
+          <% end %>
+          <% thead.body_header do %>
+            <th class="body"><%= t('forum_extension.body').titlecase %></th>
+          <% end %>
+          <% thead.modify_header do %>
+            <th class="action"></th>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @topics.each do |topic| %>
+        <% post = topic.first_post %>
+        <tr>
+          <% render_region :tbody, locals: { topic: topic } do |tbody| %>
+            <% tbody.title_cell do %>
+              <td class="name"><%= link_to topic.name, edit_admin_topic_path(topic) %></td>
+            <% end %>
+            <% tbody.date_cell do %>
+              <td class="topic_date"><%= friendly_date(topic.created_at) %></td>
+            <% end %>
+            <% tbody.author_cell do %>
+              <td class="topic_author">
+                <% if post&.reader %>
+                  <%= link_to post.reader.name, edit_admin_reader_path(post.reader) %>
+                <% else %>
+                  <span class="deleted"><%= t('forum_extension.reader_deleted') %></span>
+                <% end %>
+              </td>
+            <% end %>
+            <% tbody.body_cell do %>
+              <td class="topic_body"><%= post&.excerpt(12) %></td>
+            <% end %>
+            <% tbody.modify_cell do %>
+              <td class="actions"><%= link_to image('minus') + ' ' + t('remove'), remove_admin_topic_path(topic), class: 'action' %></td>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<% render_region :bottom do |bottom| %>
+  <% bottom.buttons do %>
+    <div id="actions"><%= pagination_for @topics %></div>
+  <% end %>
+<% end %>

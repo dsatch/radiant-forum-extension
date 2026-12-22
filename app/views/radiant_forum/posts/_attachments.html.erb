@@ -1,0 +1,18 @@
+<% attachments = post.attachments.to_a.select(&:persisted?) %>
+<% if RadiantForum::Settings.on?('forum.allow_attachments?') && attachments.any? %>
+  <% images, others = attachments.partition(&:image?) %>
+  <div class="post_attachments">
+    <h4><%= t('forum_extension.attached') + ':' %></h4>
+    <% images.each do |attachment| %>
+      <%= link_to image_tag(attachment_path(attachment, size: 'thumbnail'), alt: attachment.basename), zoom_path(attachment),
+                  class: 'thumbnail', rel: attachment_path(attachment) %>
+    <% end %>
+    <% if others.any? %>
+      <ul class="attachments">
+        <% others.each do |attachment| %>
+          <li><%= link_to attachment.filename, attachment_path(attachment), class: "attachment #{attachment.extension}" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+<% end %>

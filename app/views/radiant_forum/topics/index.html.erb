@@ -1,0 +1,30 @@
+<% content_for :title, t('forum_extension.topics_heading') %>
+<% content_for :introduction do %>
+  <p><%= t_html('forum_extension.topics_introduction') %></p>
+<% end %>
+<% content_for :sidebar do %>
+  <%= render 'radiant_forum/forums/latest' %>
+  <%= render 'radiant_forum/topics/busiest' %>
+<% end %>
+<% content_for :pagination, pagination_and_summary_for(@topics, t('forum_extension.topics')) %>
+<% content_for :feedurl, topics_path(format: :rss) %>
+<% content_for :feedlink, feed_link(topics_path(format: :rss)) %>
+<% content_for :breadcrumbs do %>
+  <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+  <%= t_html('reader_extension.separator') %>
+  <%= yield :title %>
+<% end %>
+<% content_for :messages do %>
+  <% if @topics.empty? %>
+    <p><%= t('forum_extension.no_topics') %></p>
+  <% else %>
+    <%= render partial: 'radiant_forum/topics/topic', collection: @topics, as: :topic %>
+  <% end %>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <%= yield :pagination if @topics.previous_page %>
+  <%= yield :messages %>
+  <%= yield :pagination if @topics.next_page %>
+  <%= yield :newtopic %>
+</div>

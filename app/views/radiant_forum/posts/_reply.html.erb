@@ -1,0 +1,13 @@
+<%# The form to answer a topic or comment on a page. %>
+<div class="post replyform">
+  <div class="wrapper">
+    <div class="post_header">
+      <h2 class="person"><%= heading %></h2>
+      <p class="context">
+        <%= t('forum_extension.if_you_not', name: current_reader.name) %>
+        <%= link_to t('reader_extension.log_out'), radiant_reader.reader_logout_path %>.
+      </p>
+    </div>
+    <%= render 'radiant_forum/posts/form', post: post, inline: local_assigns[:inline] %>
+  </div>
+</div>

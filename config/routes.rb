@@ -1,19 +1,23 @@
-forum_prefix = Radiant.config['forum.path'] || "forum"
+# The forum's pages, at the old addresses. The folder is the forum.path
+# setting, read when the routes load.
+RadiantForum::Engine.routes.draw do
+  prefix = RadiantReader::Engine.path_setting("forum.path", "forum")
 
-ActionController::Routing::Routes.draw do |map|
-  map.with_options :path_prefix => forum_prefix do |forum|
-    forum.resources :forums, :only => [:index, :show], :has_many => [:topics]
-    forum.resources :topics, :only => [:index, :show], :has_many => [:posts]
-    forum.resources :posts, :member => { :remove => :get }
-    forum.resources :post_attachments, :only => [:show]
+  scope prefix do
+    # A topic is started by writing its first post.
+    get "forums/:forum_id/topics/new", to: "posts#new", as: :new_forum_topic
+    resources :forums, only: %i[index show] do
+      resources :topics, only: %i[index show]
+    end
+    resources :topics, only: %i[index show] do
+      resources :posts, only: %i[index show new create edit update destroy]
+    end
+    resources :posts do
+      get :remove, on: :member
+    end
+    resources :post_attachments, only: :show
   end
-  
-  map.namespace :admin, :member => { :remove => :get }, :path_prefix => 'admin/forum' do |admin|
-    admin.resources :forums
-    admin.resources :topics
-    admin.resources :posts
-  end
-  
-  map.forum_home "#{forum_prefix}.:format", :controller => 'topics', :action => 'index'
-  map.add_comment "/pages/:page_id/posts/new.:format", :controller => 'posts', :action => 'new'
+
+  get "#{prefix}(.:format)", to: "topics#index", as: :forum_home
+  get "pages/:page_id/posts/new(.:format)", to: "posts#new", as: :add_comment
 end

@@ -1,0 +1,16 @@
+<li class="topic">
+  <% last = topic.posts.last %>
+  <%= last ? link_to_post(last, class: 'title') : link_to_topic(topic, class: 'title') %>
+  <br>
+  <span class="context">
+    <% if topic.has_replies? %>
+      <%= t('forum_extension.new_reply_from') %>
+      <%= reader_or_link_to_reader(topic.replied_by) %>
+      <%= friendly_date(topic.replied_at) %>
+    <% else %>
+      <%= t('forum_extension.started_by') %>
+      <%= reader_or_link_to_reader(topic.reader) %>
+      <%= friendly_date(topic.created_at) %>
+    <% end %>
+  </span>
+</li>

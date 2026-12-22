@@ -1,0 +1,44 @@
+<% content_for :title, @topic.name %>
+<% first = @topic.first_post %>
+<% content_for :context do %>
+  <%= render 'radiant_forum/topics/context', topic: @topic, post: first %>
+<% end %>
+<% content_for :first_post do %>
+  <%= render 'radiant_forum/posts/post', post: first, headless: true, with_context: true if first %>
+<% end %>
+<% content_for :sidebar do %>
+  <%= render 'radiant_forum/topics/latest' %>
+<% end %>
+<% content_for :feedurl, topic_path(@topic, format: :rss) %>
+<% content_for :feedlink, feed_link(topic_path(@topic, format: :rss)) %>
+<% content_for :parent do %>
+  <%= link_to @topic.forum.name + ':', forum_path(@topic.forum) if @topic.forum %>
+<% end %>
+<% content_for :breadhead do %>
+  <span class="breadhead">
+    <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+    <%= t_html('reader_extension.separator') %>
+    <%= yield :parent %>
+  </span>
+<% end %>
+<% content_for :breadcrumbs do %>
+  <p class="breadcrumbs">
+    <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+    <%= t_html('reader_extension.separator') %>
+    <%= yield :parent %>
+    <%= t_html('reader_extension.separator') %>
+    <%= yield :title %>
+  </p>
+<% end %>
+<% content_for :messages do %>
+  <%= render partial: 'radiant_forum/posts/post', collection: @posts, as: :post %>
+<% end %>
+<% content_for :reply_form do %>
+  <%= render 'radiant_forum/topics/reply', topic: @topic %>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <%= yield :first_post %>
+  <%= yield :reply_form %>
+  <%= yield :messages %>
+</div>

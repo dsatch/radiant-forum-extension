@@ -1,0 +1,27 @@
+<% minimal = local_assigns.fetch(:minimal, false) %>
+<form class="friendly forum_search" action="<%= posts_path %>" method="get">
+  <% unless minimal %>
+    <h2><%= t('forum_extension.search_header') %></h2>
+  <% end %>
+  <p>
+    <label><%= t(minimal ? 'forum_extension.search_form.minimal_query_label' : 'forum_extension.search_form.query_label') %>
+      <%= search_field_tag :q, @term, id: nil, placeholder: t('forum_extension.search'), class: 'standard search' %></label>
+  </p>
+  <% unless minimal %>
+    <% if using_forums? %>
+      <p>
+        <label><%= t('forum_extension.search_form.forum_label') %>
+          <%= select_tag :forum_id, options_from_collection_for_select(RadiantForum::Forum.visible_to(current_reader).by_name, :id, :name, @forum&.id),
+                         include_blank: t('forum_extension.anywhere'), id: nil %></label>
+      </p>
+    <% end %>
+    <%# Only people with posts the visitor can see. %>
+    <% if RadiantForum::Settings.on?('forum.allow_search_by_reader?') %>
+      <p>
+        <label><%= t('forum_extension.search_form.person_label') %>
+          <%= select_tag :reader_id, options_for_select(posting_readers, @reader&.id), include_blank: t('forum_extension.anyone'), id: nil %></label>
+      </p>
+    <% end %>
+  <% end %>
+  <p class="buttons"><input type="submit" value="<%= t('forum_extension.search') %>"></p>
+</form>

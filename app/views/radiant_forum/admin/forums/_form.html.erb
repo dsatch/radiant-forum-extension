@@ -1,0 +1,28 @@
+<%= form_for [:admin, @forum] do |f| %>
+  <%= f.hidden_field :lock_version %>
+  <%= render_region :form_top %>
+  <div class="form-area">
+    <% render_region :form do |form| %>
+      <% form.edit_name do %>
+        <p class="title">
+          <%= f.label :name %>
+          <%= f.text_field :name, class: 'textbox', maxlength: 100 %>
+        </p>
+      <% end %>
+      <% form.edit_description do %>
+        <p class="content">
+          <%= f.label :description %>
+          <%= f.text_area :description, class: 'textarea', style: 'width: 100%' %>
+        </p>
+      <% end %>
+      <% form.edit_group do %>
+        <%= render partial: 'radiant_reader/admin/groups/edit_access', locals: { groupee: @forum } %>
+      <% end %>
+    <% end %>
+  </div>
+  <% render_region :form_bottom do |form_bottom| %>
+    <% form_bottom.edit_buttons do %>
+      <%= render 'radiant_forum/admin/shared/buttons', model: @forum, cancel: admin_forums_path %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,64 @@
+<% include_stylesheet 'admin/forum' %>
+<%= render_region :top %>
+
+<div class="outset" id="forums_table">
+  <table class="index" id="forums">
+    <thead>
+      <tr>
+        <% render_region :thead do |thead| %>
+          <% thead.title_header do %>
+            <th class="forum"><%= t('forum_extension.forum').titlecase %></th>
+          <% end %>
+          <% thead.description_header do %>
+            <th class="description"><%= t('forum_extension.description').titlecase %></th>
+          <% end %>
+          <% thead.latest_header do %>
+            <th class="forum_latest"><%= t('forum_extension.latest_activity').titlecase %></th>
+          <% end %>
+          <% thead.modify_header do %>
+            <th class="action"></th>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @forums.each do |forum| %>
+        <tr>
+          <% render_region :tbody, locals: { forum: forum } do |tbody| %>
+            <% tbody.title_cell do %>
+              <td class="name"><%= link_to forum.name, edit_admin_forum_path(forum) %></td>
+            <% end %>
+            <% tbody.description_cell do %>
+              <td class="forum_description"><%= forum_description(forum) %></td>
+            <% end %>
+            <% tbody.latest_cell do %>
+              <td class="forum_latest">
+                <% if (topic = forum.topics.bydate.first) %>
+                  <% replied = topic.has_replies? %>
+                  <%= "#{friendly_date(topic.replied_at)}:" if topic.replied_at %>
+                  <%= t(replied ? 'forum_extension.new_reply_to' : 'forum_extension.new_topic_started') %>
+                  <%= link_to_topic(topic, class: 'topic') %>
+                  <%= t('forum_extension.from_reader', name: reader_name(replied ? topic.replied_by : topic.reader)) %>
+                <% end %>
+              </td>
+            <% end %>
+            <% tbody.modify_cell do %>
+              <td class="actions"><%= link_to image('minus') + ' ' + t('remove'), remove_admin_forum_path(forum), class: 'action' %></td>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<% render_region :bottom do |bottom| %>
+  <% bottom.buttons do %>
+    <div id="actions">
+      <%= pagination_for @forums %>
+      <ul>
+        <li><%= link_to image('plus') + ' ' + t('forum_extension.new_forum'), new_admin_forum_path %></li>
+      </ul>
+    </div>
+  <% end %>
+<% end %>

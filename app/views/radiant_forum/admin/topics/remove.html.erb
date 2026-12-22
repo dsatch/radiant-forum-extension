@@ -1,0 +1,3 @@
+<%= render layout: 'radiant_forum/admin/shared/remove', locals: { kind: 'topic', url: admin_topic_path(@topic), cancel: admin_topics_path } do %>
+  <%= t('forum_extension.remove.topic_warning', name: @topic.name) %>
+<% end %>

@@ -1,0 +1,92 @@
+/* The forum's pages, linked by r:forum_css. Converted by hand from the old
+   forum.sass, as the reader extension's reader.css was (which says what
+   its colours and mixins became). Not kept: rules for what the forum no
+   longer has, such as the old upload list. Override it selectively in
+   your own stylesheet rather than replacing it. */
+
+div.header { margin: 2em 0 1em 0; }
+div.header h1.title { font-size: 275%; line-height: 1; margin: 0; }
+div.header h1.title span.breadhead { display: block; font-size: 40%; line-height: 0.6; }
+div.header p.context { margin: 0; }
+
+div.forum { clear: left; }
+div.forum h2 { line-height: 1; margin: 0; font-size: 200%; }
+div.forum div.forum div.forum_wrapper { margin: 2em 0; }
+
+div.post { clear: left; margin: 1em 0 2em 0; }
+div.post.waiting { color: #8c8d8e; }
+div.post div.post_header h2.reply a { color: #8c8d8e; }
+div.post div.post_header a:hover, div.post div.post_header h2.reply a:hover { color: #d1005d; }
+div.post div.post_body { position: relative; }
+div.post div.post_body p { margin-top: 0.25em; }
+div.post div.post_body blockquote { color: #8c8d8e; border-left: 5px solid #cacac8; margin: 0; padding-left: 20px; }
+div.post div.post_attachments { font-family: helvetica, arial, sans-serif; font-weight: normal; font-size: 80%; }
+div.post p.replies { clear: left; font-family: helvetica, arial, sans-serif; font-weight: normal; font-size: 80%; margin-top: 0; color: #bdbdbd; }
+div.post p.replies a { color: #afafaf; }
+div.remote_form { margin: 0; }
+div.post_removal p { margin: 0; }
+div.post_removal p.warning { font-family: helvetica, arial, sans-serif; font-weight: bold; color: red; }
+
+/* What the editor makes: images to a side or in the middle, with their
+   captions, and tables. */
+div.post_body::after { content: ""; display: block; clear: both; }
+div.post_body img { max-width: 100%; height: auto; }
+div.post_body figure { margin: 1em 0; }
+div.post_body figure img { display: block; }
+div.post_body figcaption { font-size: 80%; color: #8c8d8e; }
+div.post_body .image-align-left { float: left; margin: 0 1em 1em 0; }
+div.post_body .image-align-right { float: right; margin: 0 0 1em 1em; }
+div.post_body figure.image-align-center { display: table; margin-left: auto; margin-right: auto; }
+div.post_body table { border-collapse: collapse; }
+div.post_body td, div.post_body th { border: 1px solid #d6d6d4; padding: 3px 6px; vertical-align: top; }
+
+div.forum p.context { font-family: helvetica, arial, sans-serif; font-weight: normal; font-size: 80%; line-height: 1.2; margin: 5px 0 10px 0; }
+
+a.edit_post, a.delete_post { color: white; padding: 1px 3px; border-radius: 3px; font-size: 75%; opacity: 0.2; }
+a.edit_post:hover, a.delete_post:hover, a.edit_post:focus, a.delete_post:focus { opacity: 1; color: white !important; box-shadow: 0 0 5px #333333; }
+a.edit_post { background-color: green; }
+a.delete_post { background-color: red; }
+
+div.upload_stack, div.post_attachments { margin: 0 0 30px 0; }
+div.upload_stack h4, div.post_attachments h4 { font-family: helvetica, arial, sans-serif; font-weight: bold; margin: 0; color: #8c8d8e; }
+div.upload_stack ul, div.post_attachments ul { margin: 0; list-style: none; padding: 0; }
+div.upload_stack li, div.post_attachments li { clear: none; margin: 0; }
+div.upload_stack a.attachment, div.post_attachments a.attachment { background: url(furniture/attachment_link.png) no-repeat 0 2px; padding-left: 18px; }
+div.upload_stack a.attachment:hover, div.post_attachments a.attachment:hover { background-image: url(furniture/attachment_over.png); }
+a.thumbnail { display: inline-block; margin: 8px 8px 4px 0; }
+a.thumbnail img { border: 4px solid white; box-shadow: 0 0 5px #333333; }
+div.upload_stack ul li a { color: #4d4e53; }
+div.upload_stack ul li label { display: inline; }
+
+dialog.forum_gallery { padding: 20px; border: 0; background: white; box-shadow: 0 0 5px #333333; cursor: pointer; max-width: 95vw; max-height: 95vh; }
+dialog.forum_gallery img { display: block; max-width: calc(95vw - 40px); max-height: calc(95vh - 40px); }
+dialog.forum_gallery::backdrop { background: rgb(0 0 0 / 50%); }
+
+form.forum_search { margin: 40px 0 0 0; }
+form.forum_search h2, form.forum_search p { margin: 0; }
+form.forum_search input.standard { width: 80%; }
+
+a.post { font-size: 140%; padding-left: 20px; background: url(furniture/post.png) no-repeat scroll 0 0; }
+a.post:hover { color: #d1005d; background-position: 0 -28px; }
+a.rssfeed { display: inline; margin: 0; padding: 0; width: 14px; }
+
+.context { font-family: helvetica, arial, sans-serif; font-weight: normal; font-size: 80%; line-height: 1.2; color: #afafaf; }
+p.waiting, span.waiting, a.waiting { color: #8c8d8e; padding-left: 18px; background: transparent url(furniture/wait_16_grey.gif) no-repeat left top; }
+span.formnote, span.excerpt { font-family: helvetica, arial, sans-serif; font-weight: normal; font-size: 80%; }
+span.excerpt { line-height: 1.2; }
+
+/* The smilies typed as :) and so on, from one picture. */
+img.smiley { margin: 3px 3px 0 3px; }
+img.emoticon { overflow: hidden; width: 16px; height: 16px; margin: 0; padding: 0; border: 0; background: transparent url(furniture/emoticons.png) no-repeat 0 0; }
+img.emoticon.happy { background-position: 0 0; }
+img.emoticon.neutral { background-position: -16px 0; }
+img.emoticon.sad { background-position: -32px 0; }
+img.emoticon.grin { background-position: -48px 0; }
+img.emoticon.surprised { background-position: -64px 0; }
+img.emoticon.wink { background-position: -80px 0; }
+img.emoticon.devil { background-position: -96px 0; }
+img.emoticon.tongue { background-position: -112px 0; }
+img.emoticon.lol { background-position: -128px 0; }
+img.emoticon.mad { background-position: -144px 0; }
+img.emoticon.shocked { background-position: -160px 0; }
+img.emoticon.cool { background-position: -176px 0; }

@@ -1,0 +1,34 @@
+<%= form_for [:admin, @topic] do |f| %>
+  <% post = @topic.first_post %>
+  <%= render_region :form_top %>
+  <div class="form-area">
+    <% render_region :form do |form| %>
+      <% form.edit_name do %>
+        <p class="title">
+          <%= f.label :name, t('forum_extension.topic_name') %>
+          <%= f.text_field :name, class: 'textbox', maxlength: 255 %>
+        </p>
+      <% end %>
+      <% form.edit_body do %>
+        <p class="quiet">
+          <%= f.check_box :sticky %>
+          <%= f.label :sticky, class: 'checkbox' %>
+          <%= f.check_box :locked %>
+          <%= f.label :locked, class: 'checkbox' %>
+        </p>
+        <% if post %>
+          <p class="body">
+            <%= label_tag :topic_body, t('forum_extension.topic_body') %>
+            <%= text_area_tag 'topic[body]', post.body, id: 'topic_body', rows: 16, class: 'textarea', style: 'width: 100%' %>
+          </p>
+          <%= forum_editor('topic_body', post) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+  <% render_region :form_bottom do |form_bottom| %>
+    <% form_bottom.edit_buttons do %>
+      <%= render 'radiant_forum/admin/shared/buttons', model: @topic, cancel: admin_topics_path %>
+    <% end %>
+  <% end %>
+<% end %>

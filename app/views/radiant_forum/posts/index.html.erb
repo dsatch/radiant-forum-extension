@@ -1,0 +1,32 @@
+<% content_for :title, t('forum_extension.posts_heading') %>
+<% content_for :introduction do %>
+  <p><%= render 'radiant_forum/posts/search_summary' %></p>
+<% end %>
+<% content_for :sidebar do %>
+  <%= render 'radiant_forum/posts/search_form' unless searching? && @posts.empty? %>
+  <%= render 'radiant_forum/topics/latest' %>
+<% end %>
+<% content_for :pagination, pagination_and_summary_for(@posts, t('forum_extension.post')) %>
+<% content_for :breadcrumbs do %>
+  <%= link_to t('forum_extension.forum').titlecase, topics_path %>
+  <%= t_html('reader_extension.separator') %>
+  <%= yield :title %>
+<% end %>
+<% content_for :feedurl, posts_path(search_terms.merge(format: :rss)) %>
+<% content_for :feedlink, feed_link(posts_path(search_terms.merge(format: :rss))) %>
+<% content_for :messages do %>
+  <% if @posts.any? %>
+    <%= yield :pagination if @posts.previous_page %>
+    <%= render partial: 'radiant_forum/posts/post', collection: @posts, as: :post, locals: { with_context: true, headless: false } %>
+    <%= yield :pagination if @posts.next_page %>
+  <% elsif searching? %>
+    <p class="has_error"><%= t('forum_extension.no_search_results') %></p>
+    <%= render 'radiant_forum/posts/search_form' %>
+  <% else %>
+    <p><%= t('forum_extension.no_posts') %></p>
+  <% end %>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <%= yield :messages %>
+</div>

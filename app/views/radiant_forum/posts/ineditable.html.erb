@@ -1,0 +1,6 @@
+<% content_for :title, t('forum_extension.edit_post') %>
+<%= render 'radiant_forum/posts/breadhead' %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <%= render 'radiant_forum/posts/ineditable', post: @post %>
+</div>

@@ -1,0 +1,13 @@
+<div class="post_removal">
+  <p class="warning">
+    <% kind = post.comment? ? 'comment' : post.first? ? 'topic' : 'post' %>
+    <%= t("forum_extension.confirm_removal_of_#{kind}", author: reader_name(post.reader)) %>
+  </p>
+  <%= form_with url: post_path(post), method: :delete, class: 'friendly' do |f| %>
+    <p class="buttons">
+      <%= f.submit t('forum_extension.definitely_remove_post') %>
+      <%= t('or') %>
+      <%= link_to t('cancel'), RadiantForum::PostAddress.path(post), class: 'cancel' %>
+    </p>
+  <% end %>
+</div>

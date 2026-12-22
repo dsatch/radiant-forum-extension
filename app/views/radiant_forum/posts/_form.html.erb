@@ -1,0 +1,58 @@
+<%# Its script sets up the file list, and is the same one the r:forum_js tag gives. %>
+<% textarea = "post_body_#{post.id || 'new'}" %>
+<%= form_with model: post, scope: :post, url: post.persisted? ? post_path(post) : posts_path, multipart: true,
+              id: "post_form_#{post.id}", class: 'friendly forum_post_form' do |f| %>
+  <% if post.errors.any? %>
+    <ul class="error_list">
+      <% post_errors(post).each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <% if post.page %>
+    <%= f.hidden_field :page_id, value: post.page_id || post.page.id %>
+  <% elsif post.first? %>
+    <%= f.fields_for :topic, post.topic, include_id: false do |tf| %>
+      <p>
+        <%= tf.label :name, class: 'required' %>
+        <br>
+        <%= tf.text_field :name, class: 'titular', maxlength: 255 %>
+        <% if current_reader.is_moderator? %>
+          <br>
+          <span class="quiet">
+            <%= tf.check_box :sticky %>
+            <%= tf.label :sticky, class: 'minor' %>
+            <%= tf.check_box :locked %>
+            <%= tf.label :locked, class: 'minor' %>
+          </span>
+        <% end %>
+      </p>
+      <% if using_forums? %>
+        <p>
+          <%= tf.label :forum_id, class: 'required' %>
+          <br>
+          <%= tf.select :forum_id, RadiantForum::Forum.visible_to(current_reader).by_name.map { |forum| [forum.name, forum.id] }, {}, class: 'standard' %>
+        </p>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= f.hidden_field :topic_id %>
+  <% end %>
+  <p>
+    <% if post.first? && !post.page %>
+      <%= f.label :body, class: 'required', for: textarea %>
+      <br>
+    <% end %>
+    <%= f.text_area :body, rows: 12, cols: 50, id: textarea, 'aria-label': t('activerecord.attributes.radiant_forum/post.body') %>
+  </p>
+  <%= forum_editor(textarea, post) %>
+  <%= render 'radiant_forum/posts/uploader', post: post, f: f, textarea: textarea %>
+  <p class="buttons">
+    <%= f.submit t('forum_extension.save_post') %>
+    <% if local_assigns[:inline] %>
+      <%= t('or') %>
+      <%= link_to t('cancel'), '#', class: 'cancel' %>
+    <% end %>
+  </p>
+<% end %>
+<%= forum_script unless local_assigns[:inline] %>

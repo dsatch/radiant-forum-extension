@@ -1,0 +1,28 @@
+<% post = topic.first_post %>
+<div id="<%= topic.dom_id %>">
+  <div class="post">
+    <div class="wrapper">
+      <div class="post_header">
+        <h2><%= link_to_topic(topic) %></h2>
+        <%= render 'radiant_forum/topics/context', topic: topic, post: post %>
+      </div>
+      <% if post %>
+        <div class="post_body">
+          <%= post.excerpt(24) %>
+          <%= render 'radiant_forum/posts/attachments', post: post %>
+        </div>
+      <% end %>
+      <% if topic.has_replies? %>
+        <div class="post_replies">
+          <p class="replies">
+            <%= topic.other_voices.map(&:name).join(' ') %>
+            <%= t('forum_extension.post_count', count: topic.reply_count) + ',' %>
+            <%= link_to "#{t('forum_extension.most_recently') if topic.reply_count > 1} #{t('forum_extension.from')} #{reader_name(topic.replied_by)}".squish,
+                        RadiantForum::PostAddress.path(topic.posts.last) %>
+            <%= friendly_date(topic.replied_at) %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

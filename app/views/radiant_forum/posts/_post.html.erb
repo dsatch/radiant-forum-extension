@@ -1,0 +1,31 @@
+<% with_context = local_assigns.fetch(:with_context, false) %>
+<% first = post.first? %>
+<div class="<%= first ? 'post first' : 'post reply' %>" id="<%= post.dom_id %>">
+  <div class="post_header">
+    <% unless local_assigns.fetch(:headless, first) %>
+      <% if with_context %>
+        <h2 class="reply">
+          <% if post.comment? %>
+            <%= t('forum_extension.comment_on') %>
+          <% elsif !first %>
+            <%= t('forum_extension.reply_to') %>
+          <% end %>
+          <%= link_to_post(post) %>
+        </h2>
+      <% else %>
+        <h2><%= reader_name(post.reader) %></h2>
+      <% end %>
+    <% end %>
+    <p class="context">
+      <%= render 'radiant_forum/posts/context', post: post if with_context %>
+      <%= friendly_date(post.created_at).to_s + '.' %>
+      <%= render 'radiant_forum/posts/edit_links', post: post %>
+    </p>
+  </div>
+  <div class="wrapper">
+    <div class="post_body">
+      <%= post.body_html %>
+      <%= render 'radiant_forum/posts/attachments', post: post %>
+    </div>
+  </div>
+</div>

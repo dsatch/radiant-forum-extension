@@ -1,0 +1,8 @@
+require "redcloth"
+require "sanitize"
+require "radiant_reader"
+require "radiant_forum/version"
+require "radiant_forum/post_text"
+require "radiant_forum/settings"
+require "radiant_forum/regions"
+require "radiant_forum/engine"

@@ -1,0 +1,9 @@
+<% topic = local_assigns[:topic] || @topic %>
+<% if current_reader.nil? %>
+  <%= render 'radiant_reader/reader_sessions/login_form', purpose: t('forum_extension.to_reply') %>
+<% elsif !current_reader.activated? %>
+  <%= render 'radiant_reader/reader_activations/activation_required' %>
+<% else %>
+  <%= render 'radiant_forum/posts/reply', heading: t('forum_extension.add_reply'), inline: local_assigns[:inline],
+             post: @post || RadiantForum::Post.new(topic: topic, reader: current_reader) %>
+<% end %>

@@ -1,0 +1,12 @@
+<%# With the forum.cached? setting on, the page has a link to the reply form, which the script opens in place. %>
+<% if topic.locked? %>
+  <%= render 'radiant_forum/topics/locked' %>
+<% elsif RadiantForum::Settings.on?('forum.cached?') %>
+  <div class="new_post">
+    <div class="wrapper">
+      <%= link_to t('forum_extension.add_reply'), new_topic_post_path(topic), class: 'remote post' %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'radiant_forum/topics/reply_form', topic: topic %>
+<% end %>

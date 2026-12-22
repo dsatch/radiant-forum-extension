@@ -1,0 +1,16 @@
+<h2><%= t('forum_extension.top_topics') %></h2>
+<ul>
+  <% RadiantForum::Topic.visible_to(current_reader).busiest(10).each do |topic| %>
+    <li>
+      <%= link_to_topic(topic, class: 'title') %>
+      <br>
+      <span class="context">
+        <%= t('forum_extension.started_by') %>
+        <%= reader_or_link_to_reader(topic.reader) %>,
+        <%= t('forum_extension.now_has') %>
+        <%= topic.posts.count %>
+        <%= t('forum_extension.posts') + '.' %>
+      </span>
+    </li>
+  <% end %>
+</ul>

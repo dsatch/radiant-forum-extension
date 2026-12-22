@@ -1,0 +1,8 @@
+<% content_for :context do %>
+  <p class="context"><%= render 'radiant_forum/posts/context', post: @post %></p>
+<% end %>
+<% content_for :breadhead do %>
+  <span class="breadhead">
+    <%= link_to @post.holder.title, RadiantForum::PostAddress.path(@post), class: 'breadhead' if @post.holder&.persisted? %>
+  </span>
+<% end %>

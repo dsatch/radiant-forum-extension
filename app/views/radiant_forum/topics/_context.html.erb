@@ -1,0 +1,10 @@
+<p class="context">
+  <%= t('forum_extension.started_by') %>
+  <%= reader_name(post&.reader) %>
+  <%= friendly_date((post || topic).created_at) %>
+  <% if topic.forum %>
+    <%= t('forum_extension.under') %>
+    <%= link_to topic.forum.name, forum_path(topic.forum), class: 'forum' %>
+  <% end %>
+  <%= render 'radiant_forum/posts/edit_links', post: post if post %>
+</p>

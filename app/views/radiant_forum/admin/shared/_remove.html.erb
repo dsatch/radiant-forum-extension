@@ -1,0 +1,9 @@
+<h1><%= t("forum_extension.remove.#{kind}_heading") %></h1>
+<p><%= yield %></p>
+<%= form_with url: url, method: :delete do %>
+  <div class="buttons">
+    <%= submit_tag t("forum_extension.remove.#{kind}_button"), class: 'button' %>
+    <%= t('or') %>
+    <%= link_to t('cancel'), cancel %>
+  </div>
+<% end %>

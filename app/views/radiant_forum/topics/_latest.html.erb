@@ -1,0 +1,5 @@
+<h2><%= t('forum_extension.recent_topics') %></h2>
+<ul>
+  <%= render partial: 'radiant_forum/topics/minimal', as: :topic,
+             collection: RadiantForum::Topic.visible_to(current_reader).latest(5).includes(:replied_by).to_a %>
+</ul>

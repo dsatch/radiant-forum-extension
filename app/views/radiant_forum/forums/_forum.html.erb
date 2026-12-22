@@ -1,0 +1,20 @@
+<div class="forum">
+  <div class="forum_wrapper" id="<%= forum.dom_id %>">
+    <div class="forum_header">
+      <h2><%= link_to forum.name, forum_path(forum), class: 'main' %></h2>
+      <% if forum.description.present? %>
+        <div class="context"><%= forum_description(forum) %></div>
+      <% end %>
+    </div>
+    <div class="forum_contents">
+      <% topics = forum.topics.latest(3).includes(:replied_by).to_a %>
+      <% if topics.any? %>
+        <ul>
+          <%= render partial: 'radiant_forum/topics/minimal', collection: topics, as: :topic %>
+        </ul>
+      <% else %>
+        <p class="note"><%= t('forum_extension.no_topics') %></p>
+      <% end %>
+    </div>
+  </div>
+</div>

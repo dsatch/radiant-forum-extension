@@ -1,0 +1,16 @@
+<% content_for :title, t(@post.page ? 'forum_extension.new_comment' : @post.topic.persisted? ? 'forum_extension.new_reply' : 'forum_extension.new_topic') %>
+<% content_for :breadhead do %>
+  <% if @post.page %>
+    <%= link_to @post.page.title, @post.page.path, class: 'breadhead' %>
+  <% elsif @post.topic.persisted? %>
+    <%= link_to_topic(@post.topic, class: 'breadhead') %>
+  <% end %>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <p class="context">
+    <%= t('forum_extension.if_you_not', name: current_reader.name) %>
+    <%= link_to t('reader_extension.log_out'), radiant_reader.reader_logout_path %>.
+  </p>
+  <%= render 'radiant_forum/posts/form', post: @post %>
+</div>

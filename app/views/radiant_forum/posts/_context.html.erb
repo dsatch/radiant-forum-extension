@@ -1,0 +1,11 @@
+<% if post.comment? %>
+  <%= t('forum_extension.comment_on') %>
+  <%= link_to post.page.title, post.page.path if post.page %>
+  <%= t('forum_extension.posted') %>
+<% elsif post.first? %>
+  <%= t('forum_extension.new_topic_started') %>
+<% else %>
+  <%= t('forum_extension.reply_posted') %>
+<% end %>
+<%= t('forum_extension.by') %>
+<%= reader_name(post.reader) %>

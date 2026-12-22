@@ -1,0 +1,10 @@
+<%# On a page's edit form, beside its layout: whether it shows comments, and takes new ones. %>
+<%= fields_for :page, @page do |f| %>
+  <p class="commentability">
+    <label><%= t('forum_extension.comments').titlecase %></label>
+    <%= f.check_box :commentable %>
+    <%= f.label :commentable, class: 'checkbox' %>
+    <%= f.check_box :comments_closed %>
+    <%= f.label :comments_closed, class: 'checkbox' %>
+  </p>
+<% end %>

@@ -1,0 +1,3 @@
+<%= render layout: 'radiant_forum/admin/shared/remove', locals: { kind: 'post', url: admin_post_path(@post), cancel: admin_posts_path } do %>
+  <%= t('forum_extension.remove.post_warning', author: reader_name(@post.reader), date: l(@post.created_at, format: :standard)) %>
+<% end %>

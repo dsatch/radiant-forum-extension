@@ -1,0 +1,38 @@
+<%= form_for [:admin, @post], html: { multipart: true } do |f| %>
+  <%= render_region :form_top %>
+  <div class="form-area">
+    <% render_region :form do |form| %>
+      <% form.show_name do %>
+        <% if @post.errors.any? %>
+          <p id="post_errors"><strong><%= post_errors(@post).to_sentence %></strong></p>
+        <% end %>
+        <p class="title">
+          <label><%= t('forum_extension.topic_name') + ':' %></label>
+          <%= @post.title %>
+        </p>
+        <p class="reader">
+          <%= f.label :reader_id %>
+          <%= f.collection_select :reader_id, RadiantReader::Reader.order(:name), :id, :name, include_blank: @post.reader_id.nil? %>
+        </p>
+        <p class="edit_timestamp">
+          <%= f.label :created_at %>
+          <%= f.datetime_local_field :created_at, include_seconds: false %>
+        </p>
+      <% end %>
+      <% form.edit_body do %>
+        <p class="content">
+          <%= f.label :body, t('forum_extension.post_body') %>
+          <%= f.text_area :body, rows: 16, class: 'textarea', style: 'width: 100%' %>
+        </p>
+        <%= forum_editor('post_body', @post) %>
+        <%= render 'radiant_forum/posts/uploader', post: @post, f: f, textarea: 'post_body' %>
+        <%= forum_script %>
+      <% end %>
+    <% end %>
+  </div>
+  <% render_region :form_bottom do |form_bottom| %>
+    <% form_bottom.edit_buttons do %>
+      <%= render 'radiant_forum/admin/shared/buttons', model: @post, cancel: admin_posts_path %>
+    <% end %>
+  <% end %>
+<% end %>
