@@ -117,14 +117,14 @@ module ForumTags
     Renders the name of the reader who started the current topic.
   }
   tag 'forum:topic:author' do |tag|
-    tag.locals.topic.reader.name
+    ERB::Util.html_escape(tag.locals.topic.reader.name)
   end
 
   desc %{
     Renders the name of the current topic.
   }
   tag 'forum:topic:name' do |tag|
-    tag.locals.topic.name
+    ERB::Util.html_escape(tag.locals.topic.name)
   end
 
   desc %{
@@ -142,7 +142,7 @@ module ForumTags
     topic = tag.locals.topic
     if tag.locals.topic.has_replies?
       output << I18n.t('forum_extension.reply_from')
-      output << %{<a href="#{reader_path(tag.locals.topic.replied_by)}">#{tag.locals.topic.replied_by.name}</a>}
+      output << %{<a href="#{reader_path(tag.locals.topic.replied_by)}">#{ERB::Util.html_escape(tag.locals.topic.replied_by.name)}</a>}
     else
       output << I18n.t('forum_extension.started_by')
       output << tag.render('forum:topic:author')
@@ -231,7 +231,8 @@ module ForumTags
     Renders a title that can be used over the post: this will be the name of its page or topic.
   }
   tag 'forum:post:name' do |tag|
-    tag.locals.post.holder.title
+    post = tag.locals.post
+    post.page ? post.page.title : ERB::Util.html_escape(post.holder.title)
   end
 
   desc %{
@@ -246,7 +247,7 @@ module ForumTags
     Renders the name of the author of this post.
   }
   tag 'forum:post:author' do |tag|
-    tag.locals.post.reader.name
+    ERB::Util.html_escape(tag.locals.post.reader.name)
   end
 
   desc %{
@@ -269,7 +270,7 @@ module ForumTags
       content << "<ul class='attachments non_images'>"
       tag.locals.post.attachments.non_images.each do |att|
         content << "<li>"
-        content << "<a href=\"#{post_attachment_url(att, :only_path => true)}\" class=\"attachment #{att.extension}\">#{att.filename}</a>"
+        content << "<a href=\"#{post_attachment_url(att, :only_path => true)}\" class=\"attachment #{att.extension}\">#{ERB::Util.html_escape(att.filename)}</a>"
         content << "</li>"
       end
       content << "</ul>"

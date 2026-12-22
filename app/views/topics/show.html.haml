@@ -1,5 +1,5 @@
 - content_for :title do
-  = @topic.name
+  = h @topic.name
 
 - content_for :context do
   = render :partial => 'topics/context'

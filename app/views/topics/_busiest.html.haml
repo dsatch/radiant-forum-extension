@@ -8,7 +8,7 @@
       %span.context
         = t('forum_extension.started_by')
         - if topic.reader
-          = link_to(topic.reader.name, reader_url(topic.reader)) + ', '
+          = link_to(h(topic.reader.name), reader_url(topic.reader)) + ', '
         - else
           %span.deleted
             = t('forum_extension.reader_deleted')

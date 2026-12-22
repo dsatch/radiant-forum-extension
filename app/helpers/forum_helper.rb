@@ -31,13 +31,13 @@ module ForumHelper
 
   def link_to_topic(topic, options={})
     if topic
-      title = options.delete(:title) || topic.title
+      title = options.delete(:title) || h(topic.title)
       link_to title, topic_url(topic), options
     end
   end
 
   def link_to_post(post, options={})
-    title = options.delete(:title) || post.holder.title 
+    title = options.delete(:title) || (post.page ? post.page.title : h(post.holder.title)) 
     link_to title, paginated_post_url(post), options
   end
 
@@ -54,9 +54,9 @@ module ForumHelper
       t('forum_extension.reader_deleted')
     else
       if Radiant.config['reader.directory_visibility'] == 'public'
-        link_to reader.name, reader_url(reader)
+        link_to h(reader.name), reader_url(reader)
       else
-        reader.name
+        h(reader.name)
       end
     end
   end

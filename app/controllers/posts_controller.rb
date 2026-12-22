@@ -2,9 +2,11 @@ class PostsController < ForumBaseController
 
   before_filter :require_activated_reader, :except => [:index, :show]
   before_filter :find_post, :only => [:show, :edit, :update, :remove, :destroy]
+  before_filter :find_topic_and_page, :only => [:new, :create]
   before_filter :require_unlocked_topic_and_page, :only => [:new, :create]
   before_filter :build_post, :only => [:new]
-  before_filter :require_authority, :only => [:edit, :update, :destroy]
+  # edit isn't here: its views say so themselves when the reader can't.
+  before_filter :require_authority, :only => [:update, :destroy]
 
   def index
     @term = params[:q]
@@ -90,7 +92,7 @@ class PostsController < ForumBaseController
 
   def update
     flatten_attachments_params
-    @post.attributes = params[:post]
+    @post.attributes = post_attributes
     @post.save!
     Radiant::Cache.clear if @post.page || (@post.topic && Radiant.config['forum.cached?'])
     respond_to do |format|
@@ -156,8 +158,20 @@ protected
     end
   end
 
+  # Returning false doesn't stop a request: only rendering, redirecting or
+  # raising does.
   def require_authority
-    current_reader.is_admin? || @post.editable_by?(current_reader)      # includes an editable-interval check
+    unless current_reader.is_admin? || @post.editable_by?(current_reader)      # includes an editable-interval check
+      raise ReaderError::AccessDenied, t('forum_extension.sorry_cannot_edit')
+    end
+  end
+
+  # The forms name the topic or page in the post's own fields, not in the
+  # address, so these need the same checks as establish_context makes.
+  def find_topic_and_page
+    fields = params[:post] || {}
+    @topic ||= Topic.visible_to(current_reader).find(fields[:topic_id]) unless fields[:topic_id].blank?
+    @page ||= Page.visible_to(current_reader).find(fields[:page_id]) unless fields[:page_id].blank?
   end
 
   def require_unlocked_topic_and_page
@@ -167,10 +181,38 @@ protected
   end
 
   def build_post
-    @post = Post.new(params[:post])
+    @post = Post.new
+    @post.page = @page
+    @post.topic = @topic
+    @post.attributes = post_attributes
     @post.reader = current_reader
-    @post.page ||= @page
-    @post.topic ||= @topic
+  end
+
+  # Only what the form offers. A reader can't choose whose post it is, when
+  # it was written or which topic it moves to.
+  def post_attributes
+    fields = params[:post] || {}
+    attributes = {}
+    [:body, :attachments_attributes].each do |name|
+      attributes[name] = fields[name] if fields.has_key?(name)
+    end
+    if fields[:topic_attributes] && !@post.page && (@post.topic.nil? || @post.first?)
+      attributes[:topic_attributes] = topic_attributes(fields[:topic_attributes])
+    end
+    attributes
+  end
+
+  def topic_attributes(fields)
+    names = [:name]
+    names += [:sticky, :locked] if current_reader.is_admin?
+    attributes = {}
+    names.each { |name| attributes[name] = fields[name] if fields.has_key?(name) }
+    unless fields[:forum_id].blank?
+      attributes[:forum_id] = Forum.visible_to(current_reader).find(fields[:forum_id]).id
+    end
+    # Without its id, Rails would give the post a new topic.
+    attributes[:id] = @post.topic.id if @post.topic && !@post.topic.new_record?
+    attributes
   end
 
 end

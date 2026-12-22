@@ -26,7 +26,7 @@
           - render_region :tbody do |tbody|
             - tbody.title_cell do
               %td.name
-                = link_to topic.name, edit_admin_topic_url(:id => topic)
+                = link_to h(topic.name), edit_admin_topic_url(:id => topic)
 
             - tbody.date_cell do
               %td.topic_date
@@ -34,7 +34,7 @@
 
             - tbody.author_cell do
               %td.topic_author
-                = link_to topic.reader.name, edit_admin_reader_url(topic.reader) if topic.reader
+                = link_to h(topic.reader.name), edit_admin_reader_url(topic.reader) if topic.reader
                     
             - tbody.body_cell do
               %td.topic_body

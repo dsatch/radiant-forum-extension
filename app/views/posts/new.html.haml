@@ -1,6 +1,6 @@
 - content_for :context do
   %p.context
-    = t('forum_extension.if_you_not', :name => current_reader.name)
+    = t('forum_extension.if_you_not', :name => h(current_reader.name))
     = link_to(t('reader_extension.log_out'), reader_logout_url) + '.'
 
 - content_for :title do

@@ -3,7 +3,7 @@
 %ul
   - Reader.most_commenting(10).each do |reader|
     %li
-      = link_to reader.name, reader_url(reader), :class => 'title'
+      = link_to h(reader.name), reader_url(reader), :class => 'title'
       = reader.posts.count
       = t('forum_extension.posts') + ','
       %br

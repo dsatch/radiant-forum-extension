@@ -9,8 +9,10 @@ class ForumBaseController < ReaderActionController
 
 protected
 
+  # Pages for a signed-in reader may show private forums, so they mustn't be
+  # kept by a shared cache.
   def set_cache_header
-    if Radiant.config['forum.cached?']
+    if Radiant.config['forum.cached?'] && !current_reader
       expires_in (Radiant.config['forum.cache_duration'] || 60).to_i.minutes, :public => true
     else
       expires_now

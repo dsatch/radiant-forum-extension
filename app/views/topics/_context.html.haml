@@ -4,7 +4,7 @@
 %p.context
   - if topic.reader
     = t('forum_extension.started_by')
-    = post.reader.name
+    = h post.reader.name
   = friendly_date(post.created_at)
 
   - if topic.forum

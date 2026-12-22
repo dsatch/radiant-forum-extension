@@ -30,7 +30,7 @@
             - tbody.author_cell do
               %td.post_author
                 - if post.reader
-                  = link_to post.reader.name, admin_reader_url(post.reader)
+                  = link_to h(post.reader.name), admin_reader_url(post.reader)
                 - else
                   %span.deleted
                     = t('forum_extension.reader_deleted')
