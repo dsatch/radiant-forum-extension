@@ -4,7 +4,9 @@ require "tmpdir"
 require "fileutils"
 ENV["RAILS_ENV"] = "test"
 DATABASE_DIR = Dir.mktmpdir("radiant_forum_test")
-at_exit { FileUtils.remove_entry(DATABASE_DIR) }
+# After the tests, not at_exit: that comes first when Minitest is already loaded.
+require "minitest"
+Minitest.after_run { FileUtils.remove_entry(DATABASE_DIR) }
 ENV["DATABASE_URL"] = "sqlite3:#{DATABASE_DIR}/test.sqlite3"
 
 radiant = Gem.loaded_specs.fetch("radiant").full_gem_path
