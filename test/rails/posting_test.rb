@@ -254,4 +254,19 @@ class PostingTest < ActionDispatch::IntegrationTest
     patch "/forum/posts/#{old.id}", params: { post: { body: "<p>typed in the box</p>" } }
     assert old.reload.formatted, "still HTML"
   end
+
+  test "the form offers an administrator every category, and others only theirs" do
+    open, secret = forum("Open"), forum("Secret", groups: [group("Council")])
+    made = topic("Plans", forum: secret)
+    sign_in reader("Admin", user: user("boss", admin: true))
+    get "/forum/posts/#{made.posts.first.id}/edit"
+    assert_select "select[name='post[topic_attributes][forum_id]'] option[selected][value='#{secret.id}']", "Secret"
+    get "/forum/posts/new", params: { forum_id: secret.id }
+    assert_select "option[selected][value='#{secret.id}']", "Secret"
+    reset!
+    forum("Another")
+    sign_in reader("Someone")
+    get "/forum/posts/new", params: { forum_id: open.id }
+    assert_select "option", text: "Secret", count: 0
+  end
 end

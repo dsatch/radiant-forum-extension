@@ -31,7 +31,7 @@
         <p>
           <%= tf.label :forum_id, class: 'required' %>
           <br>
-          <%= tf.select :forum_id, RadiantForum::Forum.visible_to(current_reader).by_name.map { |forum| [forum.name, forum.id] }, {}, class: 'standard' %>
+          <%= tf.select :forum_id, forum_choices, {}, class: 'standard' %>
         </p>
       <% end %>
     <% end %>
