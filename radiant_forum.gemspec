@@ -3,7 +3,7 @@ require_relative "lib/radiant_forum/version"
 Gem::Specification.new do |spec|
   spec.name        = "radiant_forum"
   spec.version     = RadiantForum::VERSION
-  spec.authors     = [ "William Ross", "Dean Satchell" ]
+  spec.authors     = [ "William Ross", "Benny Degezelle", "Craig Ambrose", "Robert Guthrie", "Dean Satchell" ]
   spec.homepage    = "https://github.com/dsatch/radiant-forum-extension"
   spec.summary     = "Discussion forums and page comments for Radiant CMS."
   spec.description = "Forums, topics and replies for a site's readers, with attached files, and comments on Radiant pages."

@@ -99,3 +99,11 @@ Not kept: moderators, which had no table; the old email about new posts, which w
 ## Tests
 
     bundle exec rake
+
+## Acknowledgements
+
+William Ross of spanner ltd wrote the original. Benny Degezelle, Craig Ambrose and Robert Guthrie worked on it after that. Rails 8 version by Dean Satchell.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
