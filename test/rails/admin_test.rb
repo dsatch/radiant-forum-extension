@@ -25,7 +25,7 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_select "td.name a[href='/admin/forum/forums/#{@topic.forum_id}/edit']", "Public"
     assert_select "td.forum_latest a", "older"
     get "/admin/forum/forums/new"
-    assert_select "input[type=submit][value='Create Forum']"
+    assert_select "input[type=submit][value='Create Category']"
     post "/admin/forum/forums", params: { forum: { name: "Growing", description: "All *about* trees", group_ids: ["", members.id] } }
     made = Forum.last
     assert_redirected_to "/admin/forum/forums"
@@ -38,8 +38,14 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_response 422
     get "/admin/forum/forums/#{@topic.forum_id}/remove"
     assert_match "1 discussions and 2 messages", response.body
+    assert_select "input[type=submit][value='Delete Category']"
     delete "/admin/forum/forums/#{@topic.forum_id}"
+    follow_redirect!
+    assert_select "#actions a", /New category/
     assert_equal [made], Forum.all.to_a
+    get "/admin/forum/forums/#{@topic.forum_id}/edit"
+    follow_redirect!
+    assert_match(/Category could not be found/i, response.body)
     assert_equal 0, Post.count
   end
 

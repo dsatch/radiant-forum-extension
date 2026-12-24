@@ -131,11 +131,11 @@ Files can only be opened by people who can see the post they're attached to.
 
 ## 7. Changing or deleting a post
 
-**You can change your own post for a short time,** usually 30 minutes. While you can, it says how long you have left, with a link to **edit your post**. When you change a topic's opening message you can also change its title and category.
+**You can change your own post for a short time,** usually 30 minutes. While you can, it says how long you have left, with links to **edit your post** or **delete it**. When you change a topic's opening message you can also change its title and category.
 
-After that, ask an administrator to change it.
+**Deleting can't be undone.** You'll be asked to confirm it. Deleting your topic's opening message deletes the topic, so you can only do that while nobody has replied. Once someone has, the **delete it** link goes.
 
-**To have a post deleted,** ask an administrator. Deleting a topic's opening message deletes the whole topic, with everyone's replies, and it can't be undone.
+After that, or once your time is up, ask an administrator.
 
 ## 8. Searching
 
@@ -164,7 +164,7 @@ The tick is only shown if you're in a group that gets forum emails, or you've tu
 
 ## 10. Comments on pages
 
-Some of the website's pages have comments at the bottom. Sign in, choose **Add a comment**, and write as you would in the forum. You can change a comment for the same short time.
+Some of the website's pages have comments at the bottom. Sign in, choose **Add a comment**, and write as you would in the forum. Check it before you save: there's no link to change a comment, so you'd need to ask an administrator.
 
 New comments close a while after a page is published, usually 7 days. The page then says "Comments closed", and the comments already there stay.
 
@@ -175,6 +175,8 @@ New comments close a while after a page is published, usually 7 days. The page t
 **A link says the page isn't public.** Sign in first, and you'll be taken there if you're in the right group.
 
 **I can't find the edit link.** The time for changing your post has run out. Ask an administrator.
+
+**I can edit my topic, but not delete it.** Someone has replied. Ask an administrator.
 
 **My picture shows as a link.** It isn't one of the four kinds the forum can show. Save it as a JPEG and attach that.
 
@@ -191,7 +193,7 @@ New comments close a while after a page is published, usually 7 days. The page t
 | | What they can do |
 |---|---|
 | **Visitor**, not signed in | Read open categories. Nothing, if **Forum public?** is off. |
-| **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while |
+| **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while. Delete them in that time too, but not a topic someone has replied to. |
 | **Administrator** | Also change or delete anyone's posts, make topics sticky or locked, and use the **Forum** tab in Radiant's admin |
 
 Administrators are users of Radiant's admin with the administrator tick. The forum has no other moderators: group admins and page editors are treated as any other reader.
@@ -200,9 +202,9 @@ Administrators are users of Radiant's admin with the administrator tick. The for
 
 ## 13. Categories
 
-They're under **Forum → Categories** in the admin. The buttons there say "forum", which means the same as category.
+They're under **Forum → Categories** in the admin.
 
-- **To add one,** choose **New forum**. Give it a name and, if you like, a description, which shows under the name.
+- **To add one,** choose **New category**. Give it a name and, if you like, a description, which shows under the name.
 - **To change one,** click its name.
 - **To delete one,** choose **Remove**. **This deletes every topic and reply in it,** and can't be undone. The next page says how many. To keep them, move the topics first ([section 16](#16-looking-after-topics-and-posts)).
 
@@ -235,7 +237,7 @@ Nothing is sent:
 
 ## 16. Looking after topics and posts
 
-**On the forum itself,** sign in as an administrator. Each post has two small links beside its date: **e** to edit it and **x** to delete it. On a post of your own that you can still change, you'll see **edit your post** instead.
+**On the forum itself,** sign in as an administrator. Each post has two small links beside its date: **e** to edit it and **x** to delete it. On a post of your own that you can still change, you'll see **edit your post** and **delete it** instead.
 
 **In the admin,** the **Forum** tab lists every topic and post.
 

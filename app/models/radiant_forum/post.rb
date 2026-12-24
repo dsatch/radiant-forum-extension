@@ -57,6 +57,17 @@ module RadiantForum
     def still_editable_for = editable_interval && still_editable? ? created_at + editable_interval - Time.current : 0
     def editable_by?(reader = nil) = !reader.nil? && reader.id == reader_id && still_editable?
 
+    # Administrators can delete anything. Its writer can while they can still
+    # change it, but not a topic that has been answered, as the replies would
+    # go with it (Dean, 24 December 2026).
+    def deletable_by?(reader = nil)
+      return false if reader.nil?
+
+      reader.is_moderator?(self) || (editable_by?(reader) && !answered?)
+    end
+
+    def answered? = !comment? && first? && !!topic&.has_replies?
+
     def visible_to?(reader = nil)
       return false if holder.nil? || (reader.nil? && !Forum.public?)
 

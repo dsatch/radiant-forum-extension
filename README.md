@@ -6,7 +6,7 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 
 ## What it does
 
-- **Forums** (shown as categories) hold topics, and topics hold posts. Readers start topics and reply, and can change a post for a while after writing it (`forum.editable_period`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
+- **Forums** (shown as categories) hold topics, and topics hold posts. Readers start topics and reply, and can change a post for a while after writing it (`forum.editable_period`), or delete it, unless it's a topic someone has answered. Administrators can change and delete anyone's posts, and make a topic sticky or locked.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
 - **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Each email has a link that stops them, and there's a tick on the reader's account page. Nothing is sent for a forum without groups, for page comments, or to the membership manager's placeholder addresses.

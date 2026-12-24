@@ -3,6 +3,10 @@
     <%= t('forum_extension.time_remaining_to_edit', time: distance_of_time_in_words(post.still_editable_for)) %>
   <% end %>
   <%= link_to t('forum_extension.edit_your_post'), radiant_forum.edit_post_path(post), class: 'remote', id: "revise_post_#{post.id}" %>
+  <% if post.deletable_by?(current_reader) %>
+    <%= t('or') %>
+    <%= link_to t('forum_extension.delete_your_post'), radiant_forum.remove_post_path(post), class: 'remote', id: "delete_post_#{post.id}" %>
+  <% end %>
 <% elsif current_reader&.is_moderator?(post) %>
   <%= link_to t('forum_extension.edit_minimal'), radiant_forum.edit_post_path(post), class: 'edit_post remote',
               id: "revise_post_#{post.id}", title: t('forum_extension.edit_post') %>

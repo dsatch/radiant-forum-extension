@@ -11,7 +11,8 @@ module RadiantForum
     before_action :require_activated_reader, except: %i[index show]
     before_action :find_post, only: %i[show edit update remove destroy]
     before_action :find_place, only: %i[new create]
-    before_action :require_authority, only: %i[edit update remove destroy]
+    before_action :require_authority, only: %i[edit update]
+    before_action :require_authority_to_delete, only: %i[remove destroy]
 
     def index
       @term = params[:q].is_a?(String) ? params[:q] : nil
@@ -118,8 +119,17 @@ module RadiantForum
     end
 
     def require_authority
-      return if current_reader.is_moderator?(@post) || @post.editable_by?(current_reader)
+      refuse_change unless current_reader.is_moderator?(@post) || @post.editable_by?(current_reader)
+    end
 
+    def require_authority_to_delete
+      return if @post.deletable_by?(current_reader)
+
+      refuse_change(@post.editable_by?(current_reader) ? "forum_extension.topic_answered" : "forum_extension.sorry_cannot_edit")
+    end
+
+    def refuse_change(reason = "forum_extension.sorry_cannot_edit")
+      @reason = t(reason)
       respond_to do |format|
         format.html { render :ineditable, status: :forbidden }
         format.js { fragment "radiant_forum/posts/ineditable", post: @post }

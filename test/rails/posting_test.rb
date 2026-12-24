@@ -146,6 +146,42 @@ class PostingTest < ActionDispatch::IntegrationTest
     assert_equal @topic.forum, made.reload.forum
   end
 
+  test "deleting your own post, while there's time and it hasn't been answered" do
+    made = topic("mine", forum: @topic.forum, at: 1.minute.ago)
+    first = made.first_post
+    mine = reply(@topic, "my words")
+    sign_in author
+    get "/forum/topics/#{@topic.id}"
+    assert_select "#post_#{mine.id} a.remote[href='/forum/posts/#{mine.id}/remove']", "delete it"
+    get "/forum/posts/#{mine.id}/remove", headers: JS
+    assert_select ".post_removal form"
+    delete "/forum/posts/#{mine.id}"
+    assert_redirected_to "/forum/topics/#{@topic.id}"
+    assert_not Post.exists?(mine.id)
+
+    link = "a[href='/forum/posts/#{first.id}/remove']"
+    get "/forum/topics/#{made.id}"
+    assert_select link, "delete it"
+    answer = reply(made)
+    get "/forum/topics/#{made.id}"
+    assert_select link, 0
+    assert_select "a[href='/forum/posts/#{first.id}/edit']"
+    [-> { get "/forum/posts/#{first.id}/remove" }, -> { delete "/forum/posts/#{first.id}" }].each do |attempt|
+      attempt.call
+      assert_response :forbidden
+      assert_match "someone has replied", response.body
+    end
+    answer.destroy
+    first.update_columns(created_at: 31.minutes.ago)
+    delete "/forum/posts/#{first.id}"
+    assert_response :forbidden
+    assert_match "editable period has finished", response.body
+    first.update_columns(created_at: 1.minute.ago)
+    delete "/forum/posts/#{first.id}"
+    assert_redirected_to "/forum/forums/#{@topic.forum_id}"
+    assert_not Topic.exists?(made.id)
+  end
+
   test "nobody else's posts can be changed or deleted" do
     mine = reply(@topic, "my words")
     sign_in reader("Another")

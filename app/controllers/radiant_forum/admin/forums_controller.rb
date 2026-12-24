@@ -6,6 +6,9 @@ module RadiantForum
 
       private
 
+      # What Radiant's messages call it: a category, as the pages do.
+      def humanized_model_name = t("forum_extension.category")
+
       def load_models = self.models = paged(Forum.by_name)
 
       def permitted_resource_params = params.require(:forum).permit(:name, :description, :email_posts, :lock_version, group_ids: [])

@@ -1,5 +1,5 @@
 <p class="buttons">
-  <%= save_model_button(model) %>
+  <%= save_model_button(model, **(model.new_record? ? { label: t('forum_extension.create_forum').titlecase } : {})) %>
   <%= save_model_and_continue_editing_button(model) %>
   <%= t('or') %>
   <%= link_to t('cancel'), cancel %>

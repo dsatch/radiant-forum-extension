@@ -74,6 +74,7 @@ en:
     author: author
     body: body
     by: by
+    category: Category
     comment_count:
       zero: No comments yet
       one: One comment
@@ -92,13 +93,14 @@ en:
       zero: No forum messages
       one: One forum message
       other: "%{count} forum messages"
-    create_forum: Create forum
+    create_forum: Create category
     dashboard:
       posts_and_comments: Your latest forum posts and page comments
     definitely_remove_post: 'Yes: delete it'
+    delete_your_post: delete it
     description: Description
     edit_comment: Edit comment
-    edit_forum: Edit forum
+    edit_forum: Edit category
     edit_minimal: e
     edit_post: Edit post
     edit_reply: Edit reply
@@ -153,7 +155,7 @@ en:
       search: Search
     new_comment: Add a comment
     new_comment_from: New comment from
-    new_forum: New forum
+    new_forum: New category
     new_reply: Add a reply
     new_reply_from: New reply from
     new_reply_to: New reply to
@@ -184,7 +186,7 @@ en:
     recent_topics: Recent topics
     remove:
       forum_heading: Remove Discussion Category
-      forum_button: Delete Forum
+      forum_button: Delete Category
       forum_warning: Are you sure you want to permanently remove the %{name} discussion category?
       forum_contents: It contains %{topics} discussions and %{posts} messages, all of which will also be deleted.
       forum_empty: It contains no discussions.
@@ -196,7 +198,7 @@ en:
       post_warning: Are you sure you want to permanently remove the post by %{author} created %{date}?
     remove_attachment: remove
     remove_minimal: x
-    remove_post: delete comment
+    remove_post: Delete post
     reply_from: reply from
     reply_posted: reply posted
     reply_to: Reply to
@@ -218,6 +220,7 @@ en:
     to_reply: To reply
     top_topics: Top topics
     topic: topic
+    topic_answered: 'Sorry: someone has replied, so you can''t delete this topic. Please ask an administrator.'
     topic_body: Opening message
     topic_empty: Topic empty!
     topic_locked: 'Sorry: this topic is locked.'
