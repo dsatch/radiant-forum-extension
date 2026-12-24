@@ -1,0 +1,311 @@
+# Forum manual
+
+How to use the forum, and how to run it. [Part one](#part-one-using-the-forum) is for everyone who reads and writes in it. [Part two](#part-two-running-the-forum) is for administrators. The [README](../README.md) is for developers.
+
+Your site may call its forum something else, and may have some of these features switched off.
+
+**Contents**
+
+Part one: using the forum
+
+1. [The main ideas](#1-the-main-ideas)
+2. [Finding your way around](#2-finding-your-way-around)
+3. [Starting a topic](#3-starting-a-topic)
+4. [Replying](#4-replying)
+5. [Writing your message](#5-writing-your-message)
+6. [Pictures and files](#6-pictures-and-files)
+7. [Changing or deleting a post](#7-changing-or-deleting-a-post)
+8. [Searching](#8-searching)
+9. [Forum emails](#9-forum-emails)
+10. [Comments on pages](#10-comments-on-pages)
+11. [Common questions](#11-common-questions)
+
+Part two: running the forum
+
+12. [Who can do what](#12-who-can-do-what)
+13. [Categories](#13-categories)
+14. [Private categories](#14-private-categories)
+15. [Emailing a category's groups](#15-emailing-a-categorys-groups)
+16. [Looking after topics and posts](#16-looking-after-topics-and-posts)
+17. [Running page comments](#17-running-page-comments)
+18. [Settings](#18-settings)
+19. [Setting up a new forum](#19-setting-up-a-new-forum)
+20. [Common questions for administrators](#20-common-questions-for-administrators)
+
+# Part one: using the forum
+
+## 1. The main ideas
+
+| Word | What it means |
+|---|---|
+| **Category** | A broad subject that topics are filed under, such as "Growing" or "Milling". |
+| **Topic** | One discussion: a title, an opening message, and the replies to it. |
+| **Post** | Any one message, whether it opens a topic or replies to one. |
+| **Comment** | A message on one of the website's ordinary pages, not in the forum. |
+
+**Reading** is usually open to everyone. **Writing** needs an account on the website, and you must be signed in.
+
+Some categories are only for certain groups. You won't see them listed unless you're in one of those groups.
+
+## 2. Finding your way around
+
+The links on the forum's pages lead to:
+
+| Link | What's there |
+|---|---|
+| **Forum** | Every topic you can see, with the most recent activity first |
+| **Categories** | Each category, with its three latest topics |
+| **Search** | Messages by word, category or person |
+| **New topic** | The form for starting a discussion. Shown when you're signed in. |
+
+If the forum has only one category, the Categories link isn't shown.
+
+On a topic's page, the opening message is at the top. The replies are below it, **newest first**.
+
+In a category, a topic marked as sticky by an administrator stays at the top.
+
+Your own account page lists your latest posts and comments.
+
+## 3. Starting a topic
+
+1. Sign in, then choose **New topic**. From inside a category, choose **start a new topic here**.
+2. Give it a **Discussion title** that says what it's about. "Pruning cypress in winter" gets better answers than "Question".
+3. Choose the category under **File in category**, if you're asked. A category for certain groups can only be read by those groups.
+4. Write your message, and attach any files.
+5. Choose **Save post**.
+
+If something is missing, such as the title, the form comes back and says so. Your message is kept, but choose any files again.
+
+## 4. Replying
+
+1. Open the topic and choose **Add a reply**. If you aren't signed in, you'll be asked to.
+2. Write your reply and choose **Save post**.
+
+If the page says "Sorry: this topic is locked", an administrator has closed it to new replies.
+
+## 5. Writing your message
+
+Most sites show a row of buttons above the message:
+
+| Button | What it does |
+|---|---|
+| Heading | Turns a line into a heading |
+| Bold, italic, underline, strikethrough | Changes the words you've selected |
+| Bulleted and numbered lists | Makes a list |
+| Quote | Sets off something you're quoting |
+| Alignment | Left, centre or right |
+| Link | Select some words first, then paste in the web address |
+| Table | Adds a table. Click inside it to add or remove rows and columns. |
+| Undo and redo | Takes back your last change, or puts it back |
+
+You can paste from Word. Unusual fonts and colours may be dropped.
+
+**Smileys:** type `:)`, `;)`, `:(` or `:D` and it shows as a face once saved.
+
+**If there are no buttons,** the message is written as plain text with a few marks:
+
+| Type | To get |
+|---|---|
+| `*word*` | **bold** |
+| `_word_` | *italic* |
+| `* ` at the start of each line | a bulleted list |
+| `# ` at the start of each line | a numbered list |
+| `"the words":https://www.example.com` | a link |
+
+Leave an empty line between paragraphs, and before a list.
+
+## 6. Pictures and files
+
+**To attach files,** choose them beside **Attach files** before you save. You can choose several at once.
+
+- JPEG, PNG, GIF and WebP pictures show as small pictures under your message. Click one to see it larger, and use the arrow keys to move between them.
+- Anything else shows as a link.
+- There's a size limit, usually 10 MB for each file. Some sites only allow certain kinds.
+- iPhone photos in HEIC format can be attached, but show as a link and not as a picture. Save them as JPEG first.
+
+**To put a picture among your words,** attach it and save. Then edit your post, click where you want it, and choose **Insert into text** beside the picture. Save again. Copying and pasting a picture into the message doesn't work: attach it instead.
+
+**To take a file off,** edit your post, tick **remove** beside the file, and save.
+
+Files can only be opened by people who can see the post they're attached to.
+
+## 7. Changing or deleting a post
+
+**You can change your own post for a short time,** usually 30 minutes. While you can, it says how long you have left, with a link to **edit your post**. When you change a topic's opening message you can also change its title and category.
+
+After that, ask an administrator to change it.
+
+**To have a post deleted,** ask an administrator. Deleting a topic's opening message deletes the whole topic, with everyone's replies, and it can't be undone.
+
+## 8. Searching
+
+Choose **Search** to look for words, and narrow it to one category or one person.
+
+- It finds messages with **all** your words, in any order, in the message or its topic's title.
+- Part of a word works: `prun` finds "prune" and "pruning".
+- Very common words, such as "the" and "with", are ignored.
+- Results are newest first, and only from categories you can see.
+- Comments on the website's pages aren't included.
+
+## 9. Forum emails
+
+A category can be set to email its groups. If you're in one of them, you're emailed each new topic and reply, except your own. The email has the start of the message and a link to the rest.
+
+**To answer, follow the link to the website.** Replying to the email itself doesn't add anything to the forum.
+
+**To stop the emails,** either:
+
+- follow the link at the bottom of any forum email, then choose **Stop forum emails**, or
+- open **Preferences** on your account page, untick **Email me new forum posts**, and save.
+
+This stops the emails from every category. You can turn them on again in the same places. It doesn't change other emails you get from the website.
+
+The tick is only shown if you're in a group that gets forum emails, or you've turned them off.
+
+## 10. Comments on pages
+
+Some of the website's pages have comments at the bottom. Sign in, choose **Add a comment**, and write as you would in the forum. You can change a comment for the same short time.
+
+New comments close a while after a page is published, usually 7 days. The page then says "Comments closed", and the comments already there stay.
+
+## 11. Common questions
+
+**I can't see a category that someone told me about.** It's for groups you aren't in. If you think you should be, ask the office.
+
+**A link says the page isn't public.** Sign in first, and you'll be taken there if you're in the right group.
+
+**I can't find the edit link.** The time for changing your post has run out. Ask an administrator.
+
+**My picture shows as a link.** It isn't one of the four kinds the forum can show. Save it as a JPEG and attach that.
+
+**My file was refused.** It's too big, or a kind the site doesn't allow. The message above the form says which.
+
+**I'm not getting forum emails.** Check **Email me new forum posts** under Preferences, then your junk mail. If there's no tick, none of your groups are emailed.
+
+**Can I be emailed only about my own topic?** No. Emails are for a whole category, and an administrator chooses which categories send them.
+
+# Part two: running the forum
+
+## 12. Who can do what
+
+| | What they can do |
+|---|---|
+| **Visitor**, not signed in | Read open categories. Nothing, if **Forum public?** is off. |
+| **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while |
+| **Administrator** | Also change or delete anyone's posts, make topics sticky or locked, and use the **Forum** tab in Radiant's admin |
+
+Administrators are users of Radiant's admin with the administrator tick. The forum has no other moderators: group admins and page editors are treated as any other reader.
+
+**Administrators can open and post in every category,** but the forum's own lists show only open ones and those for groups they're in. The Forum tab lists everything.
+
+## 13. Categories
+
+They're under **Forum → Categories** in the admin. The buttons there say "forum", which means the same as category.
+
+- **To add one,** choose **New forum**. Give it a name and, if you like, a description, which shows under the name.
+- **To change one,** click its name.
+- **To delete one,** choose **Remove**. **This deletes every topic and reply in it,** and can't be undone. The next page says how many. To keep them, move the topics first ([section 16](#16-looking-after-topics-and-posts)).
+
+Have at least one category before opening the forum. With only one, the category links and choices are mostly hidden, as there's nothing to choose between.
+
+## 14. Private categories
+
+On a category's page, **Access** says **Open** or **Restricted**. Click it, tick the groups, choose **Set access**, then save.
+
+- Only readers in one of the ticked groups can see the category, its topics, posts and files, or write there. They need to be in only one of them.
+- Others don't see it listed. Someone who follows a link to it is asked to sign in, or told which groups can see it.
+- With no groups ticked, it's open to everyone who can see the forum.
+
+**Changing the groups takes effect straight away, on old topics too.** Opening a private category makes everything already written there public.
+
+Groups are managed under **Readers → Groups**.
+
+## 15. Emailing a category's groups
+
+On the category's page, tick **Email new posts to these groups**. Everyone active in its groups is then emailed each new topic and reply, except the writer and anyone who has turned forum emails off.
+
+Nothing is sent:
+
+- for a category with no groups
+- for comments on pages
+- when a post is changed
+- until the site has a sender address in the Readers settings. The category's page warns you.
+
+**Think about numbers first.** Ten replies in a day is ten emails to each person. It suits a small group, such as a committee, better than all members.
+
+## 16. Looking after topics and posts
+
+**On the forum itself,** sign in as an administrator. Each post has two small links beside its date: **e** to edit it and **x** to delete it. On a post of your own that you can still change, you'll see **edit your post** instead.
+
+**In the admin,** the **Forum** tab lists every topic and post.
+
+| To do this | Do it here |
+|---|---|
+| Keep a topic at the top of its category | Edit the opening message and tick **Sticky** |
+| Stop new replies, from anyone | Edit the opening message and tick **Locked** |
+| Rename a topic | Edit the opening message, or **Forum → Topics** |
+| Move a topic to another category | Edit the opening message **on the forum**. The admin's page doesn't have the category. |
+| Correct a post's author or date | **Forum → Posts** |
+| Delete one reply | **x** on the forum, or **Forum → Posts → Remove** |
+| Delete a whole topic | **x** on its opening message, or **Forum → Topics → Remove** |
+
+- **Deleting can't be undone.** To end an argument but keep the record, lock the topic.
+- **Moving a topic changes who can read it,** if either category is private.
+- **When a reader is deleted,** their posts stay, shown as from "Reader deleted".
+
+## 17. Running page comments
+
+A page shows comments when its layout has the comments tag, `<r:comments:all />`. On the page's edit form, beside the layout, there are two ticks under **Comments**:
+
+- **visible:** the page shows its comments, and takes new ones while it's open to them
+- **closed:** the comments already there stay, but nobody can add more
+
+Comments also close by themselves a number of days after the page is published. The settings can change that, or stop new comments everywhere.
+
+A comment on a restricted page can only be read by those who can see the page. Comments are listed with the forum's messages under **Forum → Posts**, where they can be changed or removed.
+
+## 18. Settings
+
+They're under **Readers → Settings**, in the Forum settings section.
+
+| Setting | What it does |
+|---|---|
+| Forum name | What your site calls its forum. Leave it blank for "Forum". |
+| Forum public? | Off: only signed-in readers see any of it |
+| Forum pages cached? | Lets browsers keep copies of open pages for visitors who aren't signed in, which is quicker. They may see a page up to an hour old. |
+| Forum layout | The Radiant layout its pages use |
+| Enable editing toolbar | The row of buttons. Off: messages are plain text. It needs the CKEditor extension. |
+| Posts editable for | How many minutes people can change their own posts. Blank for no limit. |
+| Page comments allowed? | Off: no new comments on any page |
+| Pages commentable for | How many days after publishing a page takes comments. 0 for no limit. |
+| Posts have attachments? | Off: files can't be added, and those already attached aren't listed |
+| Show RSS links | Links to feeds, for people who use a feed reader |
+| Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
+| Maximum attachment size | In MB, for each file |
+
+A few others aren't on that page. Your web developer can set them, including `forum.help_url`, which adds a **Help** link to the forum's pages. It could lead to a page made from part one of this manual.
+
+## 19. Setting up a new forum
+
+1. **Settings:** choose the layout and a name, and decide whether visitors can read it.
+2. **Categories:** start with a few broad ones. Empty categories make a forum look unused, and more can be added later.
+3. **Private categories:** choose their groups **before** anyone writes there.
+4. **Emails:** check the site has a sender address, then tick the categories that should send them.
+5. **Help and rules:** put a sticky, locked topic at the top of a category, saying what the forum is for and how to behave.
+6. **Test it:** sign in as an ordinary reader. Start a topic, attach a picture, reply and search. Then sign out and check that private categories can't be seen.
+
+## 20. Common questions for administrators
+
+**Someone can't see a private category.** Check they're in one of its groups, under **Readers**. Being in a group above it or below it isn't enough.
+
+**I can't see a private category in the forum's lists, though I'm an administrator.** The lists show only your own groups'. Follow a topic's link from **Forum → Posts**, or add yourself to one of its groups.
+
+**Nobody is getting emails.** Check that the category has groups, that its email box is ticked, and that there's no warning about a sender address. If all three are right, ask your web developer whether the site's background jobs are running.
+
+**One person isn't getting emails.** They may have turned them off, not be in the group, or have no real email address. The person who wrote the post isn't emailed.
+
+**A visitor doesn't see a new post.** They may have a copy of the page up to an hour old. It's current for anyone signed in.
+
+**Someone wrote in the wrong category.** Edit the opening message on the forum and choose another.
+
+**Nobody can comment on a page.** Check the page's **visible** and **closed** ticks, how long ago it was published, and that comments are allowed in the settings.

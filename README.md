@@ -1,6 +1,6 @@
 # Forum for Radiant
 
-Discussion forums and page comments for a Radiant CMS site's readers.
+Discussion forums and page comments for a Radiant CMS site's readers. **How to use and run the forum is in the [forum manual](docs/manual.md);** this README is for developers.
 
 This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`. The old extension is in `legacy/`, unchanged, at 9f5438f: the version the NZFFA site runs (5518600), with its later fixes for deleted readers.
 
