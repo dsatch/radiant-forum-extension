@@ -61,21 +61,23 @@ module RadiantForum
     # older ones don't.
     RADIUS = %r{<(?=/?\w+:)}
 
-    # The smilies of the old toolbars: a letter or digit beside one means
-    # it's part of a word or an address.
-    SMILEYS = { "}:)" => "devil", ":)" => "happy", ":|" => "neutral", ":(" => "sad", ":D" => "grin", ":O" => "surprised",
-                ";)" => "wink", ":P" => "tongue", ":[" => "mad", "8|" => "shocked", ":@" => "lol", "B]" => "cool" }.freeze
-    OLD_SMILEYS = %w[angry smile bigsmile confused cool cry devil neutral sad shamed shocked surprised tongue wink].freeze
-    SMILEY = /(?<![[:alnum:]])(?:#{Regexp.union(SMILEYS.keys)}|:(?:#{OLD_SMILEYS.join("|")}):)(?![[:alnum:]])/
+    # The smilies of the old toolbars, shown as emoji: a letter or digit
+    # beside one means it's part of a word or an address.
+    SMILEYS = { "}:)" => "😈", ":)" => "🙂", ":|" => "😐", ":(" => "🙁", ":D" => "😁", ":O" => "😮", ";)" => "😉", ":P" => "😛",
+                ":[" => "😠", "8|" => "😲", ":@" => "😆", "B]" => "😎" }.freeze
+    OLD_SMILEYS = { "angry" => "😠", "smile" => "😄", "bigsmile" => "😁", "confused" => "😕", "cool" => "😎", "cry" => "😢",
+                    "devil" => "😈", "neutral" => "😐", "sad" => "🙁", "shamed" => "😳", "shocked" => "😲", "surprised" => "😮",
+                    "tongue" => "😛", "wink" => "😉" }.freeze
+    SMILEY = /(?<![[:alnum:]])(?:#{Regexp.union(SMILEYS.keys)}|:(?:#{OLD_SMILEYS.keys.join("|")}):)(?![[:alnum:]])/
 
     module_function
 
-    def show(text, formatted: false, image_path: nil)
+    def show(text, formatted: false, smilies: false)
       return clean(text) if formatted
 
       # Textile leaves empty paragraphs around HTML such as a table.
       html = clean(textile(text)).gsub(%r{<p>\s*</p>}, "")
-      image_path && html.match?(SMILEY) ? smilies(html, image_path) : html
+      smilies && html.match?(SMILEY) ? with_smilies(html) : html
     end
 
     def clean(html) = Sanitize.fragment(html.to_s, CONFIG).gsub(RADIUS, "&lt;").strip
@@ -89,25 +91,20 @@ module RadiantForum
     # editor gives.
     def blank?(html) = words(html).gsub(/[[:space:]]/, "").empty? && !html.to_s.match?(/<(img|table)\b/i)
 
-    # image_path gives the address of one of the extension's images.
-    def smilies(html, image_path)
+    def with_smilies(html)
       page = Nokogiri::HTML5.fragment(html)
       page.xpath(".//text()[not(ancestor::pre or ancestor::code)]").each do |node|
         next unless node.text.match?(SMILEY)
 
-        parts = node.text.split(/(#{SMILEY})/o).map { _1.match?(/\A#{SMILEY}\z/o) ? smiley(_1, image_path) : ERB::Util.html_escape(_1) }
+        parts = node.text.split(/(#{SMILEY})/o).map { _1.match?(/\A#{SMILEY}\z/o) ? smiley(_1) : ERB::Util.html_escape(_1) }
         node.replace(Nokogiri::HTML5.fragment(parts.join))
       end
       page.to_html.gsub(RADIUS, "&lt;")
     end
 
-    def smiley(text, image_path)
-      if (name = SMILEYS[text])
-        %(<img src="#{image_path.call("furniture/blank.png")}" alt="#{ERB::Util.html_escape(text)}" class="emoticon #{name}">)
-      else
-        name = text.delete(":")
-        %(<img src="#{image_path.call("emoticons/#{name}.gif")}" alt="(#{name})" title="#{name}" class="smiley">)
-      end
+    def smiley(text)
+      emoji = SMILEYS[text] || OLD_SMILEYS[text.delete(":")]
+      %(<span class="smiley" title="#{ERB::Util.html_escape(text)}">#{emoji}</span>)
     end
   end
 end

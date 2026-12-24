@@ -6,7 +6,6 @@ require "radiant_forum/post_text"
 
 class PostTextTest < Minitest::Test
   Text = RadiantForum::PostText
-  IMAGES = ->(name) { "/images/#{name}" }
 
   def test_old_posts_are_textile
     assert_equal "<p>Some <strong>bold</strong> words<br>\nand a <a href=\"http://example.nz\">link</a></p>",
@@ -47,26 +46,26 @@ class PostTextTest < Minitest::Test
     ['<r:snippet name="x" />', "&lt;r:title /&gt;", '<p title="<r:title />">x</p>', '<img src="/a.jpg" alt="</r:if_content><r:title/>">',
      '<a href="/<r:slug/>">x</a>', "<r:<r:title/>title/>", "== <r:title /> ==", "@<r:title />@", '<p title="<reader:name/>">x</p>',
      ':) <p title="<r:title />">:)</p>'].each do |text|
-      [Text.show(text, image_path: IMAGES), Text.show(text, formatted: true)].each { refute_match(%r{</?\w+:}, _1, text) }
+      [Text.show(text, smilies: true), Text.show(text, formatted: true)].each { refute_match(%r{</?\w+:}, _1, text) }
     end
   end
 
   def test_smilies
-    assert_equal '<p>Hi <img src="/images/furniture/blank.png" alt=":)" class="emoticon happy"></p>', Text.show("Hi :)", image_path: IMAGES)
-    assert_includes Text.show("Hi :smile:", image_path: IMAGES), 'src="/images/emoticons/smile.gif"'
-    assert_includes Text.show("}:)", image_path: IMAGES), "emoticon devil"
+    assert_equal '<p>Hi <span class="smiley" title=":)">🙂</span></p>', Text.show("Hi :)", smilies: true)
+    assert_includes Text.show("Hi :smile:", smilies: true), "😄"
+    assert_includes Text.show("}:)", smilies: true), "😈"
   end
 
   def test_smilies_only_on_their_own
     ["http://example.nz/a:Dog", "TIME:Date", "a (see 1:8|9) b", "ratio 3:Pine"].each do |text|
-      refute_includes Text.show(text, image_path: IMAGES), "<img", text
+      refute_includes Text.show(text, smilies: true), "smiley", text
     end
-    refute_includes Text.show("@code :)@", image_path: IMAGES), "<img"
-    refute_includes Text.show("<p>Hi :)</p>", formatted: true, image_path: IMAGES), "<img"
+    refute_includes Text.show("@code :)@", smilies: true), "smiley"
+    refute_includes Text.show("<p>Hi :)</p>", formatted: true, smilies: true), "smiley"
   end
 
   def test_smilies_leave_escaped_text_escaped
-    assert_includes Text.show("a &lt;b&gt; :)", image_path: IMAGES), "a &lt;b&gt; <img"
+    assert_includes Text.show("a &lt;b&gt; :)", smilies: true), "a &lt;b&gt; <span"
   end
 
   def test_words_and_blank

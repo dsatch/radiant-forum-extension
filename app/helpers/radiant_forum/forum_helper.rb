@@ -18,7 +18,7 @@ module RadiantForum
     def feed_link(url)
       return unless Settings.on?("forum.offer_rss?")
 
-      link_to image_tag("furniture/feed_14.png", alt: t("forum_extension.rss_feed")), url, class: "rssfeed"
+      link_to image_tag("furniture/feed.svg", alt: t("forum_extension.rss_feed")), url, class: "rssfeed"
     end
 
     def link_to_topic(topic, title: nil, **options)

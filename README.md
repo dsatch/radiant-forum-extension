@@ -33,7 +33,7 @@ They're sent by Active Job, so a writer isn't kept waiting. Rails' own default q
 
 ### The editor
 
-With the [CKEditor extension](https://github.com/dsatch/radiant-ck_editor_filter-extension) installed, posts are written in an editor with headings, lists, quotes, alignment, links, pictures and tables. Without it, or with `forum.toolbar?` off, they're written in a text box, in Textile with smilies, as before.
+With the [CKEditor extension](https://github.com/dsatch/radiant-ck_editor_filter-extension) installed, posts are written in an editor with headings, lists, quotes, alignment, links, pictures and tables. Without it, or with `forum.toolbar?` off, they're written in a text box, in Textile with smilies, as before, now shown as emoji.
 
 What's shown is always cleaned: scripts, most styles and all Radius tags are removed.
 
@@ -102,7 +102,7 @@ Not kept: moderators, which had no table; the old email about new posts, which w
 
 ## Acknowledgements
 
-William Ross of spanner ltd wrote the original. Benny Degezelle, Craig Ambrose and Robert Guthrie worked on it after that. Rails 8 version by Dean Satchell.
+William Ross of spanner ltd wrote the original, based on Beast, the Ruby on Rails forum by Rick Olson and Josh Goebel. Benny Degezelle, Craig Ambrose and Robert Guthrie worked on it after that. Rails 8 version by Dean Satchell.
 
 ## Licence
 

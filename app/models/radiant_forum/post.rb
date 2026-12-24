@@ -65,7 +65,7 @@ module RadiantForum
 
     # The text to show, safe (see PostText).
     def body_html
-      PostText.show(body, formatted: formatted?, image_path: ActionController::Base.helpers.method(:image_path)).html_safe
+      PostText.show(body, formatted: formatted?, smilies: true).html_safe
     end
 
     # Its words, and the first of them.
