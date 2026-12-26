@@ -222,8 +222,16 @@ class PagesTest < ActionDispatch::IntegrationTest
     reset!
     sign_in author
     get "/account"
-    assert_match "Your latest forum posts", response.body
-    assert_select ".dashboard_module li.post", 2
+    assert_select ".forum_posts h3", "Your latest forum posts"
+    assert_select ".forum_posts li.post", 2
+    settings("forum.name" => "Archive")
+    author.posts.each(&:destroy)
+    get "/account"
+    assert_select ".forum_posts h3", "Your latest Archive"
+    assert_select ".forum_posts p", "You haven't posted anything yet."
+    assert_select ".forum_posts a[href='/forum/topics']", "Go to Archive"
+    parts = Radiant::AdminUI.instance.account.dashboard.main
+    assert_equal parts.index("radiant_forum/dashboard/posts") + 1, parts.index("radiant_reader/dashboard/messages"), "after the groups"
   end
 
   test "signing in can lead to the forum" do

@@ -95,7 +95,12 @@ en:
       other: "%{count} forum messages"
     create_forum: Create category
     dashboard:
-      posts_and_comments: Your latest forum posts and page comments
+      your_latest: "Your latest %{forum}"
+      # In place of the forum's name, without one in the settings.
+      posts: forum posts
+      the_forum: the forum
+      none_yet: You haven't posted anything yet.
+      go_to: "Go to %{forum}"
     definitely_remove_post: 'Yes: delete it'
     delete_your_post: delete it
     description: Description

@@ -24,7 +24,7 @@ module RadiantForum
       [:page, :edit, :layout, "radiant_forum/admin/pages/edit_commentability", {}],
       [:reader_configuration, :show, :settings, "radiant_forum/admin/reader_configuration/forum", { after: "administration" }],
       [:reader_configuration, :edit, :form, "radiant_forum/admin/reader_configuration/edit_forum", {}],
-      [:account, :dashboard, :main, "radiant_forum/dashboard/posts", {}],
+      [:account, :dashboard, :main, "radiant_forum/dashboard/posts", { before: "radiant_reader/dashboard/messages" }],
       [:account, :show, :main, "radiant_forum/accounts/posts", {}],
       [:account, :edit, :form, "radiant_forum/accounts/edit_emails", { before: "buttons" }]
     ].freeze

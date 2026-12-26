@@ -1,10 +1,19 @@
+<%# After the reader's groups, under the forum's own name (Dean, 26 Dec 2026). %>
 <% posts = current_reader.posts.limit(10).to_a %>
-<% if posts.any? %>
-  <div class="dashboard_module">
-    <h3><%= t('forum_extension.dashboard.posts_and_comments') %></h3>
+<div class="dashboard_module forum_posts">
+  <h3><%= t('forum_extension.dashboard.your_latest', forum: forum_name(t('forum_extension.dashboard.posts'))) %></h3>
+  <% if posts.any? %>
     <ul>
       <%= render partial: 'radiant_forum/posts/summary', collection: posts, as: :post %>
     </ul>
-    <p><%= link_to t('forum_extension.new_topic'), radiant_forum.new_post_path, class: 'post' %></p>
-  </div>
-<% end %>
+  <% else %>
+    <p><%= t('forum_extension.dashboard.none_yet') %></p>
+  <% end %>
+  <p>
+    <%= link_to t('forum_extension.dashboard.go_to', forum: forum_name(t('forum_extension.dashboard.the_forum'))), radiant_forum.topics_path %>
+    <% if forum_choices.any? %>
+      <br>
+      <%= link_to t('forum_extension.new_topic'), radiant_forum.new_post_path, class: 'post' %>
+    <% end %>
+  </p>
+</div>
