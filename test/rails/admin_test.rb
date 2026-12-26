@@ -113,6 +113,10 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_select "#forum_settings p.ruled", RadiantForum::Settings::SHOWN.size
     get "/admin/reader_settings/edit"
     RadiantForum::Settings::SHOWN.each { |key| assert_select "[name='config[#{key}]']", { minimum: 1 }, key }
+    # Its Edit opens only this section (Dean, 26 Dec 2026).
+    get "/admin/reader_settings/edit", params: { section: "forum" }
+    assert_select "form.reader_settings fieldset", 1
+    assert_select "form.reader_settings fieldset [name^='config[forum.']"
     assert_no_match(/translation missing/i, response.body)
     get "/admin/forum/forums"
     ["/admin/forum/topics", "/admin/forum/forums", "/admin/forum/posts"].each { assert_select "a[href='#{_1}']" }

@@ -1,6 +1,8 @@
-<fieldset>
-  <h3><%= t('forum_extension.forum_configuration') %></h3>
-  <% RadiantForum::Settings::SHOWN.each do |key| %>
-    <p><%= edit_config key %></p>
-  <% end %>
-</fieldset>
+<% if settings_section?(:forum) %>
+  <fieldset>
+    <h3><%= t('forum_extension.forum_configuration') %></h3>
+    <% RadiantForum::Settings::SHOWN.each do |key| %>
+      <p><%= edit_config key %></p>
+    <% end %>
+  </fieldset>
+<% end %>
