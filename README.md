@@ -9,6 +9,10 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 - **Forums** (shown as categories) hold topics, and topics hold posts. A reply can have comments, one level deep (`posts.parent_id`). Readers start topics, reply, comment and quote, and can change a post for a while after writing it (`forum.editable_period`), or until someone replies (`forum.editable_until_reply?`), or delete it, unless someone has answered it. A reply removed from above its comments leaves its place, blanked (`posts.removed_at`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
+- **Pictures** can be pasted or dragged into the editor. Each is uploaded at once (`post_attachments.pasted`), seen only by its reader until the post is saved, and deleted when it's taken out of the text. Have cron delete those never posted, after two weeks: `30 3 * * * cd /path/to/site && bin/rails radiant_forum:tidy_pictures`
+- **Photos** are made ready when they're added (`RadiantForum::Photo`): no larger than `forum.attachment.picture_size`, turned upright, and without where they were taken unless `forum.attachment.keep_location?` is on. HEIC becomes JPEG, if the server's libvips can read it: `bin/rails runner 'p RadiantForum::Photo.reads_heic?'`. If it can't, HEIC photos are refused, or kept as files when locations are kept. `radiant_forum:clean_photos` takes the location out of pictures already there, which can't be undone.
+- **Drafts** of new posts are kept by the browser (localStorage) for a week, until they're posted or the reader signs out.
+- **Similar topics** are listed as a new topic's title is typed, by the words in topics' titles and posts.
 - **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Whoever follows a topic is emailed about it too, whatever the forum's tick, while they can see it. Readers choose an email for each post, one daily summary or none (`readers.forum_email_choice`), on the account page or from the link in each email. Nothing is sent for page comments, or to the membership manager's placeholder addresses.
 - **Following and hiding**: a reader can follow a topic, which posting in it also does, or hide it from their lists and emails. That, and when they last read it, is in `forum_topic_readers`. Posts since then are marked as new, but none from before the reader joined, or before the site had this (`readers.forum_read_at`).
 - **Daily summaries**: turn on `forum.daily_summaries?` and set `site.host`, and have cron send them: `0 7 * * * cd /path/to/site && bin/rails radiant_forum:daily_summaries`. Readers aren't offered them until the setting is on.
@@ -90,6 +94,8 @@ On the Readers settings page, except the last six.
 | `forum.offer_rss?` | false | shows links to the feeds |
 | `forum.attachment.content_types` | | the types allowed, with commas; blank for any |
 | `forum.attachment.max_size` | 10 | MB |
+| `forum.attachment.picture_size` | 2000 | pixels, a picture's longest side; blank or 0 for no limit |
+| `forum.attachment.keep_location?` | false | keeps where photos were taken in them |
 | `forum.cache_duration` | 60 | minutes |
 | `forum.default_forum` | | where a topic goes if its form doesn't say |
 | `forum.paginate_posts?`, `forum.posts_per_page` | true, 20 | |

@@ -9,7 +9,9 @@
 // - attached pictures open over the page;
 // - the search form shows its results in #results, if the layout has one;
 // - the buttons to follow and hide topics work in place;
-// - a form's button works only once.
+// - what's being written is kept in the browser until it's posted;
+// - topics like a new one's title are shown under it;
+// - a form's button works only once, and waits for pictures to upload.
 //
 // Forms are sent as any form is, so the page comes back with the new post,
 // or with what's wrong. Not kept from the old one: hiding a topic's first
@@ -57,10 +59,18 @@ async function openForm(link, holder) {
 // CKEditor, when it's in a text box's place.
 const editorFor = (textarea) => textarea.parentElement.querySelector(".ck-editor__editable")?.ckeditorInstance
 
-// The cursor at the end of what's written.
+// The cursor at the end of what's written: after a picture or table there,
+// on a new line, as otherwise it would be selected, and then replaced.
 function goToEnd(textarea) {
   const editor = editorFor(textarea)
-  if (editor) editor.model.change((writer) => writer.setSelection(editor.model.document.getRoot(), "end"))
+  if (editor) {
+    const root = editor.model.document.getRoot()
+    editor.model.change((writer) => {
+      const last = root.getChild(root.childCount - 1)
+      if (last && editor.model.schema.isObject(last)) writer.appendElement("paragraph", root)
+      writer.setSelection(root, "end")
+    })
+  }
   else textarea.setSelectionRange(textarea.value.length, textarea.value.length)
 }
 
@@ -184,8 +194,145 @@ async function chooseInPlace(form, button) {
   }
 }
 
+// Drafts. What's written in a form with a data-draft is kept in this browser,
+// under that name, which starts with the reader's id. It's for a week from
+// when they last wrote, and goes once it's posted or they sign out.
+const DRAFT = "radiant-forum-draft:"
+const DRAFT_KEPT_FOR = 7 * 24 * 60 * 60 * 1000
+const saving = new Map()
+
+// Storage can be full, or turned off: then there are no drafts.
+function drafts(work) {
+  try {
+    return work(window.localStorage)
+  } catch (error) {
+    console.warn("Drafts can't be kept", error)
+  }
+}
+
+const readDraft = (form) => drafts((storage) => JSON.parse(storage.getItem(DRAFT + form.dataset.draft)))
+
+function forgetDrafts(unwanted) {
+  drafts((storage) => Object.keys(storage).filter((key) => key.startsWith(DRAFT) && unwanted(key, storage)).forEach((key) => storage.removeItem(key)))
+}
+
+function tidyDrafts() {
+  const cookie = (name) => document.cookie.split("; ").find((one) => one.startsWith(`${name}=`))?.split("=")[1]
+  const forget = (name) => { document.cookie = `${name}=; path=/; max-age=0` }
+  const posted = cookie("forum_posted")
+  const signedOut = cookie("forum_signed_out")
+  forgetDrafts((key, storage) => {
+    if (signedOut || key === DRAFT + posted) return true
+    try {
+      return !(JSON.parse(storage.getItem(key)).at > Date.now() - DRAFT_KEPT_FOR)
+    } catch {
+      return true
+    }
+  })
+  if (posted) forget("forum_posted")
+  if (signedOut) forget("forum_signed_out")
+}
+
+const titleIn = (form) => form.querySelector("input[name='post[topic_attributes][name]']")
+const forumIn = (form) => form.querySelector("select[name='post[topic_attributes][forum_id]']")
+
+function saveDraft(form) {
+  clearTimeout(saving.get(form))
+  if (!saving.delete(form) || form.dataset.sent) return
+  const textarea = form.querySelector("textarea")
+  const editor = editorFor(textarea)
+  const body = editor ? editor.getData() : textarea.value
+  const title = titleIn(form)?.value || ""
+  const key = DRAFT + form.dataset.draft
+  drafts((storage) => {
+    if (!body.trim() && !title.trim()) return storage.removeItem(key)
+    storage.setItem(key, JSON.stringify({ at: Date.now(), body, title, forum: forumIn(form)?.value, html: !!editor }))
+  })
+}
+
+function saveSoon(form) {
+  clearTimeout(saving.get(form))
+  saving.set(form, setTimeout(() => saveDraft(form), 800))
+}
+
+const saveAll = () => [...saving.keys()].forEach(saveDraft)
+
+// Into a form nothing has been written in: one that came back with what's
+// wrong has its words already.
+function restoreDraft(form) {
+  if (form.dataset.restored) return
+  const textarea = form.querySelector("textarea")
+  const editor = editorFor(textarea)
+  if (!editor && form.querySelector("[data-member-editor]")) return // it's still starting
+  form.dataset.restored = "true"
+  const draft = readDraft(form)
+  const title = titleIn(form)
+  if (!draft || draft.html !== !!editor || (editor ? editor.getData() : textarea.value) || title?.value) return
+  editor ? editor.setData(draft.body) : (textarea.value = draft.body)
+  if (title) title.value = draft.title
+  const forum = forumIn(form)
+  if (forum && [...forum.options].some((option) => option.value === draft.forum)) forum.value = draft.forum
+  form.querySelector(".draft_note").hidden = false
+}
+
+function discardDraft(form) {
+  const textarea = form.querySelector("textarea")
+  const editor = editorFor(textarea)
+  editor ? editor.setData("") : (textarea.value = "")
+  if (titleIn(form)) titleIn(form).value = ""
+  clearTimeout(saving.get(form))
+  saving.delete(form)
+  drafts((storage) => storage.removeItem(DRAFT + form.dataset.draft))
+  form.querySelector(".draft_note").hidden = true
+  startWriting(form)
+}
+
+// Topics like the title being typed, the latest one asked for.
+let asked = 0
+let asking
+function showSimilar(field) {
+  const box = field.form.querySelector("[data-similar]")
+  if (!box) return
+  clearTimeout(asking)
+  asking = setTimeout(async () => {
+    const mine = ++asked
+    const title = field.value.trim()
+    let html = ""
+    try {
+      if (title.length > 3) html = await fetchFragment(`${box.dataset.similar}?${new URLSearchParams({ title })}`)
+    } catch (error) {
+      console.warn("Similar topics couldn't be found", error)
+    }
+    if (mine !== asked) return
+    box.innerHTML = html
+    box.hidden = !html.trim()
+  }, 400)
+}
+
+// Pictures still on their way to the server. The form is sent when they're
+// there, unless one of them failed.
+function waitForPictures(form) {
+  const editor = editorFor(form.querySelector("textarea"))
+  if (!editor?.plugins.has("PendingActions") || !editor.plugins.has("FileRepository")) return false
+  const pending = editor.plugins.get("PendingActions")
+  if (!pending.hasAny) return false
+  const pictures = [...editor.plugins.get("FileRepository").loaders]
+  const button = form.querySelector("[type=submit]")
+  button?.classList.add("waiting")
+  if (!form.dataset.waiting) {
+    form.dataset.waiting = "true"
+    pending.once("change:hasAny", () => {
+      delete form.dataset.waiting
+      button?.classList.remove("waiting")
+      if (!pictures.some((picture) => ["error", "aborted"].includes(picture.status))) form.requestSubmit(button)
+    })
+  }
+  return true
+}
+
 // Buttons that need the script are hidden until it's here.
 function prepare(box) {
+  box.querySelectorAll("form[data-draft]").forEach(restoreDraft)
   box.querySelectorAll("button[data-insert-into]").forEach((button) => { button.hidden = false })
   if (document.querySelector(".replyform")) box.querySelectorAll("button[data-quote]").forEach((button) => { button.hidden = false })
 }
@@ -204,6 +351,11 @@ document.addEventListener("click", (event) => {
     openPicture(picture)
   } else if (event.target.closest("button[data-quote]")) {
     quote(event.target.closest("button[data-quote]"))
+  } else if (event.target.closest("button[data-discard-draft]")) {
+    discardDraft(event.target.closest("form"))
+  } else if (event.target.closest("a[href$='/logout']")) {
+    saving.clear()
+    forgetDrafts(() => true)
   } else if (insert) {
     insertAttachment(insert)
   }
@@ -221,10 +373,29 @@ document.addEventListener("submit", (event) => {
     if (!form.matches(".waiting")) chooseInPlace(form, event.submitter)
   } else if (form.matches(".forum_post_form, .post_removal form")) {
     if (form.dataset.sent) return event.preventDefault()
+    if (form.querySelector("textarea") && waitForPictures(form)) return event.preventDefault()
+    if (form.dataset.draft) saveDraft(form)
     form.dataset.sent = "true"
     form.querySelector("[type=submit]")?.classList.add("waiting")
   }
 })
+
+document.addEventListener("input", (event) => {
+  const form = event.target.closest(".forum_post_form")
+  if (!form) return
+  if (form.dataset.draft && form.dataset.restored) saveSoon(form)
+  if (event.target === titleIn(form)) showSimilar(event.target)
+})
+document.addEventListener("member-editor:ready", (event) => {
+  const form = event.target.closest("form[data-draft]")
+  if (form) restoreDraft(form)
+})
+document.addEventListener("member-editor:change", (event) => {
+  const form = event.target.closest("form[data-draft]")
+  if (form?.dataset.restored) saveSoon(form)
+})
+window.addEventListener("pagehide", saveAll)
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveAll() })
 
 // Back to a page that was left by sending its form: it can be sent again.
 window.addEventListener("pageshow", () => {
@@ -234,4 +405,5 @@ window.addEventListener("pageshow", () => {
   })
 })
 
+tidyDrafts()
 prepare(document)

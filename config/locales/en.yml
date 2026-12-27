@@ -41,13 +41,16 @@ en:
               attachment_too_big: "%{filename} is too big: files can be up to %{count} MB"
               attachment_wrong_type: "%{filename} isn't a kind of file that can be attached here"
               attachment_unreadable: "%{filename} couldn't be read as a picture, or is too large a picture"
+              attachment_not_converted: "%{filename} is a kind of photo this website can't show. Save it as a JPEG first."
   config:
     forum:
       allow_attachments?: Posts have attachments?
       allow_page_comments?: Page comments allowed?
       attachment:
         content_types: Permitted content types
+        keep_location?: Keep where photos were taken?
         max_size: Maximum attachment size
+        picture_size: Largest picture, longest side
       cached?: Forum pages cached?
       commentable_period: Pages commentable for
       editable_period: Posts editable for
@@ -211,6 +214,13 @@ en:
     in_topic: in the topic
     insert_after_saving: Once your post is saved, edit it to put attached pictures or files into the text.
     insert_attachment: Insert into text
+    paste_pictures: "To put a picture among your words, paste it, drag it in, or use the picture button above."
+    draft_kept: "We've kept what you were writing."
+    discard_draft: Discard it
+    similar_topics: Has this been discussed already?
+    no_attachments: Pictures can't be added here.
+    not_a_picture: Only pictures can go among your words. Use Attach files for anything else.
+    too_many_waiting: "You've added a lot of pictures without posting them. Post some first, or try again later."
     is_hidden: Hidden from your lists and emails
     latest_activity: latest activity
     latest_posts: Latest posts
@@ -343,3 +353,6 @@ en:
     under: under
     will_follow: "You'll follow this topic once you post."
     wrote: "%{name} wrote:"
+  # Radiant has the other units its settings use.
+  units:
+    pixels: pixels

@@ -21,6 +21,14 @@ module RadiantForum
       render_page_or_feed(@topic)
     end
 
+    # For the form that starts a topic, as its title is typed.
+    def similar
+      require_activated_reader
+      @topics = Topic.visible_to(current_reader).like(params[:title].to_s).limit(5)
+      expires_now
+      fragment "radiant_forum/topics/similar", topics: @topics
+    end
+
     private
 
     def listed(show)

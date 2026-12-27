@@ -10,6 +10,35 @@ namespace :radiant_forum do
   end
 end
 
+# For the site's cron job, once a day:
+#
+#   30 3 * * *  cd /path/to/site && bin/rails radiant_forum:tidy_pictures
+namespace :radiant_forum do
+  desc "Delete pictures that were pasted into a post but never posted"
+  task tidy_pictures: :environment do
+    adapter = ActiveJob::Base.queue_adapter
+    adapter.immediate = true if adapter.respond_to?(:immediate=)
+    count = RadiantForum::PostAttachment.tidy
+    puts "Forum pictures never posted: #{count} deleted." if count.positive?
+  end
+
+  desc "Take the place they were taken out of the pictures already here. This can't be undone."
+  task clean_photos: :environment do
+    abort "The setting to keep photos' locations is on, so none were changed." if RadiantForum::Photo.keep_location?
+
+    adapter = ActiveJob::Base.queue_adapter
+    adapter.immediate = true if adapter.respond_to?(:immediate=)
+    cleaned, failed = 0, []
+    RadiantForum::PostAttachment.where(file_content_type: RadiantForum::PostAttachment::IMAGES).find_each do |attachment|
+      cleaned += 1 if attachment.clean!
+    rescue Vips::Error, ActiveStorage::Error => e
+      failed << "#{attachment.id}, #{attachment.filename}: #{e.message.lines.first&.strip}"
+    end
+    puts "#{cleaned} pictures cleaned."
+    failed.each { puts "Couldn't be read: attachment #{_1}" }
+  end
+end
+
 # Answers to forum emails, for the site's cron job, every two minutes:
 #
 #   */2 * * * *  cd /path/to/site && bin/rails radiant_forum:collect_replies

@@ -1,7 +1,14 @@
 <%# Its script sets up the file list, and is the same one the r:forum_js tag gives. %>
 <% textarea = ["post_body", post.id || "new", *post.parent_id].join("_") %>
 <%= form_with model: post, scope: :post, url: post.persisted? ? post_path(post) : posts_path, multipart: true,
-              id: ["post_form", *post.id, *post.parent_id].join("_"), class: 'friendly forum_post_form' do |f| %>
+              id: ["post_form", *post.id, *post.parent_id].join("_"), class: 'friendly forum_post_form', data: { draft: draft_key(post) } do |f| %>
+  <% if draft_key(post) %>
+    <%= hidden_field_tag :draft, draft_key(post), id: nil %>
+    <p class="draft_note" hidden role="status">
+      <%= t('forum_extension.draft_kept') %>
+      <button type="button" data-discard-draft><%= t('forum_extension.discard_draft') %></button>
+    </p>
+  <% end %>
   <% if post.errors.any? %>
     <ul class="error_list">
       <% post_errors(post).each do |message| %>
@@ -27,6 +34,9 @@
           </span>
         <% end %>
       </p>
+      <% unless post.persisted? %>
+        <div class="similar_topics" data-similar="<%= similar_topics_path %>" aria-live="polite" hidden></div>
+      <% end %>
       <% if using_forums? %>
         <p>
           <%= tf.label :forum_id, class: 'required' %>

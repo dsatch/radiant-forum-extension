@@ -92,7 +92,28 @@ module RadiantForum
       return unless forum_editor?
 
       html = PostText.show(post.body) unless post.formatted? || post.body.blank?
-      render "radiant_ck_editor_filter/member_editor", textarea:, flag: "formatted", html:, rich: true
+      render "radiant_ck_editor_filter/member_editor", textarea:, flag: "formatted", html:, rich: true, upload: picture_upload
+    end
+
+    # Where the editor sends a pasted picture, and the kinds it takes. An
+    # iPhone makes a JPEG itself of a photo when HEIC isn't among them.
+    def picture_upload
+      return unless Settings.on?("forum.allow_attachments?")
+
+      { url: radiant_forum.post_attachments_path, types: %w[jpeg png gif webp] + (Photo.reads_heic? ? %w[heic heif] : []) }
+    end
+
+    # What the browser keeps a draft under: whose it is, and what it's for.
+    # Nothing for a post that's being changed.
+    def draft_key(post)
+      return if post.persisted? || current_reader.nil?
+
+      place = if post.page then "page-#{post.page.id}"
+              elsif post.parent then "comment-#{post.parent.id}"
+              elsif post.topic&.persisted? then "topic-#{post.topic.id}"
+              else "new"
+              end
+      "#{current_reader.id}-#{place}"
     end
 
     def forum_script = tag.script(type: "module", src: asset_path("forum.js"))

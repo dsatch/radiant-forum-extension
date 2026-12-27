@@ -1,0 +1,9 @@
+<%# Under a new topic's title: what's been discussed already. They open in a new tab, so what's been written stays. %>
+<% if topics.any? %>
+  <p><%= t('forum_extension.similar_topics') %></p>
+  <ul>
+    <% topics.each do |topic| %>
+      <li><%= link_to_topic(topic, target: '_blank') %></li>
+    <% end %>
+  </ul>
+<% end %>

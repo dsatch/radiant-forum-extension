@@ -9,6 +9,7 @@ RadiantForum::Engine.routes.draw do
     resources :forums, only: %i[index show] do
       resources :topics, only: %i[index show]
     end
+    get "topics/similar", to: "topics#similar", as: :similar_topics
     resources :topics, only: %i[index show] do
       resources :posts, only: %i[index show new create edit update destroy]
     end
@@ -17,7 +18,7 @@ RadiantForum::Engine.routes.draw do
     end
     post "topics/read", to: "topic_readers#read_all", as: :read_topics
     post "topics/:id/choice", to: "topic_readers#update", as: :topic_choice
-    resources :post_attachments, only: :show
+    resources :post_attachments, only: %i[show create]
     # Choosing forum emails, from a link in one.
     get "emails/:token", to: "email_choices#show", as: :email_choice, format: false
     post "emails/:token", to: "email_choices#update", format: false

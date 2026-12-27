@@ -100,6 +100,8 @@ It shows the forum topics with something new, then your latest posts, and has yo
 4. Write your message, and attach any files.
 5. Choose **Post topic**.
 
+As you type the title, topics like it may appear beside it, under **Has this been discussed already?** They open in a new tab, so you don't lose what you've written.
+
 If something is missing, such as the title, the form comes back and says so. Your message is kept, but choose any files again.
 
 ## 4. Replying
@@ -129,6 +131,8 @@ Most sites show a row of buttons above the message:
 
 You can paste from Word. Unusual fonts and colours may be dropped.
 
+**If you're interrupted,** what you've written is kept in your browser for a week. Go back to the same form, on the same device, and it's there: **We've kept what you were writing.** Choose **Discard it** to start again. It's deleted once you post it, or log out. Changes to a post you've already made aren't kept, and nor are attached files.
+
 **Smileys:** type `:)`, `;)`, `:(` or `:D` and it shows as a face once saved.
 
 **If there are no buttons,** the message is written as plain text with a few marks:
@@ -145,14 +149,23 @@ Leave an empty line between paragraphs, and before a list.
 
 ## 6. Pictures and files
 
-**To attach files,** choose them beside **Attach files** before you save. You can choose several at once.
+**To put a picture in your message,** paste it, drag it in, or choose the picture button at the start of the row above the message. It appears where your cursor is, and you can carry on writing below it. Click a picture to place it left, centre or right, or to give it a caption. Nobody else sees it until you post.
+
+**To attach files,** such as a PDF, choose them beside **Attach files** before you save. You can choose several at once.
 
 - JPEG, PNG, GIF and WebP pictures show as small pictures under your message. Click one to see it larger, and use the arrow keys to move between them.
 - Anything else shows as a link.
 - There's a size limit, usually 10 MB for each file. Some sites only allow certain kinds.
-- iPhone photos in HEIC format can be attached, but show as a link and not as a picture. Save them as JPEG first.
 
-**To put a picture among your words,** attach it and save. Then edit your post, click where you want it, and choose **Insert into text** beside the picture. Save again. Copying and pasting a picture into the message doesn't work: attach it instead.
+**What happens to your photos:**
+
+- Large ones are made smaller, usually to 2,000 pixels on the longest side. The full-size original isn't kept on the website, so keep your own.
+- Most phones record where a photo was taken. The website removes that, unless an administrator has chosen to keep it. Videos, and files that aren't pictures, are left as they are and may still say.
+- iPhone photos (HEIC) are changed to JPEG. If the website can't do that, it says so: save the photo as a JPEG first.
+
+**If there are no buttons above the message,** attach the picture and save. Then edit your post, click where you want it, and choose **Insert into text** beside the picture. Save again.
+
+**To take a picture out of your message,** edit your post, click the picture, press Delete, and save.
 
 **To take a file off,** edit your post, tick **remove** beside the file, and save.
 
@@ -354,7 +367,9 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Offer one daily summary of forum emails? | People can choose one email a day. Your web developer sets it up first: see [section 15](#15-emailing-a-categorys-groups). |
 | Show RSS links | Links to feeds, for people who use a feed reader |
 | Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
-| Maximum attachment size | In MB, for each file |
+| Maximum attachment size | In MB, for each file. Photos are measured after they've been made smaller. |
+| Largest picture, longest side | In pixels. Larger photos are made smaller when they're added, and the original isn't kept. Blank or 0 leaves their size alone. |
+| Keep where photos were taken? | Off: a photo's location is removed when it's added. On: it stays in the photo, and anyone who can see the photo can find it out. Changing this only affects photos added afterwards. |
 
 A few others aren't on that page. Your web developer can set them, including `forum.help_url`, which adds a **Help** link to the forum's pages. It could lead to a page made from part one of this manual.
 

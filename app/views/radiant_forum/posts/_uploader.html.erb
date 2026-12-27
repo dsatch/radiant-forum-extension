@@ -24,7 +24,7 @@
       <label><%= t('forum_extension.attach_files') %>
         <%= file_field_tag 'post[files][]', multiple: true, id: nil, class: 'filefield', accept: RadiantForum::PostAttachment.content_types.join(',').presence %></label>
       <br>
-      <span class="formnote"><%= t('forum_extension.insert_after_saving') %></span>
+      <span class="formnote"><%= forum_editor? ? t('forum_extension.paste_pictures') : t('forum_extension.insert_after_saving') %></span>
     </p>
   </div>
 <% end %>

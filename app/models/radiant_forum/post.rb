@@ -150,7 +150,8 @@ module RadiantForum
     def clean_body
       return unless formatted? && (body_changed? || formatted_changed?)
 
-      self.body = PostText.clean(body)
+      # Without the empty lines an editor leaves at the end.
+      self.body = PostText.clean(body).sub(%r{(\s*<p>(&nbsp;|<br>|[[:space:]])*</p>)+\s*\z}, "")
       self.body = "" if PostText.blank?(body)
     end
 

@@ -26,6 +26,24 @@ module RadiantForum
     scope :hidden_by, ->(reader) { where(id: TopicReader.hiding.where(reader_id: reader.id).select(:topic_id)) }
     scope :new_to, ->(reader) { where(id: Post.new_to(reader).select(:topic_id)) }
 
+    # Those about the same thing, going by the words of a title: closest
+    # first, then latest. A word in a topic's title counts for more than one
+    # in its posts, and a third of what there could be is enough.
+    scope :like, lambda { |title|
+      words = Post.stopped(title.first(255)).split.select { _1.length > 2 }.map { _1.length > 4 ? _1.delete_suffix("s") : _1 }.uniq.first(8)
+      next none if words.empty?
+
+      scores = words.map do |word|
+        sanitize_sql_array([<<~SQL.squish, { word: "%#{sanitize_sql_like(word)}%" }])
+          CASE WHEN LOWER(topics.name) LIKE :word THEN 3
+               WHEN EXISTS (SELECT 1 FROM posts WHERE posts.topic_id = topics.id AND posts.removed_at IS NULL AND posts.search_text LIKE :word) THEN 1
+               ELSE 0 END
+        SQL
+      end
+      score = "(#{scores.join(" + ")})"
+      where("#{score} >= ?", words.size).order(Arel.sql("#{score} DESC, topics.replied_at DESC, topics.id DESC"))
+    }
+
     def visible_to?(reader = nil) = forum ? forum.visible_to?(reader) : (!reader.nil? || Forum.public?)
 
     def first_post = posts.first

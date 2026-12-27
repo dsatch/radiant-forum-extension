@@ -1,4 +1,5 @@
-<% attachments = post.attachments.to_a.select(&:persisted?) %>
+<%# Those pasted into the words are there already. %>
+<% attachments = post.attachments.to_a.select { _1.persisted? && !_1.pasted? } %>
 <% if RadiantForum::Settings.on?('forum.allow_attachments?') && attachments.any? %>
   <% images, others = attachments.partition(&:image?) %>
   <div class="post_attachments">

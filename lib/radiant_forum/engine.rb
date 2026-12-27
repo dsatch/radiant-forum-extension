@@ -37,6 +37,7 @@ module RadiantForum
     # - Pages can have comments (CommentablePage) and gain the tags.
     # - Readers have posts, and groups forums and topics.
     # - Signing in can lead to the forum (the reader.login_to setting).
+    # - Signing out forgets the drafts in the browser.
     # - Its settings and a reader's posts are on the reader's pages (Regions),
     #   and the account form has the choice of its emails.
     config.to_prepare do
@@ -48,6 +49,8 @@ module RadiantForum
       pages = RadiantReader::ApplicationController
       pages.prepend(LoginToForum) unless pages < LoginToForum
       pages.helper(ForumHelper)
+      signing_out = RadiantReader::ReaderSessionsController
+      signing_out.prepend(ForgetDrafts) unless signing_out < ForgetDrafts
       RadiantReader::Accounts.add_form_fields("forum_email_choice")
       Settings.register
       Regions.install

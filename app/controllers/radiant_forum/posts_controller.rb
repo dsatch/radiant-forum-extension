@@ -196,8 +196,14 @@ module RadiantForum
     end
 
     def save_or(form)
-      saved = !@no_forum && Post.transaction { @post.save && (@post.topic.nil? || @post.topic.save || raise(ActiveRecord::Rollback)) }
+      saved = !@no_forum && Post.transaction do
+        next unless @post.save
+
+        PostAttachment.settle(@post, current_reader)
+        @post.topic.nil? || @post.topic.save || raise(ActiveRecord::Rollback)
+      end
       if saved
+        note_posted
         clear_page_cache
         yield if block_given?
         return redirect_to(PostAddress.path(@post), status: :see_other)
@@ -206,6 +212,12 @@ module RadiantForum
       @post.valid?
       @post.errors.add(:base, t("forum_extension.error.no_forum")) if @no_forum
       render form, formats: [:html], status: :unprocessable_entity
+    end
+
+    # Tells the browser the draft it kept is posted (see forum.js), as the
+    # next page may be one of the site's own.
+    def note_posted
+      cookies[:forum_posted] = { value: params[:draft], expires: 1.day, same_site: :lax } if params[:draft].to_s.match?(/\A\d+-[a-z]+-?\d*\z/)
     end
 
     # A commented page may be kept in Radiant's cache.

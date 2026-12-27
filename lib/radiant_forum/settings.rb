@@ -20,6 +20,8 @@ module RadiantForum
       "forum.allow_attachments?" => { default: true },
       "forum.attachment.content_types" => {},
       "forum.attachment.max_size" => { type: :integer, default: 10, units: "MB" },
+      "forum.attachment.picture_size" => { type: :integer, default: 2000, units: "pixels" },
+      "forum.attachment.keep_location?" => { default: false },
       "forum.layout" => { select_from: -> { ::Layout.all.map(&:name) }, allow_blank: false },
       "forum.default_forum" => { select_from: -> { RadiantForum::Forum.by_name.map(&:name) }, allow_blank: false },
       "forum.paginate_posts?" => { default: true },
@@ -32,7 +34,8 @@ module RadiantForum
     SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period
                forum.editable_until_reply? forum.allow_page_comments? forum.commentable_period forum.allow_attachments?
                forum.email_words forum.email_whole_post? forum.email_replies? forum.daily_summaries?
-               forum.offer_rss? forum.attachment.content_types forum.attachment.max_size].freeze
+               forum.offer_rss? forum.attachment.content_types forum.attachment.max_size
+               forum.attachment.picture_size forum.attachment.keep_location?].freeze
 
     module_function
 
