@@ -151,7 +151,7 @@ Leave an empty line between paragraphs, and before a list.
 
 **To put a picture in your message,** paste it, drag it in, or choose the picture button at the start of the row above the message. It appears where your cursor is, and you can carry on writing below it. Click a picture to place it left, centre or right, or to give it a caption. Nobody else sees it until you post.
 
-**To attach files,** such as a PDF, choose them beside **Attach files** before you save. You can choose several at once.
+**To attach files,** such as a PDF, drop them anywhere on the form, paste them into your message, or choose them beside **Attach files** before you save. You can add several. They're listed under **These will be attached**, and **Remove** takes one off the list.
 
 - JPEG, PNG, GIF and WebP pictures show as small pictures under your message. Click one to see it larger, and use the arrow keys to move between them.
 - Anything else shows as a link.

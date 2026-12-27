@@ -116,7 +116,11 @@ div.forum p.context { margin: 5px 0 10px 0; }
 
 p.draft_note, div.similar_topics { margin: 0 0 1em; padding: 0.6em 1em; background: var(--forum-tint); border-radius: 8px; }
 p.draft_note[hidden], div.similar_topics[hidden] { display: none; }
-p.draft_note button { margin: 0 0 0 0.6em; padding: 0; font: inherit; color: var(--forum-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+p.draft_note button, div.files_waiting button { margin: 0 0 0 0.6em; padding: 0; font: inherit; color: var(--forum-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+form.dropping { outline: 2px dashed var(--forum-accent); outline-offset: 4px; }
+div.files_waiting[hidden] { display: none; }
+div.files_waiting p { margin: 0.6em 0 0.2em; }
+div.upload_stack .files_waiting li { list-style: none; overflow-wrap: anywhere; }
 div.similar_topics p { margin: 0 0 0.3em; }
 div.similar_topics ul { margin: 0; padding: 0 0 0 1.2em; }
 div.upload_stack, div.post_attachments { margin: 0 0 30px 0; }
@@ -127,6 +131,7 @@ div.upload_stack a.attachment, div.post_attachments a.attachment { background: u
 div.upload_stack a.attachment:hover, div.post_attachments a.attachment:hover { background-image: url(furniture/attachment_over.svg); }
 a.thumbnail { display: inline-block; margin: 8px 8px 4px 0; }
 a.thumbnail img { border: 4px solid white; box-shadow: 0 0 5px #333333; }
+div.upload_stack ul.attachments li, div.post_attachments ul.attachments li { list-style: none; }
 div.upload_stack ul li label { display: inline; }
 
 dialog.forum_gallery { padding: 20px; border: 0; background: white; box-shadow: 0 0 5px #333333; cursor: pointer; max-width: 95vw; max-height: 95vh; }

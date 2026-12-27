@@ -26,5 +26,10 @@
       <br>
       <span class="formnote"><%= forum_editor? ? t('forum_extension.paste_pictures') : t('forum_extension.insert_after_saving') %></span>
     </p>
+    <%# Filled in by the forum's script. %>
+    <div class="files_waiting" hidden role="status" data-remove="<%= t('forum_extension.remove_file') %>">
+      <p><%= t('forum_extension.files_waiting') %></p>
+      <ul></ul>
+    </div>
   </div>
 <% end %>

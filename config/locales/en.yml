@@ -214,7 +214,9 @@ en:
     in_topic: in the topic
     insert_after_saving: Once your post is saved, edit it to put attached pictures or files into the text.
     insert_attachment: Insert into text
-    paste_pictures: "To put a picture among your words, paste it, drag it in, or use the picture button above."
+    paste_pictures: "You can also drop files here. To put a picture among your words, paste it, drag it in, or use the picture button above."
+    files_waiting: "These will be attached:"
+    remove_file: Remove
     draft_kept: "We've kept what you were writing."
     discard_draft: Discard it
     similar_topics: Has this been discussed already?

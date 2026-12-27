@@ -11,6 +11,7 @@
 // - the buttons to follow and hide topics work in place;
 // - what's being written is kept in the browser until it's posted;
 // - topics like a new one's title are shown under it;
+// - files dropped on a form, or pasted into it, are attached, and listed;
 // - a form's button works only once, and waits for pictures to upload.
 //
 // Forms are sent as any form is, so the page comes back with the new post,
@@ -330,6 +331,97 @@ function waitForPictures(form) {
   return true
 }
 
+// Files to attach. Dropped, pasted or chosen, they're added to those there
+// already in the form's file field, which sends them. A picture dropped on
+// the editor, or pasted into it, is the editor's, if it's a kind it takes.
+const toAttach = new WeakMap()
+// Not the one behind the editor's picture button.
+const FILE_FIELD = ".upload_stack input[type=file]"
+const fileField = (form) => form?.querySelector(FILE_FIELD)
+const sameFile = (one, other) => ["name", "size", "lastModified"].every((what) => one[what] === other[what])
+
+function setFiles(field, files) {
+  toAttach.set(field, files)
+  const held = new DataTransfer()
+  files.forEach((file) => held.items.add(file))
+  field.files = held.files
+  const box = field.closest(".upload_stack").querySelector(".files_waiting")
+  box.hidden = !files.length
+  box.querySelector("ul").replaceChildren(...files.map((file, index) => {
+    const item = document.createElement("li")
+    const button = document.createElement("button")
+    Object.assign(button, { type: "button", textContent: box.dataset.remove })
+    button.setAttribute("aria-label", `${box.dataset.remove}: ${file.name}`)
+    button.dataset.unattach = index
+    item.append(file.name, " ", button)
+    return item
+  }))
+}
+
+function addFiles(field, files) {
+  const have = toAttach.get(field) || []
+  setFiles(field, [...have, ...[...files].filter((file) => !have.some((other) => sameFile(file, other)))])
+}
+
+function unattach(button) {
+  const field = fileField(button.closest("form"))
+  setFiles(field, toAttach.get(field).filter((_, index) => index !== Number(button.dataset.unattach)))
+  field.focus()
+}
+
+// Folders can't be attached, though they come as files.
+function filesIn(transfer) {
+  const folders = [...transfer.items].filter((item) => item.kind === "file").map((item) => !!item.webkitGetAsEntry?.()?.isDirectory)
+  return [...transfer.files].filter((_, index) => !folders[index])
+}
+
+// Of some files, those that aren't for the editor.
+function notForEditor(target, files) {
+  const editable = target.closest(".ck-editor__editable")
+  if (!editable) return files
+  const types = target.closest("form").querySelector("[data-member-editor]")?.dataset.uploadTypes?.split(" ") || []
+  return files.filter((file) => !types.includes(file.type.replace("image/", "")))
+}
+
+const formDraggedOver = (event) => {
+  const form = event.target.closest?.("form")
+  return event.dataTransfer?.types.includes("Files") && fileField(form) ? form : null
+}
+const noDropping = () => document.querySelectorAll("form.dropping").forEach((form) => form.classList.remove("dropping"))
+
+// Before the editor, which would ignore a file that isn't a picture.
+document.addEventListener("dragover", (event) => {
+  const form = formDraggedOver(event)
+  if (!form) return noDropping()
+  event.preventDefault()
+  form.classList.add("dropping")
+}, true)
+document.addEventListener("dragleave", (event) => { if (!event.relatedTarget) noDropping() })
+document.addEventListener("drop", (event) => {
+  noDropping()
+  const form = formDraggedOver(event)
+  if (!form) return
+  event.preventDefault()
+  addFiles(fileField(form), notForEditor(event.target, filesIn(event.dataTransfer)))
+}, true)
+// What's copied from Word or a spreadsheet can come with files of its own,
+// which aren't meant.
+document.addEventListener("paste", (event) => {
+  const form = event.target.closest?.("form")
+  if (!fileField(form) || !event.clipboardData.files.length || event.clipboardData.types.includes("text/html")) return
+  const all = filesIn(event.clipboardData)
+  const files = notForEditor(event.target, all)
+  if (!files.length) return
+  addFiles(fileField(form), files)
+  if (files.length < all.length) return
+  // Or its name would be pasted too.
+  event.preventDefault()
+  event.stopPropagation()
+}, true)
+document.addEventListener("change", (event) => {
+  if (event.target.matches(FILE_FIELD)) addFiles(event.target, event.target.files)
+})
+
 // Buttons that need the script are hidden until it's here.
 function prepare(box) {
   box.querySelectorAll("form[data-draft]").forEach(restoreDraft)
@@ -351,6 +443,8 @@ document.addEventListener("click", (event) => {
     openPicture(picture)
   } else if (event.target.closest("button[data-quote]")) {
     quote(event.target.closest("button[data-quote]"))
+  } else if (event.target.closest("button[data-unattach]")) {
+    unattach(event.target.closest("button[data-unattach]"))
   } else if (event.target.closest("button[data-discard-draft]")) {
     discardDraft(event.target.closest("form"))
   } else if (event.target.closest("a[href$='/logout']")) {

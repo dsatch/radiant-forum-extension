@@ -4,3 +4,4 @@
 #content table.index td.actions { white-space: nowrap; min-width: 75px; }
 #content .upload_stack ul { list-style: none; padding: 0; }
 #content .upload_stack label { display: inline; }
+#content form.dropping { outline: 2px dashed currentColor; outline-offset: 4px; }

@@ -165,6 +165,7 @@ class PicturesTest < ActionDispatch::IntegrationTest
     get "/forum/topics/#{@topic.id}"
     assert_select "[data-member-editor][data-upload='/forum/post_attachments'][data-upload-types*=jpeg]"
     assert_select ".upload_stack .formnote", /paste it, drag it in/
+    assert_select ".upload_stack .files_waiting[hidden][data-remove=Remove] ul"
     RadiantForum::Photo.stub(:reads_heic?, false) { get "/forum/topics/#{@topic.id}" }
     assert_select "[data-upload-types*=heic]", 0
     settings("forum.allow_attachments?" => false)
