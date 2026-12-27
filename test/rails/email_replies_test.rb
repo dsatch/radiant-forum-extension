@@ -40,7 +40,7 @@ class EmailRepliesTest < ActionDispatch::IntegrationTest
     @members = group("Members")
     @writer = reader("Writer", groups: [@members])
     @ann = reader("Ann", groups: [@members])
-    @forum = forum("Members only", groups: [@members]).tap { _1.update!(email_posts: true) }
+    @forum = forum("Members only", groups: [@members]).tap { _1.update!(email_posts: true, email_replies: true) }
     @topic = topic("Pruning", "When do you prune?", forum: @forum, by: @writer)
     @email = RadiantForum::PostMailer.new_post(@topic.first_post, @ann, "https://www.example.nz").message
     ActionMailer::Base.deliveries.clear
@@ -93,6 +93,35 @@ class EmailRepliesTest < ActionDispatch::IntegrationTest
     settings("forum.email_replies?" => true)
     EmailReplies.credentials_source = -> {}
     assert_nil RadiantForum::PostMailer.new_post(@topic.first_post, @ann, "https://www.example.nz").message.reply_to, "no mailbox yet"
+  end
+
+  test "only in the categories that allow it" do
+    mail = answer("My words")
+    @forum.update!(email_replies: false)
+    plain = RadiantForum::PostMailer.new_post(@topic.first_post, @ann, "https://www.example.nz").message
+    assert_nil plain.reply_to
+    assert_no_match(/reply above|Reply code/, plain.body.decoded)
+    told = assert_refused "website_only", "no longer takes replies by email", mail
+    assert_match "My words", told.body.decoded
+    @topic.update!(forum: nil)
+    assert_refused "website_only", "no longer takes", answer
+  end
+
+  test "the category's tick for it" do
+    sign_in_user user("boss", admin: true)
+    get "/admin/forum/forums/new"
+    assert_select "input[type=checkbox][name='forum[email_replies]']:not([checked])"
+    assert_select "small", /as if they'd written it here/
+    assert_select "small.warning", 0
+    patch "/admin/forum/forums/#{@forum.id}", params: { forum: { email_replies: "0" } }
+    assert_not @forum.reload.email_replies?
+    settings("forum.email_replies?" => false)
+    get "/admin/forum/forums/#{@forum.id}/edit"
+    assert_select "small", /switched off in the Readers settings/
+    settings("forum.email_replies?" => true)
+    EmailReplies.credentials_source = -> {}
+    get "/admin/forum/forums/#{@forum.id}/edit"
+    assert_select "small.warning", /don't have the forum's mailbox/
   end
 
   test "an answer is posted and emailed to the others" do

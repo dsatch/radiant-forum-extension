@@ -92,6 +92,7 @@ module RadiantForum
 
     # Its words, and the first of them.
     def words = PostText.words(PostText.show(body, formatted: formatted?))
+    def pictures? = PostText.show(body, formatted: formatted?).match?(/<img\b/i)
     def excerpt(length) = words.truncate_words(length, omission: "…")
 
     private

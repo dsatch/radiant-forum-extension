@@ -6,13 +6,15 @@ module RadiantForum
 
     def new_post(post, reader, website)
       @post, @reader, @forum = post, reader, post.forum
+      @text, @cut = PostEmails.text(post)
+      @more = post.attachments.any? || post.pictures?
       @post_url = "#{website}#{PostAddress.path(post)}"
       @stop_url = "#{website}#{Engine.routes.url_helpers.email_choice_path(PostEmails.token(reader))}"
       # Mail programs' own unsubscribe buttons, and no out-of-office replies.
       headers["List-Unsubscribe"] = "<#{@stop_url}>"
       headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
       headers["Auto-Submitted"] = "auto-generated"
-      take_replies if EmailReplies.on?
+      take_replies if EmailReplies.for?(@forum)
       mail(to: reader.email, from: PostEmails.sender, subject: "#{Settings["email.prefix"]}#{post.title}".squish)
     end
 

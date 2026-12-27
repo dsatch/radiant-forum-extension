@@ -63,6 +63,25 @@ class EmailsTest < ActionDispatch::IntegrationTest
     assert_not_includes sent_to, outsider.email
   end
 
+  test "how much of a post is emailed" do
+    long = (1..100).map { "w#{_1}" }.join(" ").sub("w3 w4", "w3</p><p>w4")
+    post = Post.create!(reader: @writer, topic: topic("Long", "x", forum: @forum), body: "<p>#{long}</p>", formatted: true)
+    text = -> { RadiantForum::PostMailer.new_post(post, @ann, "http://x.example").message.body.decoded.gsub("\r\n", "\n") }
+    assert_match(/^w1 w2 w3\n\nw4 .* w60…$/, text.call)
+    settings("forum.email_words" => 5)
+    assert_match(/^w1 w2 w3\n\nw4 w5…$/, text.call)
+    ["", "0"].each do |off|
+      RadiantReader::Settings::ConfigRow.where(key: "forum.email_words").update_all(value: off)
+      Radiant::Config.initialize_cache
+      assert_match(/ w60…$/, text.call)
+    end
+    settings("forum.email_whole_post?" => true)
+    assert_match(/ w100$/, text.call)
+    assert_no_match(/…|pictures or files/, text.call)
+    post.update!(body: "<p>A &amp; b <a href=\"https://y.example\">here</a></p><p><img src=\"/x.png\" alt=\"\"></p>")
+    assert_match(%r{^A & b here \(https://y\.example\)\n\nIt has pictures or files}, text.call)
+  end
+
   test "someone in two of the groups is emailed once" do
     other = group("Growers")
     @forum.groups = [@members, other]

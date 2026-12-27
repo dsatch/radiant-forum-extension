@@ -29,6 +29,16 @@
             <small class="warning"><%= t('forum_extension.email.no_sender') %></small>
           <% end %>
         </p>
+        <p>
+          <%= f.check_box :email_replies %>
+          <%= f.label :email_replies, class: 'checkbox' %>
+          <br>
+          <small><%= t(RadiantForum::EmailReplies.wanted? ? 'forum_extension.email.replies_note' : 'forum_extension.email.replies_off') %></small>
+          <% if RadiantForum::EmailReplies.wanted? && !RadiantForum::EmailReplies.set_up? %>
+            <br>
+            <small class="warning"><%= t('forum_extension.email.no_mailbox') %></small>
+          <% end %>
+        </p>
       <% end %>
     <% end %>
   </div>

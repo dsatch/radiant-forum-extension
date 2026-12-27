@@ -153,7 +153,7 @@ Choose **Search** to look for words, and narrow it to one category or one person
 
 A category can be set to email its groups. If you're in one of them, you're emailed each new topic and reply, except your own. The email has the start of the message and a link to the rest.
 
-**To answer,** follow the link to the website. On some forums you can also reply to the email itself: it says **Please reply above this line** at the top if so.
+**To answer,** follow the link to the website. In some categories you can also reply to the email itself: it says **Please reply above this line** at the top if so.
 
 **When you reply by email:**
 
@@ -244,7 +244,15 @@ Nothing is sent:
 - when a post is changed
 - until the site has a sender address in the Readers settings. The category's page warns you.
 
-**Answers by email.** With **Forum emails can be answered by email?** ticked in the settings, people can reply to these emails, and their reply is posted in the topic. It needs a mailbox, which your web developer sets up. The settings page warns you if it's missing.
+**How much of a post is emailed.** The first 60 words, unless you change **Words of each post in forum emails** in the settings, or tick **Whole post in forum emails?** Pictures and files aren't emailed: the email says if there are some. Whole posts suit categories where people answer by email, but anyone the email is forwarded to can read them.
+
+**Answers by email.** People can reply to a category's emails, and have their reply posted in the topic, when both of these are ticked:
+
+- **Forum emails can be answered by email?** in the settings, for the whole forum. It needs a mailbox, which your web developer sets up.
+- **Let people answer those emails by email** on the category's page, for each category you want.
+
+The category's page tells you if the first isn't ready.
+
 
 - Only a reply from the address on someone's account is posted, and only if they can still see the topic and it isn't locked.
 - Nobody can post more than 10 an hour this way.
@@ -299,7 +307,9 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Page comments allowed? | Off: no new comments on any page |
 | Pages commentable for | How many days after publishing a page takes comments. 0 for no limit. |
 | Posts have attachments? | Off: files can't be added, and those already attached aren't listed |
-| Forum emails can be answered by email? | People can reply to a forum email, and it's posted. Needs a mailbox: see [section 15](#15-emailing-a-categorys-groups). |
+| Words of each post in forum emails | How much of a post is emailed, from its start |
+| Whole post in forum emails? | All of each post is emailed, whatever the number above |
+| Forum emails can be answered by email? | People can reply to a forum email, and it's posted, in the categories you choose. Needs a mailbox: see [section 15](#15-emailing-a-categorys-groups). |
 | Show RSS links | Links to feeds, for people who use a feed reader |
 | Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
 | Maximum attachment size | In MB, for each file |

@@ -12,6 +12,7 @@ en:
         name: Name
         description: Description
         email_posts: Email new posts to these groups
+        email_replies: Let people answer those emails by email
       radiant_forum/post:
         body: Your message
         reader: Reader
@@ -50,6 +51,8 @@ en:
       cached?: Forum pages cached?
       commentable_period: Pages commentable for
       editable_period: Posts editable for
+      email_words: Words of each post in forum emails
+      email_whole_post?: Whole post in forum emails?
       email_replies?: Forum emails can be answered by email?
       editable_until_reply?: Posts editable until someone replies?
       layout: Forum layout
@@ -123,6 +126,10 @@ en:
       new_topic: '%{name} started "%{topic}" in %{forum}:'
       code: "Reply code: %{code}"
       no_mailbox: "Emails can't be answered yet: the site's credentials don't have the forum's mailbox."
+      has_files: "It has pictures or files, which are on the website."
+      see: "See it on the website:"
+      replies_note: "What they write is posted in the topic, as if they'd written it here. It must come from the email address on their account."
+      replies_off: "Emails can't be answered in any category yet: that's switched off in the Readers settings."
       read_all: "Read it all on the website:"
       refused:
         subject: Your reply isn't on the forum
@@ -131,6 +138,7 @@ en:
         no_topic: "Your email reached the forum's address, but it isn't an answer to a forum email, so it wasn't posted. To answer a topic, reply to an email about it. To start one, go to the website."
         too_long: "Your reply wasn't posted, as it's too long. Please shorten it, or post it on the website."
         too_many: "Your reply wasn't posted, as you've sent a lot of them in the last hour. Please try again later, or post it on the website."
+        website_only: "Your reply wasn't posted, as this category no longer takes replies by email. Please post it on the website."
         unavailable: "Your reply wasn't posted, as the topic has gone, or you can no longer see it."
         wrong_address: "Your reply wasn't posted, as it came from a different address than the one on your account. Please send it from that address, or post it on the website."
         topic: "The topic is here:"

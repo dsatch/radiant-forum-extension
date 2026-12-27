@@ -54,6 +54,7 @@ module RadiantForum
       return "unavailable" unless @reader.activated? && !@reader.disabled && @topic&.visible_to?(@reader)
 
       @words = ReplyText.from(@mail, EmailReplies.marker)
+      return "website_only" unless EmailReplies.for?(@topic.forum)
       return "locked" if @topic.locked?
       return "empty" if @words.empty?
       return "too_long" if @words.length > LONGEST
@@ -114,7 +115,7 @@ module RadiantForum
       return if outcome == "ignored" || !PostEmails.sender
       return if EmailReply.refused.since(1.day.ago).where(reader: @reader).count > REFUSALS
 
-      topic = "#{EmailReplies.website}#{Engine.routes.url_helpers.topic_path(@topic)}" if @topic && %w[locked empty too_long too_many].include?(outcome)
+      topic = "#{EmailReplies.website}#{Engine.routes.url_helpers.topic_path(@topic)}" if @topic && %w[website_only locked empty too_long too_many].include?(outcome)
       ReplyMailer.refused(sender, outcome, answering: @mail.message_id, topic:, words: @words&.truncate(5000)).deliver_later
     end
   end

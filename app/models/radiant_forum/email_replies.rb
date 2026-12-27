@@ -23,6 +23,9 @@ module RadiantForum
     def wanted? = Settings.on?("forum.email_replies?")
     def on? = wanted? && set_up?
 
+    # Each forum has a tick for it too (Dean, 27 December 2026).
+    def for?(forum) = on? && !!forum&.email_replies?
+
     # The mailbox's email address, which is nearly always its username.
     def address = credentials[:address].presence || credentials[:username]
 

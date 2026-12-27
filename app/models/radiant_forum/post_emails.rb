@@ -28,6 +28,19 @@ module RadiantForum
                            .excluding(post.reader)
     end
 
+    # The post's words for an email, with its paragraphs, and whether that's
+    # less than all of them: as many as the forum.email_words setting says,
+    # unless forum.email_whole_post? is on.
+    def text(post)
+      whole = ReplyText.from_html(PostText.show(post.body, formatted: post.formatted?)).gsub(/[ \t]+$/, "").gsub(/\n{3,}/, "\n\n").strip
+      return [whole, false] if Settings.on?("forum.email_whole_post?")
+
+      words = Settings.number("forum.email_words").to_i
+      words = Settings::DEFINITIONS.dig("forum.email_words", :default) unless words.positive?
+      first = whole[/\A(?:\S+\s+){#{words - 1}}\S+/]
+      first && first.length < whole.length ? ["#{first}…", true] : [whole, false]
+    end
+
     # Members without an email address are given a made-up one by the
     # membership manager.
     def placeholder?(email)
