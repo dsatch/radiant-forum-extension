@@ -23,6 +23,8 @@ Gem::Specification.new do |spec|
   # Posts are written in Textile, and cleaned before they're shown.
   spec.add_dependency "RedCloth", "~> 4.3"
   spec.add_dependency "sanitize", ">= 6.0"
+  # Reads the mailbox for answers to forum emails.
+  spec.add_dependency "net-imap", ">= 0.5"
   # Makes the thumbnails, with libvips, which must be installed on the
   # server (brew install vips, apt install libvips42).
   spec.add_dependency "image_processing", "~> 1.14"

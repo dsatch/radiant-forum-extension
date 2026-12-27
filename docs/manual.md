@@ -153,7 +153,16 @@ Choose **Search** to look for words, and narrow it to one category or one person
 
 A category can be set to email its groups. If you're in one of them, you're emailed each new topic and reply, except your own. The email has the start of the message and a link to the rest.
 
-**To answer, follow the link to the website.** Replying to the email itself doesn't add anything to the forum.
+**To answer,** follow the link to the website. On some forums you can also reply to the email itself: it says **Please reply above this line** at the top if so.
+
+**When you reply by email:**
+
+- **Everyone in the category can read it,** not only the person you're answering. To write to one person, use their own address.
+- Write above the line. What's below it, and your signature if it starts with two dashes, is left out.
+- Send it from the email address on your account. Replies from another address aren't posted.
+- Files and pictures aren't added. Attach them on the website instead.
+- It takes a few minutes to appear. If it can't be posted, you'll get an email that says why.
+- To start a new topic, go to the website.
 
 **To stop the emails,** either:
 
@@ -235,6 +244,12 @@ Nothing is sent:
 - when a post is changed
 - until the site has a sender address in the Readers settings. The category's page warns you.
 
+**Answers by email.** With **Forum emails can be answered by email?** ticked in the settings, people can reply to these emails, and their reply is posted in the topic. It needs a mailbox, which your web developer sets up. The settings page warns you if it's missing.
+
+- Only a reply from the address on someone's account is posted, and only if they can still see the topic and it isn't locked.
+- Nobody can post more than 10 an hour this way.
+- Each email is kept in the mailbox, in the folder **Posted** or **Not posted**. Look there if someone says their reply never appeared. Empty the folders now and then.
+
 **Think about numbers first.** Ten replies in a day is ten emails to each person. It suits a small group, such as a committee, better than all members.
 
 ## 16. Looking after topics and posts
@@ -284,6 +299,7 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Page comments allowed? | Off: no new comments on any page |
 | Pages commentable for | How many days after publishing a page takes comments. 0 for no limit. |
 | Posts have attachments? | Off: files can't be added, and those already attached aren't listed |
+| Forum emails can be answered by email? | People can reply to a forum email, and it's posted. Needs a mailbox: see [section 15](#15-emailing-a-categorys-groups). |
 | Show RSS links | Links to feeds, for people who use a feed reader |
 | Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
 | Maximum attachment size | In MB, for each file |
@@ -308,6 +324,8 @@ A few others aren't on that page. Your web developer can set them, including `fo
 **Nobody is getting emails.** Check that the category has groups, that its email box is ticked, and that there's no warning about a sender address. If all three are right, ask your web developer whether the site's background jobs are running.
 
 **One person isn't getting emails.** They may have turned them off, not be in the group, or have no real email address. The person who wrote the post isn't emailed.
+
+**Someone's emailed reply isn't on the forum.** Look in the mailbox's **Not posted** folder. They should have had an email with the reason, unless it looked like an automatic one. If replies are still in the inbox after a few minutes, ask your web developer whether they're being collected.
 
 **A visitor doesn't see a new post.** They may have a copy of the page up to an hour old. It's current for anyone signed in.
 

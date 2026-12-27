@@ -1,11 +1,20 @@
+<% if @code %>
+## <%= RadiantForum::EmailReplies.marker %> ##
+<%= t('forum_extension.email.reply_goes_to', forum: @forum.name) %>
+
+<% end %>
 <%= t(@post.first? ? 'forum_extension.email.new_topic' : 'forum_extension.email.new_reply', name: @post.reader&.name || t('forum_extension.reader_deleted'), topic: @post.title, forum: @forum.name) %>
 
 <%= @post.excerpt(60).presence || t('forum_extension.no_words') %>
 
-<%= t('forum_extension.email.read') %>
+<%= t(@code ? 'forum_extension.email.read_all' : 'forum_extension.email.read') %>
 <%= @post_url %>
 
 --
 <%= t('forum_extension.email.why', forum: @forum.name) %>
 <%= t('forum_extension.email.stop') %>
 <%= @stop_url %>
+<% if @code %>
+
+<%= t('forum_extension.email.code', code: @code) %>
+<% end %>

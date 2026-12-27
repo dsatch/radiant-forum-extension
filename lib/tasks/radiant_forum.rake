@@ -9,3 +9,39 @@ namespace :radiant_forum do
     result.missing.each { |attachment| puts "Missing: attachment #{attachment.id}, #{attachment.filename}" }
   end
 end
+
+# Answers to forum emails, for the site's cron job, every two minutes:
+#
+#   */2 * * * *  cd /path/to/site && bin/rails radiant_forum:collect_replies
+#
+# It says nothing when there was nothing to do. One that starts before the
+# last has finished leaves it to that one.
+namespace :radiant_forum do
+  desc "Post the replies in the forum's mailbox"
+  task collect_replies: :environment do
+    next unless RadiantForum::EmailReplies.wanted?
+
+    # Rails' own queue for development lives in this process, and would be
+    # lost with it.
+    adapter = ActiveJob::Base.queue_adapter
+    adapter.immediate = true if adapter.respond_to?(:immediate=)
+    File.open(File.join(Dir.tmpdir, "radiant_forum-#{Digest::SHA256.hexdigest(RadiantForum::EmailReplies.address.to_s)[0, 16]}.lock"), "w") do |lock|
+      next unless lock.flock(File::LOCK_EX | File::LOCK_NB)
+
+      found = RadiantForum::ReplyMailbox.new.collect
+      puts "Forum mailbox: #{found.map { |outcome, count| "#{count} #{outcome.tr("_", " ")}" }.join(", ")}" if found.any?
+    end
+  rescue RadiantForum::ReplyMailbox::Error => e
+    abort e.message
+  end
+
+  desc "Check that the forum's mailbox can be reached, changing nothing"
+  task check_mailbox: :environment do
+    count = RadiantForum::ReplyMailbox.new.waiting
+    puts "The mailbox #{RadiantForum::EmailReplies.address} can be read. Emails waiting: #{count}."
+    puts "Replying by email is switched off in the forum's settings." unless RadiantForum::EmailReplies.wanted?
+    puts "The site's address isn't set (site.host), so links in emails won't work." if RadiantForum::EmailReplies.website.empty?
+  rescue RadiantForum::ReplyMailbox::Error => e
+    abort e.message
+  end
+end

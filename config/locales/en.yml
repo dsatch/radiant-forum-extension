@@ -50,6 +50,7 @@ en:
       cached?: Forum pages cached?
       commentable_period: Pages commentable for
       editable_period: Posts editable for
+      email_replies?: Forum emails can be answered by email?
       editable_until_reply?: Posts editable until someone replies?
       layout: Forum layout
       name: Forum name
@@ -120,6 +121,22 @@ en:
       heading: Forum emails
       new_reply: '%{name} replied to "%{topic}" in %{forum}:'
       new_topic: '%{name} started "%{topic}" in %{forum}:'
+      code: "Reply code: %{code}"
+      no_mailbox: "Emails can't be answered yet: the site's credentials don't have the forum's mailbox."
+      read_all: "Read it all on the website:"
+      refused:
+        subject: Your reply isn't on the forum
+        empty: "Your email reached the forum, but we couldn't find a reply in it. Please write it above the line that says to, at the top."
+        locked: "Your reply wasn't posted, as the topic has been locked."
+        no_topic: "Your email reached the forum's address, but it isn't an answer to a forum email, so it wasn't posted. To answer a topic, reply to an email about it. To start one, go to the website."
+        too_long: "Your reply wasn't posted, as it's too long. Please shorten it, or post it on the website."
+        too_many: "Your reply wasn't posted, as you've sent a lot of them in the last hour. Please try again later, or post it on the website."
+        unavailable: "Your reply wasn't posted, as the topic has gone, or you can no longer see it."
+        wrong_address: "Your reply wasn't posted, as it came from a different address than the one on your account. Please send it from that address, or post it on the website."
+        topic: "The topic is here:"
+        words: "This is what you wrote:"
+      reply_above: Please reply above this line
+      reply_goes_to: "Your reply will be posted for everyone in %{forum} to read."
       no_sender: "No emails will be sent yet: there's no sender address in the Readers settings."
       read: "Read it, or reply, on the website:"
       stop: "To stop all forum emails:"

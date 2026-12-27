@@ -1,0 +1,12 @@
+<%= t("forum_extension.email.refused.#{@reason}") %>
+<% if @topic %>
+
+<%= t('forum_extension.email.refused.topic') %>
+<%= raw @topic %>
+<% end %>
+<% if @words.present? %>
+
+<%= t('forum_extension.email.refused.words') %>
+
+<%= raw @words %>
+<% end %>

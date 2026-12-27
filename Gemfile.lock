@@ -52,6 +52,7 @@ PATH
     radiant_forum (4.0.0.pre)
       RedCloth (~> 4.3)
       image_processing (~> 1.14)
+      net-imap (>= 0.5)
       radiant_reader (>= 4.0.0.alpha)
       ruby-vips (~> 2.1)
       sanitize (>= 6.0)

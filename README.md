@@ -11,6 +11,20 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
 - **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Each email has a link that stops them, and there's a tick on the reader's account page. Nothing is sent for a forum without groups, for page comments, or to the membership manager's placeholder addresses.
 - **Page comments**: put `<r:comments:all />` in a layout. Each page's edit form has ticks for whether comments are shown, and whether they're closed.
+- **Answering by email**: with `forum.email_replies?` on, people can reply to those emails, and what they write above the marked line is posted as theirs. Each email has a signed code for its reader and topic, in its Message-ID and its last line, and a reply must also come from the address on the reader's account. Anything refused is answered with the reason, except automatic emails and strangers', which are ignored. Attachments aren't posted. To set it up:
+  1. Make a mailbox only for this, such as `forum@example.org`.
+  2. Put it in the site's encrypted credentials (`bin/rails credentials:edit`). It's read by IMAP, on port 993. Add `address` if the username isn't the email address.
+
+         forum_mailbox:
+           server: mail.example.org
+           username: forum@example.org
+           password: ...
+
+  3. Check it: `bin/rails radiant_forum:check_mailbox`
+  4. Have cron collect the replies: `*/2 * * * * cd /path/to/site && bin/rails radiant_forum:collect_replies`
+  5. Set `site.host`, for the links in emails, and turn on the setting.
+
+  Emails taken are moved to the mailbox's folders Posted and Not posted, and never deleted. What became of each is in `forum_email_replies`, without its words.
 - **Radius tags** for topics, posts, comments and a group's forums are listed under Available Tags on the page form.
 - **The Forum tab** in the admin lists the topics, categories and posts, for administrators only.
 - **Search** and **RSS feeds**.
@@ -53,6 +67,7 @@ On the Readers settings page, except the last six.
 | `forum.allow_page_comments?` | true | |
 | `forum.commentable_period` | 7 | days after a page is published; 0 for no limit |
 | `forum.allow_attachments?` | true | |
+| `forum.email_replies?` | false | forum emails can be answered by email; needs a mailbox (see Emails, above) |
 | `forum.offer_rss?` | false | shows links to the feeds |
 | `forum.attachment.content_types` | | the types allowed, with commas; blank for any |
 | `forum.attachment.max_size` | 10 | MB |
