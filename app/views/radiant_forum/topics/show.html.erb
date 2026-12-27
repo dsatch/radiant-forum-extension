@@ -1,5 +1,11 @@
 <% content_for :title, @topic.name %>
 <% first = @topic.first_post %>
+<% threads = @topic.threads %>
+<% if current_reader&.activated? %>
+  <% content_for :topic_choice do %>
+    <%= render 'radiant_forum/topics/whats_new', topic: @topic, fresh: threads.flat_map { |reply, comments| [reply, *comments] }.select { new_post?(_1) } %>
+  <% end %>
+<% end %>
 <% content_for :context do %>
   <%= render 'radiant_forum/topics/context', topic: @topic, post: first %>
 <% end %>
@@ -31,7 +37,6 @@
   </p>
 <% end %>
 <% content_for :messages do %>
-  <% threads = @topic.threads %>
   <% if threads.any? %>
     <h2 class="replies_heading"><%= replies_heading(threads) %></h2>
     <% threads.each do |reply, comments| %>
@@ -44,6 +49,7 @@
 <% end %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <div class="forum">
+  <%= yield :topic_choice %>
   <%= yield :first_post %>
   <%= yield :messages %>
   <%= yield :reply_form %>

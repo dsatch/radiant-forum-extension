@@ -1,9 +1,13 @@
 <% content_for :title, t('forum_extension.email.heading') %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <div class="forum">
-  <p><%= t(@reader.forum_emails? ? 'forum_extension.email.are_on' : 'forum_extension.email.are_off') %></p>
-  <%= form_tag email_choice_path(@token) do %>
-    <%= hidden_field_tag :emails, @reader.forum_emails? ? 'off' : 'on', id: nil %>
-    <p class="buttons"><%= submit_tag t(@reader.forum_emails? ? 'forum_extension.email.turn_off' : 'forum_extension.email.turn_on'), name: nil %></p>
+  <% now = { 'each' => t('forum_extension.email.now.each'), 'daily' => t('forum_extension.email.now.daily'), 'none' => t('forum_extension.email.now.none') } %>
+  <% change_to = { 'each' => t('forum_extension.email.change_to.each'), 'daily' => t('forum_extension.email.change_to.daily'), 'none' => t('forum_extension.email.change_to.none') } %>
+  <p><%= now[@reader.forum_emails_now] %></p>
+  <% (forum_email_choices.reverse - [@reader.forum_emails_now]).each do |choice| %>
+    <%= form_tag email_choice_path(@token) do %>
+      <%= hidden_field_tag :emails, choice, id: nil %>
+      <p class="buttons"><%= submit_tag change_to[choice], name: nil %></p>
+    <% end %>
   <% end %>
 </div>

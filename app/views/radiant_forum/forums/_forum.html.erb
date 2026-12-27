@@ -7,7 +7,7 @@
       <% end %>
     </div>
     <div class="forum_contents">
-      <% topics = forum.topics.latest(3).includes(:replied_by).to_a %>
+      <% topics = forum.topics.shown_to(current_reader).latest(3).includes(:replied_by).to_a %>
       <% if topics.any? %>
         <ul>
           <%= render partial: 'radiant_forum/topics/minimal', collection: topics, as: :topic %>

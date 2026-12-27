@@ -26,4 +26,19 @@ class MigrationTest < ActiveSupport::TestCase
   ensure
     Old.remove_connection
   end
+
+  test "whoever turned forum emails off still gets none, and nothing old is new" do
+    Old.establish_connection(adapter: "sqlite3", database: "#{DATABASE_DIR}/readers.sqlite3")
+    db = Old.connection
+    db.create_table(:readers) { |t| t.string :name; t.boolean :forum_emails, default: true, null: false }
+    db.execute("INSERT INTO readers (name, forum_emails) VALUES ('On', 1), ('Off', 0)")
+    require RadiantForum::Engine.root.join("db/migrate/20261228000001_create_forum_topic_readers").to_s
+    RadiantForum::Settings.stub(:store_defaults, nil) { CreateForumTopicReaders.new.exec_migration(db, :up) }
+    assert_equal [%w[On each], %w[Off none]], db.select_rows("SELECT name, forum_email_choice FROM readers ORDER BY id")
+    assert_equal 2, db.select_value("SELECT COUNT(*) FROM readers WHERE forum_read_at IS NOT NULL")
+    RadiantForum::Settings.stub(:store_defaults, nil) { CreateForumTopicReaders.new.exec_migration(db, :down) }
+    assert_equal [["On", 1], ["Off", 0]], db.select_rows("SELECT name, forum_emails FROM readers ORDER BY id")
+  ensure
+    Old.remove_connection
+  end
 end

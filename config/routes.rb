@@ -15,8 +15,10 @@ RadiantForum::Engine.routes.draw do
     resources :posts do
       get :remove, on: :member
     end
+    post "topics/read", to: "topic_readers#read_all", as: :read_topics
+    post "topics/:id/choice", to: "topic_readers#update", as: :topic_choice
     resources :post_attachments, only: :show
-    # Turning forum emails off, from a link in one.
+    # Choosing forum emails, from a link in one.
     get "emails/:token", to: "email_choices#show", as: :email_choice, format: false
     post "emails/:token", to: "email_choices#update", format: false
   end

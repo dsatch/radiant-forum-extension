@@ -1,0 +1,14 @@
+<%# The buttons to follow a topic, or hide it. The forum's script presses them in place. %>
+<%= form_with url: radiant_forum.topic_choice_path(topic), class: 'topic_choice' do %>
+  <% if choice == 'hide' %>
+    <span class="context"><%= t('forum_extension.is_hidden') %></span>
+    <button name="choice" value="" aria-label="<%= t('forum_extension.show_topic_again', topic: topic.name) %>"><%= t('forum_extension.show_again') %></button>
+  <% else %>
+    <% following = choice == 'follow' %>
+    <button name="choice" value="<%= 'follow' unless following %>" class="<%= 'on' if following %>"
+            aria-label="<%= t(following ? 'forum_extension.stop_following' : 'forum_extension.follow_topic', topic: topic.name) %>"
+            title="<%= t(following ? 'forum_extension.following_note' : 'forum_extension.follow_note') %>"><%= t(following ? 'forum_extension.following' : 'forum_extension.follow') %></button>
+    <button name="choice" value="hide" aria-label="<%= t('forum_extension.hide_topic', topic: topic.name) %>"
+            title="<%= t('forum_extension.hide_note') %>"><%= t('forum_extension.hide') %></button>
+  <% end %>
+<% end %>

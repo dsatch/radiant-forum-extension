@@ -54,10 +54,10 @@ The links on the forum's pages lead to:
 
 | Link | What's there |
 |---|---|
-| **Forum** | Every topic you can see, with the most recent activity first |
+| **Forum** | Every topic you can see, but for those you've hidden, with the most recent activity first |
 | **Categories** | Each category, with its three latest topics |
 | **Search** | Messages by word, category or person |
-| **New topic** | The form for starting a discussion. Shown when you're signed in. |
+| **Start a topic** | The form for starting a discussion. Shown when you're signed in. |
 
 If the forum has only one category, the Categories link isn't shown.
 
@@ -65,11 +65,36 @@ On a topic's page, the opening message is at the top. The replies are below it, 
 
 In a category, a topic marked as sticky by an administrator stays at the top.
 
-Your own account page lists your latest posts and comments.
+### What's new
+
+When you're signed in, the forum remembers what you've read.
+
+- **In the lists,** a topic says **3 new**, or **New topic** if you haven't opened it. Your own posts don't count.
+- **On a topic's page,** a line at the top says how many posts are new since your last visit, with a link to the first. Each new post is marked **New**.
+- **The buttons over the list** show all topics, only those with something **New**, or only those you're **Following**. The New list has a button to mark everything as read.
+
+Nothing from before you joined counts as new.
+
+### Following and hiding a topic
+
+Every topic has two buttons, in the lists and on its own page:
+
+| Button | What it does |
+|---|---|
+| **Follow** | You're emailed everything that's posted in the topic. The button then says **Following**: choose it again to stop. |
+| **Hide** | The topic goes from your lists and your account page, and you aren't emailed about it. Nobody else is affected, or told. |
+
+You follow a topic automatically when you start it or post in it, unless you've hidden it.
+
+**To bring a hidden topic back,** choose **Hidden topics** under the forum's list, then **Show again**. A search still finds hidden topics, and says they're hidden.
+
+### Your account page
+
+It shows the forum topics with something new, then your latest posts, and has your choice of forum emails.
 
 ## 3. Starting a topic
 
-1. Sign in, then choose **New topic**. From inside a category, choose **start a new topic here**.
+1. Sign in, then choose **Start a topic**. From inside a category, choose **Start a topic here**.
 2. Give it a **Discussion title** that says what it's about. "Pruning cypress in winter" gets better answers than "Question".
 3. Choose the category under **File in category**, if you're asked. A category for certain groups can only be read by those groups.
 4. Write your message, and attach any files.
@@ -155,7 +180,12 @@ Choose **Search** to look for words, and narrow it to one category or one person
 
 ## 9. Forum emails
 
-A category can be set to email its groups. If you're in one of them, you're emailed each new topic and reply, except your own. The email has the start of the message and a link to the rest.
+You're emailed about:
+
+- **topics you follow** (see [section 2](#following-and-hiding-a-topic))
+- **categories that email your groups:** a category can be set to email everyone in its groups each new topic and reply.
+
+You aren't emailed your own posts, or anything in a topic you've hidden. The email has the start of the message and a link to the rest.
 
 **To answer,** follow the link to the website. In some categories you can also reply to the email itself: it says **Please reply above this line** at the top if so. Your answer to an email about a reply or a comment is added as a comment under that reply. Your answer to one about a new topic is added as a reply.
 
@@ -168,14 +198,17 @@ A category can be set to email its groups. If you're in one of them, you're emai
 - It takes a few minutes to appear. If it can't be posted, you'll get an email that says why.
 - To start a new topic, go to the website.
 
-**To stop the emails,** either:
+**To choose how you get them,** open **Forum emails** on your account page, or in **Preferences**, or follow the link at the bottom of any forum email. The choices are:
 
-- follow the link at the bottom of any forum email, then choose **Stop forum emails**, or
-- open **Preferences** on your account page, untick **Email me new forum posts**, and save.
+| Choice | What you get |
+|---|---|
+| **As they're posted** | An email for each post |
+| **One daily summary** | One email a day, with the start of each post you haven't already read on the website. Not every website offers it. |
+| **None** | No forum emails |
 
-This stops the emails from every category. You can turn them on again in the same places. It doesn't change other emails you get from the website.
+This doesn't change other emails you get from the website.
 
-The tick is only shown if you're in a group that gets forum emails, or you've turned them off.
+**To stop emails about one topic,** choose **Following** on its page, which stops you following it. If its category emails your group, choose **Hide**.
 
 ## 10. Comments on pages
 
@@ -197,9 +230,9 @@ New comments close a while after a page is published, usually 7 days. The page t
 
 **My file was refused.** It's too big, or a kind the site doesn't allow. The message above the form says which.
 
-**I'm not getting forum emails.** Check **Email me new forum posts** under Preferences, then your junk mail. If there's no tick, none of your groups are emailed.
+**I'm not getting forum emails.** Check that you're following the topic, then your choice of **Forum emails** on your account page, then your junk mail.
 
-**Can I be emailed only about my own topic?** No. Emails are for a whole category, and an administrator chooses which categories send them.
+**Can I be emailed only about my own topic?** Yes. You follow it from when you start it. If a category also emails your group about other topics, choose **Hide** on those you don't want.
 
 # Part two: running the forum
 
@@ -239,11 +272,13 @@ Groups are managed under **Readers → Groups**.
 
 ## 15. Emailing a category's groups
 
-On the category's page, tick **Email new posts to these groups**. Everyone active in its groups is then emailed each new topic and reply, except the writer and anyone who has turned forum emails off.
+On the category's page, tick **Email new posts to these groups**. Everyone active in its groups is then emailed each new topic and reply, except the writer, anyone who has hidden the topic, and anyone who has turned forum emails off.
+
+**Without the tick,** people are still emailed about topics they follow. They can follow any topic they can see, in any category.
 
 Nothing is sent:
 
-- for a category with no groups
+- to groups, for a category with none
 - for comments on pages
 - when a post is changed
 - until the site has a sender address in the Readers settings. The category's page warns you.
@@ -260,6 +295,8 @@ The category's page tells you if the first isn't ready.
 - Only a reply from the address on someone's account is posted, and only if they can still see the topic and it isn't locked.
 - Nobody can post more than 10 an hour this way.
 - Each email is kept in the mailbox, in the folder **Posted** or **Not posted**. Look there if someone says their reply never appeared. Empty the folders now and then.
+
+**Daily summaries.** Tick **Offer one daily summary of forum emails?** in the settings, and people can choose one email a day instead. Your web developer needs to set the time of day it's sent first. If you turn it off again, those who chose it are emailed each post.
 
 **Think about numbers first.** Ten replies in a day is ten emails to each person. It suits a small group, such as a committee, better than all members.
 
@@ -314,6 +351,7 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Words of each post in forum emails | How much of a post is emailed, from its start |
 | Whole post in forum emails? | All of each post is emailed, whatever the number above |
 | Forum emails can be answered by email? | People can reply to a forum email, and it's posted, in the categories you choose. Needs a mailbox: see [section 15](#15-emailing-a-categorys-groups). |
+| Offer one daily summary of forum emails? | People can choose one email a day. Your web developer sets it up first: see [section 15](#15-emailing-a-categorys-groups). |
 | Show RSS links | Links to feeds, for people who use a feed reader |
 | Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
 | Maximum attachment size | In MB, for each file |
@@ -337,7 +375,7 @@ A few others aren't on that page. Your web developer can set them, including `fo
 
 **Nobody is getting emails.** Check that the category has groups, that its email box is ticked, and that there's no warning about a sender address. If all three are right, ask your web developer whether the site's background jobs are running.
 
-**One person isn't getting emails.** They may have turned them off, not be in the group, or have no real email address. The person who wrote the post isn't emailed.
+**One person isn't getting emails.** They may have turned them off, chosen one daily summary, or hidden the topic. They may not be in the group, or have no real email address. The person who wrote the post isn't emailed.
 
 **Someone's emailed reply isn't on the forum.** Look in the mailbox's **Not posted** folder. They should have had an email with the reason, unless it looked like an automatic one. If replies are still in the inbox after a few minutes, ask your web developer whether they're being collected.
 

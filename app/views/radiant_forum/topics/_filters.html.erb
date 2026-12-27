@@ -1,0 +1,8 @@
+<%# Which topics to list, for a signed-in reader. %>
+<p class="topic_filters">
+  <% lists = { nil => t('forum_extension.lists.all_topics'), 'new' => t('forum_extension.lists.new'), 'following' => t('forum_extension.lists.following') } %>
+  <% lists['hidden'] = t('forum_extension.lists.hidden', count: @topics.total_entries) if @show == 'hidden' %>
+  <% lists.each do |show, words| %>
+    <%= link_to words, topics_path(show: show), class: ('on' if @show == show), 'aria-current': ('page' if @show == show) %>
+  <% end %>
+</p>

@@ -1,0 +1,22 @@
+<%= t('forum_extension.email.summary.intro') %>
+<% @topics.first(RadiantForum::PostMailer::TOPICS).each do |topic, posts| %>
+
+<%= raw topic.name %>
+<% posts.first(RadiantForum::PostMailer::POSTS).each do |post| %>
+- <%= raw reader_name(post.reader) %>: <%= raw post.excerpt(RadiantForum::PostMailer::WORDS).presence || t('forum_extension.no_words') %>
+<% end %>
+<% if posts.size > RadiantForum::PostMailer::POSTS %>
+<%= t('forum_extension.email.summary.more_posts', count: posts.size - RadiantForum::PostMailer::POSTS) %>
+<% end %>
+<%= @website %><%= RadiantForum::PostAddress.path(posts.first) %>
+<% end %>
+<% if @topics.size > RadiantForum::PostMailer::TOPICS %>
+
+<%= t('forum_extension.email.summary.more_topics', count: @topics.size - RadiantForum::PostMailer::TOPICS) %>
+<%= @website %><%= RadiantForum::Engine.routes.url_helpers.topics_path(show: "new") %>
+<% end %>
+
+--
+<%= t('forum_extension.email.summary.why') %>
+<%= t('forum_extension.email.stop') %>
+<%= @stop_url %>

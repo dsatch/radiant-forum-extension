@@ -1,6 +1,6 @@
 <h2><%= t('forum_extension.top_topics') %></h2>
 <ul>
-  <% RadiantForum::Topic.visible_to(current_reader).busiest(10).each do |topic| %>
+  <% RadiantForum::Topic.shown_to(current_reader).busiest(10).each do |topic| %>
     <li>
       <%= link_to_topic(topic, class: 'title') %>
       <br>

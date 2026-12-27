@@ -14,6 +14,7 @@ module RadiantForum
       "forum.email_words" => { type: :integer, default: 60 },
       "forum.email_whole_post?" => { default: false },
       "forum.email_replies?" => { default: false },
+      "forum.daily_summaries?" => { default: false },
       "forum.offer_rss?" => { default: false },
       "forum.allow_page_comments?" => { default: true },
       "forum.allow_attachments?" => { default: true },
@@ -30,7 +31,7 @@ module RadiantForum
     # On the reader's settings page, in this order, as before.
     SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period
                forum.editable_until_reply? forum.allow_page_comments? forum.commentable_period forum.allow_attachments?
-               forum.email_words forum.email_whole_post? forum.email_replies?
+               forum.email_words forum.email_whole_post? forum.email_replies? forum.daily_summaries?
                forum.offer_rss? forum.attachment.content_types forum.attachment.max_size].freeze
 
     module_function

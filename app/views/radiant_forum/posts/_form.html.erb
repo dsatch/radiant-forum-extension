@@ -54,6 +54,10 @@
       <%= t('or') %>
       <%= link_to t('cancel'), '#', class: 'cancel' %>
     <% end %>
+    <% if will_follow?(post) %>
+      <br>
+      <span class="formnote"><%= t('forum_extension.will_follow') %></span>
+    <% end %>
   </p>
 <% end %>
 <%= forum_script unless local_assigns[:inline] %>

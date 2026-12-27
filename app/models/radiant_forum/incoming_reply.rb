@@ -110,6 +110,7 @@ module RadiantForum
     end
 
     def announce(post)
+      TopicReader.follow_by_posting(post)
       ::Radiant::Cache.clear if defined?(::Radiant::Cache) && ::Radiant::Cache.respond_to?(:clear)
       PostEmails.queue(post, EmailReplies.website)
     end

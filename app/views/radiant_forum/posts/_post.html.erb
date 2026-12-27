@@ -19,10 +19,12 @@
         <p class="context">
           <%= render 'radiant_forum/posts/context', post: post %>
           <%= friendly_date(post.created_at).to_s + '.' %>
+          <%= t('forum_extension.hidden_mark') if topic_choice(post.topic) == 'hide' %>
         </p>
       <% else %>
         <h3 class="person"><%= reader_name(post.reader) %></h3>
         <span class="context"><%= friendly_date(post.created_at) %></span>
+        <% if in_topic && new_post?(post) %><span class="new_mark"><%= t('forum_extension.new_mark') %></span><% end %>
       <% end %>
     </div>
     <div class="post_body">

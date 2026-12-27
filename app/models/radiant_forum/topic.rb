@@ -8,6 +8,8 @@ module RadiantForum
 
     has_many :removed_posts, -> { where.not(removed_at: nil) }, class_name: "RadiantForum::Post", dependent: :delete_all
 
+    has_many :topic_readers, class_name: "RadiantForum::TopicReader", dependent: :delete_all
+
     validates :name, presence: true, length: { maximum: 255 }
 
     scope :bydate, -> { order(replied_at: :desc, id: :desc) }
@@ -16,6 +18,13 @@ module RadiantForum
     # Those in a forum the reader may see. As in the reader extension's
     # lists, an administrator sees only their own groups'.
     scope :visible_to, ->(reader) { where(forum_id: nil).or(where(forum_id: Forum.visible_to(reader).select(:id))) }
+    # Those for a reader's lists: not the ones they've hidden.
+    scope :shown_to, lambda { |reader|
+      reader ? visible_to(reader).where.not(id: TopicReader.hiding.where(reader_id: reader.id).select(:topic_id)) : visible_to(nil)
+    }
+    scope :followed_by, ->(reader) { where(id: TopicReader.following.where(reader_id: reader.id).select(:topic_id)) }
+    scope :hidden_by, ->(reader) { where(id: TopicReader.hiding.where(reader_id: reader.id).select(:topic_id)) }
+    scope :new_to, ->(reader) { where(id: Post.new_to(reader).select(:topic_id)) }
 
     def visible_to?(reader = nil) = forum ? forum.visible_to?(reader) : (!reader.nil? || Forum.public?)
 

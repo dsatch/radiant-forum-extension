@@ -1,5 +1,6 @@
 module RadiantForum
-  # Turning forum emails off, or on again, from the link in one. The link
+  # Choosing which forum emails to get, from the link in one or from the
+  # account page. The link
   # is signed for its reader, so they needn't sign in. Opening it only
   # asks, as mail scanners open links; the button, or the mail program's own
   # unsubscribe button, does it.
@@ -11,8 +12,11 @@ module RadiantForum
 
     def show = expires_now
 
+    # A mail program's button sends none of the choices, so it's none.
     def update
-      @reader.update_columns(forum_emails: params[:emails] == "on")
+      @reader.choose_forum_emails(helpers.forum_email_choices.include?(params[:emails]) ? params[:emails] : "none")
+      return redirect_to(radiant_reader.reader_dashboard_path, status: :see_other) if params[:from] == "account"
+
       expires_now
       render :show
     end

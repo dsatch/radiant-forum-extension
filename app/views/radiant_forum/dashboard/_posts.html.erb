@@ -1,7 +1,23 @@
-<%# After the reader's groups, under the forum's own name (Dean, 26 Dec 2026). %>
-<% posts = current_reader.posts.limit(10).to_a %>
+<%# After the reader's groups, under the forum's own name (Dean, 26 Dec 2026): what's new in the forum, then the reader's own latest posts. %>
+<% fresh = RadiantForum::Topic.shown_to(current_reader).new_to(current_reader).bydate.includes(:forum, :replied_by) %>
+<% shown = fresh.limit(5).to_a %>
+<% total = shown.size < 5 ? shown.size : fresh.count %>
+<% hidden = RadiantForum::Topic.hidden_by(current_reader).select(:id) %>
+<% posts = current_reader.posts.where(topic_id: nil).or(current_reader.posts.where.not(topic_id: hidden)).includes(:topic, :page).limit(5).to_a %>
+<%= tag.link(rel: 'stylesheet', href: asset_path('forum.css')) %>
+<%= forum_script %>
 <div class="dashboard_module forum_posts">
-  <h3><%= t('forum_extension.dashboard.your_latest', forum: forum_name(t('forum_extension.dashboard.posts'))) %></h3>
+  <h3><%= forum_name(t('forum_extension.forum')) %></h3>
+  <h4><%= t('forum_extension.dashboard.new') %></h4>
+  <% if shown.any? %>
+    <%= render 'radiant_forum/topics/list', topics: shown, heading: :h5 %>
+    <% if total > shown.size %>
+      <p><%= link_to t('forum_extension.dashboard.all_new', count: total), radiant_forum.topics_path(show: 'new') %></p>
+    <% end %>
+  <% else %>
+    <p><%= t('forum_extension.dashboard.nothing_new') %></p>
+  <% end %>
+  <h4><%= t('forum_extension.dashboard.your_latest') %></h4>
   <% if posts.any? %>
     <ul>
       <%= render partial: 'radiant_forum/posts/summary', collection: posts, as: :post %>
@@ -9,11 +25,20 @@
   <% else %>
     <p><%= t('forum_extension.dashboard.none_yet') %></p>
   <% end %>
-  <p>
+  <p class="forum_links">
     <%= link_to t('forum_extension.dashboard.go_to', forum: forum_name(t('forum_extension.dashboard.the_forum'))), radiant_forum.topics_path %>
     <% if forum_choices.any? %>
-      <br>
-      <%= link_to t('forum_extension.new_topic'), radiant_forum.new_post_path, class: 'post' %>
+      <%= link_to t('forum_extension.new_topic'), radiant_forum.new_post_path %>
     <% end %>
   </p>
+  <% if RadiantForum::PostEmails.offered_to?(current_reader) %>
+    <details class="forum_email_choice">
+      <summary><%= t('forum_extension.email.account_label') %>: <%= email_choice_name(current_reader.forum_emails_now).downcase_first %></summary>
+      <%= form_with url: radiant_forum.email_choice_path(RadiantForum::PostEmails.token(current_reader)) do %>
+        <%= hidden_field_tag :from, 'account', id: nil %>
+        <%= render 'radiant_forum/accounts/email_choices', name: 'emails', reader: current_reader %>
+        <p class="buttons"><%= submit_tag t('forum_extension.email.save_choice'), name: nil %></p>
+      <% end %>
+    </details>
+  <% end %>
 </div>

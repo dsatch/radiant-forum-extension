@@ -1,0 +1,5 @@
+<% list = RadiantForum::TopicList.new(topics, current_reader) %>
+<div class="topic_list">
+  <%= render partial: 'radiant_forum/topics/topic', collection: list.topics, as: :topic,
+             locals: { list: list, show_forum: local_assigns.fetch(:show_forum, true), heading: local_assigns.fetch(:heading, :h2) } %>
+</div>

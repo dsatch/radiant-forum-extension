@@ -1,0 +1,10 @@
+<%# Over a topic: what's new in it since the reader was last here, and the buttons to follow or hide it. %>
+<div class="topic_bar<%= ' fresh' if fresh.any? %>">
+  <p>
+    <% if fresh.any? %>
+      <%= t('forum_extension.new_since', count: fresh.size) %>
+      <a href="#<%= fresh.first.dom_id %>"><%= t('forum_extension.go_to_first_new') %></a>
+    <% end %>
+  </p>
+  <%= render 'radiant_forum/topics/choice', topic: topic, choice: topic_choice(topic) %>
+</div>

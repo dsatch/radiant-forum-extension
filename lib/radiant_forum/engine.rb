@@ -38,7 +38,7 @@ module RadiantForum
     # - Readers have posts, and groups forums and topics.
     # - Signing in can lead to the forum (the reader.login_to setting).
     # - Its settings and a reader's posts are on the reader's pages (Regions),
-    #   and the account form has a tick for its emails.
+    #   and the account form has the choice of its emails.
     config.to_prepare do
       ::Page.include(CommentablePage) unless ::Page < CommentablePage
       ::Page.include(ForumTags) unless ::Page < ForumTags
@@ -48,7 +48,7 @@ module RadiantForum
       pages = RadiantReader::ApplicationController
       pages.prepend(LoginToForum) unless pages < LoginToForum
       pages.helper(ForumHelper)
-      RadiantReader::Accounts.add_form_fields("forum_emails")
+      RadiantReader::Accounts.add_form_fields("forum_email_choice")
       Settings.register
       Regions.install
     end

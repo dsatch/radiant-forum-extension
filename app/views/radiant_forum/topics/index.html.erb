@@ -15,16 +15,25 @@
   <%= yield :title %>
 <% end %>
 <% content_for :messages do %>
+  <%= render 'radiant_forum/topics/filters' if current_reader %>
   <% if @topics.empty? %>
-    <p><%= t('forum_extension.no_topics') %></p>
+    <p><%= { 'new' => t('forum_extension.lists.no_new'), 'following' => t('forum_extension.lists.no_following'), 'hidden' => t('forum_extension.lists.no_hidden') }.fetch(@show) { t('forum_extension.no_topics') } %></p>
   <% else %>
-    <%= render partial: 'radiant_forum/topics/topic', collection: @topics, as: :topic %>
+    <%= render 'radiant_forum/topics/list', topics: @topics %>
+  <% end %>
+  <% if @show == 'new' && @topics.any? %>
+    <%= form_with url: read_topics_path, class: 'topic_choice' do %>
+      <button><%= t('forum_extension.mark_all_read') %></button>
+    <% end %>
+  <% end %>
+  <% if current_reader && @show != 'hidden' && (hidden = RadiantForum::Topic.visible_to(current_reader).hidden_by(current_reader).count).positive? %>
+    <p class="hidden_topics"><%= link_to t('forum_extension.lists.hidden', count: hidden), topics_path(show: 'hidden') %></p>
   <% end %>
 <% end %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <div class="forum">
+  <%= yield :newtopic %>
   <%= yield :pagination if @topics.previous_page %>
   <%= yield :messages %>
   <%= yield :pagination if @topics.next_page %>
-  <%= yield :newtopic %>
 </div>

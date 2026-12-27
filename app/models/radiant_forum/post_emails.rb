@@ -1,11 +1,11 @@
 module RadiantForum
-  # Emailing a forum's new posts to its groups (Dean, 22 December 2026).
-  # Each forum has a tick for it, off at first. A forum with no groups has
-  # nobody to email. Everyone active in its groups is sent every post but
-  # their own, unless they've turned these emails off.
+  # Emailing new posts (Dean, 22 and 27 December 2026): to those following
+  # the topic, and to a forum's groups. Each forum has a tick for its groups,
+  # off at first. Readers choose an email for each post, one daily summary
+  # (see DailySummaries) or none.
   module PostEmails
-    # What a reader's link in the email is signed for. It only turns these
-    # emails on and off.
+    # What a reader's link in the email is signed for. It only changes
+    # which of these emails they get.
     PURPOSE = :forum_emails
 
     module_function
@@ -19,13 +19,32 @@ module RadiantForum
       Rails.logger.error "Post #{post.id} couldn't be emailed: #{e.class}: #{e.message}"
     end
 
-    def recipients(post)
-      forum = post.forum
-      return RadiantReader::Reader.none unless forum&.email_posts? && forum.groups.any? && sender
+    # Who's emailed a post: those following its topic, and everyone in its
+    # forum's groups if the forum is ticked for that; but not its writer, or
+    # anyone who has hidden the topic. Followers must still be able to see it.
+    # daily gives those who get the daily summary instead.
+    def recipients(post, daily: false)
+      topic = post.topic
+      return RadiantReader::Reader.none unless topic && !post.comment? && post.kept? && sender
 
-      RadiantReader::Reader.unscoped.active.in_any_group(forum.groups.to_a)
-                           .where(disabled: [false, nil], forum_emails: true).where.not(email: [nil, ""])
-                           .excluding(post.reader)
+      readers = RadiantReader::Reader.unscoped.active.where(disabled: [false, nil], forum_email_choice: choices(daily)).where.not(email: [nil, ""])
+      readers.where(id: in_groups(topic.forum)).or(readers.where(id: followers(topic)))
+             .where.not(id: topic.topic_readers.hiding.select(:reader_id)).excluding(post.reader)
+    end
+
+    def choices(daily)
+      return daily ? ["daily"] : ["each"] if DailySummaries.on?
+
+      daily ? [] : %w[each daily]
+    end
+
+    def in_groups(forum)
+      groups = forum&.email_posts? ? forum.groups.to_a : []
+      groups.any? ? RadiantReader::Reader.unscoped.in_any_group(groups).select(:id) : []
+    end
+
+    def followers(topic)
+      RadiantReader::Reader.unscoped.where(id: topic.topic_readers.following.select(:reader_id)).select { topic.visible_to?(_1) }.map(&:id)
     end
 
     # The post's words for an email, with its paragraphs, and whether that's
@@ -59,11 +78,9 @@ module RadiantForum
       "#{request.protocol}#{host || request.host_with_port}"
     end
 
-    # Whether the choice means anything to a reader: they're in the groups
-    # of a forum that's emailed, or have turned the emails off.
-    def offered_to?(reader)
-      !reader.forum_emails? || Forum.where(email_posts: true).any? { |forum| forum.group_ids.intersect?(reader.group_ids) }
-    end
+    # Whether the choice means anything to a reader: emails are sent, and
+    # there's somewhere for them to read or write.
+    def offered_to?(reader) = !sender.nil? && (Forum.visible_to(reader).exists? || Topic.visible_to(reader).exists?)
 
     def token(reader) = reader.signed_id(purpose: PURPOSE)
     def reader_for(token) = RadiantReader::Reader.unscoped.find_signed(token, purpose: PURPOSE)

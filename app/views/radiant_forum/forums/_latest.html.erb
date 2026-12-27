@@ -2,12 +2,12 @@
   <h2><%= t('forum_extension.forums') %></h2>
   <ul>
     <% RadiantForum::Forum.visible_to(current_reader).by_name.each do |forum| %>
-      <% if (topic = forum.topics.bydate.first) %>
+      <% if (topic = forum.topics.shown_to(current_reader).bydate.first) %>
         <li>
           <%= link_to forum.name, forum_path(forum), class: 'title' %>
           <br>
           <span class="context">
-            <%= forum.topics.count %>
+            <%= forum.topics.shown_to(current_reader).count %>
             <%= t('forum_extension.topics') + ',' %>
             <%= t('forum_extension.most_recently') %>
             <%= link_to_topic(topic) %>

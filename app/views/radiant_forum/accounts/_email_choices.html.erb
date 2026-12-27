@@ -1,0 +1,4 @@
+<% forum_email_choices.each do |choice| %>
+  <label class="choice"><%= radio_button_tag name, choice, reader.forum_emails_now == choice, id: nil %> <%= email_choice_name(choice) %></label>
+  <br>
+<% end %>

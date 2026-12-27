@@ -1,7 +1,8 @@
 <li class="post">
   <%= link_to_post(post, class: 'title') %>
   <br>
-  <span class="context"><%= render 'radiant_forum/posts/context', post: post %></span>
+  <span class="context"><%= render 'radiant_forum/posts/context', post: post %>
+    <%= t('forum_extension.hidden_mark') if topic_choice(post.topic) == 'hide' %></span>
   <br>
   <%= post.excerpt(12) %>
 </li>

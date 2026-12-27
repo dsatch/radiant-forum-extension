@@ -45,6 +45,27 @@ module RadiantForum
       reader_photo(reader, size:, "aria-hidden": true)
     end
 
+    # What the reader has chosen for a topic: "follow", "hide" or nil.
+    def topic_choice(topic)
+      return unless current_reader && topic&.persisted?
+
+      @topic_choices ||= TopicReader.where(reader_id: current_reader.id).where.not(choice: nil).pluck(:topic_id, :choice).to_h
+      @topic_choices[topic.id]
+    end
+
+    # Whether to say that posting this will follow its topic.
+    def will_follow?(post) = !post.persisted? && post.page.nil? && topic_choice(post.topic).nil? && !PostEmails.sender.nil?
+
+    # Whether it was posted since the reader last read the topic
+    # (@new_since, from the topic's page).
+    def new_post?(post) = !@new_since.nil? && post.kept? && post.reader_id != current_reader.id && post.created_at > @new_since
+
+    def forum_email_choices = ReaderPosts::EMAIL_CHOICES - (DailySummaries.on? ? [] : ["daily"])
+
+    def email_choice_name(choice)
+      { "each" => t("forum_extension.email.choices.each"), "daily" => t("forum_extension.email.choices.daily"), "none" => t("forum_extension.email.choices.none") }[choice]
+    end
+
     # Whether there's a form to answer the topic with, or would be.
     def can_answer?(topic) = !!current_reader&.activated? && !topic.locked?
 

@@ -177,18 +177,18 @@ class EmailsTest < ActionDispatch::IntegrationTest
     get address
     assert_response :success
     assert_match "no-cache", response.headers["Cache-Control"]
-    assert @ann.reload.forum_emails?, "opening the link changes nothing"
+    assert_equal "each", @ann.reload.forum_email_choice, "opening the link changes nothing"
     # As a mail program's own button sends it.
     post address, params: { "List-Unsubscribe" => "One-Click" }
     assert_response :success
-    assert_not @ann.reload.forum_emails?
-    assert @writer.reload.forum_emails?
+    assert_equal "none", @ann.reload.forum_email_choice
+    assert_equal "each", @writer.reload.forum_email_choice
     sent.clear
     sign_in @writer
     write
     assert_empty sent
-    post address, params: { emails: "on" }
-    assert @ann.reload.forum_emails?
+    post address, params: { emails: "each" }
+    assert_equal "each", @ann.reload.forum_email_choice
   end
 
   test "the page has the button" do
@@ -196,10 +196,10 @@ class EmailsTest < ActionDispatch::IntegrationTest
     settings("forum.layout" => "Forum")
     address = "/forum/emails/#{RadiantForum::PostEmails.token(@ann)}"
     get address
-    assert_select "form[action='#{address}'] input[name=emails][value=off]"
+    assert_select "form[action='#{address}'] input[name=emails][value=none]"
     assert_select "input[type=submit][value='Stop forum emails']"
-    post address, params: { emails: "off" }
-    assert_select "input[name=emails][value=on]"
+    post address, params: { emails: "none" }
+    assert_select "input[name=emails][value=each]"
   end
 
   test "a made-up or other link does nothing" do
@@ -207,25 +207,37 @@ class EmailsTest < ActionDispatch::IntegrationTest
       post "/forum/emails/#{token}"
       assert_response :not_found
     end
-    assert @ann.reload.forum_emails?
+    assert_equal "each", @ann.reload.forum_email_choice
   end
 
-  test "the account page's tick" do
+  test "the account page's choice" do
     Layout.create!(name: "Reader", content: "<r:content />")
     settings("reader.layout" => "Reader")
     sign_in @ann
+    field = "input[type=radio][name='reader[forum_email_choice]']"
     get "/account/preferences"
-    assert_select "input#reader_forum_emails[checked]"
-    patch "/directory/readers/#{@ann.id}", params: { reader: { forum_emails: "0" } }
+    assert_equal %w[each none], css_select(field).map { _1["value"] }, "no daily one unless the site sends them"
+    assert_select "#{field}[value=each][checked]"
+    settings("forum.daily_summaries?" => true)
+    get "/account/preferences"
+    assert_select field, 3
+    patch "/directory/readers/#{@ann.id}", params: { reader: { forum_email_choice: "daily" } }
     assert_response :redirect
-    assert_not @ann.reload.forum_emails?
-    @forum.reload.update!(email_posts: false)
+    assert_equal "daily", @ann.reload.forum_email_choice
+    assert_in_delta Time.current, @ann.forum_summary_at, 60
+    patch "/directory/readers/#{@ann.id}", params: { reader: { forum_email_choice: "nonsense" } }
+    assert_equal "daily", @ann.reload.forum_email_choice
+    settings("forum.daily_summaries?" => false)
     get "/account/preferences"
-    assert_select "input#reader_forum_emails:not([checked])"
+    assert_select "#{field}[value=each][checked]"
+    blank("email.address")
+    get "/account/preferences"
+    assert_select field, 0
+    settings("email.address" => "office@example.nz")
     reset!
     sign_in reader("Outsider")
     get "/account/preferences"
-    assert_select "input#reader_forum_emails", 0
+    assert_select field, 0
   end
 
   test "the category's tick" do

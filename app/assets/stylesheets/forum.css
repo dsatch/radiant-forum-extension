@@ -12,6 +12,8 @@
   --forum-tint: #f1f5fa;         /* behind quotes and initials */
   --forum-line: #d8e1ec;         /* between posts */
   --forum-muted: #566270;        /* dates and notes */
+  --forum-new: #8a3600;          /* "3 new" */
+  --forum-new-tint: #fdf0e4;     /* and behind it */
 }
 
 div.header { margin: 2em 0 1em 0; }
@@ -24,6 +26,29 @@ div.forum h2 { line-height: 1.2; margin: 0; font-size: 150%; }
 div.forum div.forum div.forum_wrapper { margin: 2em 0; }
 div.forum a { color: var(--forum-accent); }
 div.forum a:hover { color: var(--forum-accent-dark); }
+
+/* A list of topics, and the buttons to follow or hide one. */
+div.topic_row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2em 1.2em; align-items: center; padding: 0.8em 0; border-top: 1px solid var(--forum-line); }
+div.forum_posts div.topic_row:first-child { padding-top: 0.3em; border-top: 0; }
+div.topic_row .topic_name { display: inline; margin: 0 0.4em 0 0; padding: 0; font-size: 110%; font-weight: normal; line-height: 1.3; }
+div.topic_row .topic_name.unread { font-weight: bold; }
+div.topic_row p.context { margin: 0.2em 0 0; }
+.new_mark { padding: 0.1em 0.5em; font-size: 85%; white-space: nowrap; color: var(--forum-new); background: var(--forum-new-tint); border-radius: 5px; }
+form.topic_choice { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; margin: 0; padding: 0; background: none; border: 0; }
+form.topic_choice button, p.topic_filters a, div.newmessage a.post { box-sizing: border-box; display: inline-block; margin: 0; padding: 0.45em 0.9em; font: inherit; font-size: 85%; line-height: 1.2; text-decoration: none; color: var(--forum-accent); background: white; border: 1px solid var(--forum-accent); border-radius: 6px; cursor: pointer; }
+form.topic_choice button:hover, p.topic_filters a:hover { color: var(--forum-accent-dark); background: var(--forum-tint); }
+form.topic_choice button.on, p.topic_filters a.on, div.forum div.newmessage a.post { color: white; background: var(--forum-accent); }
+form.topic_choice button.on:hover, div.forum div.newmessage a.post:hover { color: white; background: var(--forum-accent-dark); }
+form.topic_choice.waiting { padding: 0; background: none; opacity: 0.5; }
+p.topic_filters { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 1em 0; }
+div.newmessage { margin: 1em 0; }
+p.hidden_topics { margin: 1.2em 0; }
+div.topic_bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4em 1.2em; align-items: center; margin: 1em 0; }
+div.topic_bar.fresh { padding: 0.6em 1em; background: var(--forum-tint); border-radius: 8px; }
+div.topic_bar p { margin: 0; }
+.forum_email_choice label.choice { display: inline-block; margin: 0; padding: 0.2em 0; }
+.forum_email_choice summary { cursor: pointer; }
+p.forum_links { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; align-items: baseline; }
 
 /* A post: the writer's photo or initials, and beside it what they wrote.
    Without the photo, as on a page with comments, it takes the whole width. */
@@ -71,6 +96,7 @@ div.post_removal p.warning { font-weight: bold; color: #a8071a; }
   /* Comments start at the page's edge, for the width. */
   div.post.pictured > div.comments { grid-column: 1 / -1; }
   div.post > div.comments { padding-left: 12px; }
+  div.topic_row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* What the editor makes: images to a side or in the middle, with their

@@ -45,3 +45,20 @@ namespace :radiant_forum do
     abort e.message
   end
 end
+
+# Daily summaries, for the site's cron job, at a time of day that suits:
+#
+#   0 7 * * *  cd /path/to/site && bin/rails radiant_forum:daily_summaries
+namespace :radiant_forum do
+  desc "Email the forum's daily summaries to readers who chose them"
+  task daily_summaries: :environment do
+    next unless RadiantForum::DailySummaries.on?
+
+    website = RadiantForum::EmailReplies.website
+    abort "The site's address isn't set (site.host), so the emails would have no links. None were sent." if website.empty?
+    adapter = ActiveJob::Base.queue_adapter
+    adapter.immediate = true if adapter.respond_to?(:immediate=)
+    count = RadiantForum::DailySummaries.queue(website)
+    puts "Forum summaries: #{count}" if count.positive?
+  end
+end

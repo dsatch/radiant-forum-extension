@@ -8,7 +8,7 @@ module RadiantForum
     def show
       @forum = find_visible(Forum, params[:id])
       per_page = Settings.number("forum.posts_per_page")
-      @topics = @forum.topics.stickyfirst.includes(:replied_by)
+      @topics = @forum.topics.shown_to(current_reader).stickyfirst.includes(:replied_by)
                       .paginate(**pagination_parameters, **{ per_page: }.compact)
       render_page_or_feed(@forum)
     end

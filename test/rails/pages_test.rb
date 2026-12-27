@@ -8,9 +8,9 @@ class PagesTest < ActionDispatch::IntegrationTest
       get address
       assert_response :success, address
       assert_select "#topic_#{made.id} h2 a[href='/forum/topics/#{made.id}']", "older"
-      assert_select "#topic_#{made.id} .post_body", /original topic message/
-      assert_select "#topic_#{made.id} .replies", /One reply/
-      assert_select "a.post", /Start discussion/i
+      assert_select "#topic_#{made.id} .context", /2 posts, the last by Normal/
+      assert_select "a.post", /Start a topic/
+      assert_select ".topic_choice, .topic_filters, .new_mark", 0
     end
     get "/forum/forums"
     assert_select "h2 a[href='/forum/forums/#{here.id}']", "Growing"
@@ -165,9 +165,9 @@ class PagesTest < ActionDispatch::IntegrationTest
     here = forum
     3.times { topic("topic #{_1}", forum: here, at: _1.days.ago) }
     get "/forum/forums/#{here.id}"
-    assert_select ".post h2", 2
+    assert_select ".topic_row h2", 2
     get "/forum/forums/#{here.id}?page=2"
-    assert_select ".post h2", 1
+    assert_select ".topic_row h2", 1
   end
 
   test "feeds" do
@@ -263,12 +263,12 @@ class PagesTest < ActionDispatch::IntegrationTest
     reset!
     sign_in author
     get "/account"
-    assert_select ".forum_posts h3", "Your latest forum posts"
+    assert_select ".forum_posts h3", "Forum"
     assert_select ".forum_posts li.post", 2
     settings("forum.name" => "Archive")
     author.posts.each(&:destroy)
     get "/account"
-    assert_select ".forum_posts h3", "Your latest Archive"
+    assert_select ".forum_posts h3", "Archive"
     assert_select ".forum_posts p", "You haven't posted anything yet."
     assert_select ".forum_posts a[href='/forum/topics']", "Go to Archive"
     parts = Radiant::AdminUI.instance.account.dashboard.main

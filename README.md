@@ -9,7 +9,9 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 - **Forums** (shown as categories) hold topics, and topics hold posts. A reply can have comments, one level deep (`posts.parent_id`). Readers start topics, reply, comment and quote, and can change a post for a while after writing it (`forum.editable_period`), or until someone replies (`forum.editable_until_reply?`), or delete it, unless someone has answered it. A reply removed from above its comments leaves its place, blanked (`posts.removed_at`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
-- **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Each email has a link that stops them, and there's a tick on the reader's account page. Nothing is sent for a forum without groups, for page comments, or to the membership manager's placeholder addresses.
+- **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Whoever follows a topic is emailed about it too, whatever the forum's tick, while they can see it. Readers choose an email for each post, one daily summary or none (`readers.forum_email_choice`), on the account page or from the link in each email. Nothing is sent for page comments, or to the membership manager's placeholder addresses.
+- **Following and hiding**: a reader can follow a topic, which posting in it also does, or hide it from their lists and emails. That, and when they last read it, is in `forum_topic_readers`. Posts since then are marked as new, but none from before the reader joined, or before the site had this (`readers.forum_read_at`).
+- **Daily summaries**: turn on `forum.daily_summaries?` and set `site.host`, and have cron send them: `0 7 * * * cd /path/to/site && bin/rails radiant_forum:daily_summaries`. Readers aren't offered them until the setting is on.
 - **Page comments**: put `<r:comments:all />` in a layout. Each page's edit form has ticks for whether comments are shown, and whether they're closed.
 - **Answering by email**: with `forum.email_replies?` on, and a forum's own tick for it, people can reply to that forum's emails, and what they write above the marked line is posted as theirs: as a comment, if the email was about a reply or a comment. Each email has a signed code for its reader and topic, in its Message-ID and its last line, and a reply must also come from the address on the reader's account. Anything refused is answered with the reason, except automatic emails and strangers', which are ignored. Attachments aren't posted. To set it up:
   1. Make a mailbox only for this, such as `forum@example.org`.
@@ -41,7 +43,7 @@ The pages go in the Radiant layout named by `forum.layout`, or else `reader.layo
 
 ### Colours and styles
 
-The forum's stylesheet uses the site's own fonts. Its colours are five custom properties, which a site can set on `:root` in its own stylesheet, wherever that's linked:
+The forum's stylesheet uses the site's own fonts. Its colours are seven custom properties, which a site can set on `:root` in its own stylesheet, wherever that's linked:
 
     :root {
       --forum-accent: #17508a;       /* links and buttons */
@@ -49,6 +51,8 @@ The forum's stylesheet uses the site's own fonts. Its colours are five custom pr
       --forum-tint: #f1f5fa;         /* behind quotes and initials */
       --forum-line: #d8e1ec;         /* between posts */
       --forum-muted: #566270;        /* dates and notes */
+      --forum-new: #8a3600;          /* "3 new" */
+      --forum-new-tint: #fdf0e4;     /* and behind it */
     }
 
 ### Emails
@@ -82,6 +86,7 @@ On the Readers settings page, except the last six.
 | `forum.email_words` | 60 | how many words of a post are emailed |
 | `forum.email_whole_post?` | false | email all of it, whatever `forum.email_words` says |
 | `forum.email_replies?` | false | forum emails can be answered by email; needs a mailbox, and a tick on the forum (see Emails, above) |
+| `forum.daily_summaries?` | false | offers one email a day; needs cron (see above) |
 | `forum.offer_rss?` | false | shows links to the feeds |
 | `forum.attachment.content_types` | | the types allowed, with commas; blank for any |
 | `forum.attachment.max_size` | 10 | MB |

@@ -20,6 +20,9 @@ module RadiantForum
       @forum = find_visible(Forum, params[:forum_id]) if params[:forum_id].present?
       @topic = find_visible(Topic, params[:topic_id]) if params[:topic_id].present?
       posts = Post.visible_to(current_reader).newest_first.includes(:reader, :topic)
+      # A search finds a reader's hidden topics, but the plain list of
+      # what's been posted leaves them out.
+      posts = posts.where(topic_id: Topic.shown_to(current_reader).select(:id)) unless @term.present? || @reader || @forum || @topic
       posts = posts.matching(@term) if @term.present?
       posts = posts.from_reader(@reader) if @reader
       posts = posts.in_forum(@forum) if @forum
@@ -47,7 +50,10 @@ module RadiantForum
       @post.assign_attributes(written)
       start_topic(@post) if @post.topic&.new_record?
       attach_files
-      save_or(:new) { PostEmails.queue(@post, PostEmails.website(request)) }
+      save_or(:new) do
+        TopicReader.follow_by_posting(@post)
+        PostEmails.queue(@post, PostEmails.website(request))
+      end
     end
 
     def edit

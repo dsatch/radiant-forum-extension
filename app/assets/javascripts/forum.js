@@ -8,6 +8,7 @@
 // - attached files can be put into the text;
 // - attached pictures open over the page;
 // - the search form shows its results in #results, if the layout has one;
+// - the buttons to follow and hide topics work in place;
 // - a form's button works only once.
 //
 // Forms are sent as any form is, so the page comes back with the new post,
@@ -161,6 +162,28 @@ async function searchInPlace(form, results) {
   }
 }
 
+// Follow, Hide and so on: the form comes back with its new buttons.
+async function chooseInPlace(form, button) {
+  const values = new FormData(form)
+  values.set(button.name, button.value)
+  form.classList.add("waiting")
+  try {
+    const response = await fetch(form.action, { ...AS_FRAGMENT, method: "POST", body: values })
+    if (!response.ok) throw new Error(`${form.action}: ${response.status}`)
+    const box = document.createElement("div")
+    box.innerHTML = await response.text()
+    const answer = box.querySelector("form.topic_choice")
+    if (!answer) throw new Error(`${form.action}: no buttons came back`)
+    form.replaceWith(answer)
+    answer.querySelector("button").focus()
+  } catch (error) {
+    console.warn("The choice couldn't be made in place", error)
+    const chosen = Object.assign(document.createElement("input"), { type: "hidden", name: button.name, value: button.value })
+    form.append(chosen)
+    form.submit()
+  }
+}
+
 // Buttons that need the script are hidden until it's here.
 function prepare(box) {
   box.querySelectorAll("button[data-insert-into]").forEach((button) => { button.hidden = false })
@@ -193,6 +216,9 @@ document.addEventListener("submit", (event) => {
     if (!results) return
     event.preventDefault()
     searchInPlace(form, results)
+  } else if (form.matches(".topic_choice") && event.submitter?.name) {
+    event.preventDefault()
+    if (!form.matches(".waiting")) chooseInPlace(form, event.submitter)
   } else if (form.matches(".forum_post_form, .post_removal form")) {
     if (form.dataset.sent) return event.preventDefault()
     form.dataset.sent = "true"

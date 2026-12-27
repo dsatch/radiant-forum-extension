@@ -25,12 +25,12 @@
     <p><%= t('forum_extension.no_topics') %></p>
   <% else %>
     <%= yield :pagination if @topics.previous_page %>
-    <%= render partial: 'radiant_forum/topics/topic', collection: @topics, as: :topic %>
+    <%= render 'radiant_forum/topics/list', topics: @topics, show_forum: false %>
     <%= yield :pagination if @topics.next_page %>
   <% end %>
 <% end %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <div class="forum">
-  <%= yield :messages %>
   <%= yield :newtopic %>
+  <%= yield :messages %>
 </div>

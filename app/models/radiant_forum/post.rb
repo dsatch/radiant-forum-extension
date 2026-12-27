@@ -35,6 +35,14 @@ module RadiantForum
     # Posts in topics the reader may see. Comments aren't among them, as
     # before: they're found on their pages.
     scope :visible_to, ->(reader) { kept.where(topic_id: Topic.visible_to(reader).select(:id)) }
+    # What others have posted in topics since the reader last read each, or
+    # since the time nothing was new to them.
+    scope :new_to, lambda { |reader|
+      kept.non_comments.where("posts.reader_id IS NULL OR posts.reader_id <> ?", reader.id)
+          .joins("LEFT JOIN forum_topic_readers ON forum_topic_readers.topic_id = posts.topic_id AND forum_topic_readers.reader_id = #{reader.id.to_i}")
+          .where("posts.created_at > ?", reader.forum_read_from)
+          .where("forum_topic_readers.read_at IS NULL OR posts.created_at > forum_topic_readers.read_at")
+    }
     # Posts with every word of a search, but for the common ones.
     scope :matching, lambda { |text|
       stopped(text.to_s).split.inject(all) { |posts, word| posts.where("posts.search_text LIKE ?", "%#{sanitize_sql_like(word)}%") }
