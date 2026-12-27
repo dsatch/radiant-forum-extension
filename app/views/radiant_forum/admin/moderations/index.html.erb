@@ -1,0 +1,42 @@
+<% include_stylesheet 'admin/forum' %>
+<div class="outset" id="moderations_table">
+  <h1><%= t('forum_extension.moderation.heading') %></h1>
+  <p><%= t('forum_extension.moderation.introduction', days: RadiantForum::Removal::KEPT_FOR.in_days.to_i) %></p>
+  <% waiting = RadiantForum::Post.kept.where(id: RadiantForum::Report.open.select(:post_id)).count %>
+  <% if waiting.positive? %>
+    <p><%= link_to t('forum_extension.reporting.waiting', count: waiting), radiant_forum.reports_path %></p>
+  <% end %>
+  <% if @moderations.empty? %>
+    <p><%= t('forum_extension.moderation.none') %></p>
+  <% else %>
+    <table class="index" id="moderations">
+      <thead>
+        <tr>
+          <th class="date"></th>
+          <th class="author"><%= t('forum_extension.moderation.who') %></th>
+          <th class="body"><%= t('forum_extension.moderation.what') %></th>
+          <th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @moderations.each do |moderation| %>
+          <tr>
+            <td class="date"><%= friendly_date(moderation.created_at) %></td>
+            <td class="author"><%= moderation.reader&.name || t('forum_extension.moderation.unknown') %></td>
+            <td class="body">
+              <%= moderation_words(moderation.action) %>
+              <%= moderation.topic ? link_to(moderation.topic_name, radiant_forum.topic_path(moderation.topic)) : moderation.topic_name %>
+              <% if moderation.details.present? %><br><small><%= moderation.details %></small><% end %>
+            </td>
+            <td class="actions">
+              <% if moderation.removed %>
+                <%= button_to t('forum_extension.moderation.put_back'), restore_admin_moderation_path(moderation), class: 'button' %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>
+<div id="actions"><%= pagination_for @moderations %></div>

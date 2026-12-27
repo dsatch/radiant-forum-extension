@@ -79,7 +79,8 @@ class PostingTest < ActionDispatch::IntegrationTest
     get "/forum/posts/#{mine.id}/edit"
     assert_response :not_found
     delete "/forum/posts/#{on_it.id}"
-    assert_equal [@topic.first_post], Post.where(topic: @topic).to_a
+    assert_equal [@topic.first_post], Post.kept.where(topic: @topic).to_a
+    assert_equal [on_it, mine].sort_by(&:id), Post.set_aside.order(:id).to_a, "an administrator can put them back"
   end
 
   test "an empty reply comes back with the form" do
@@ -287,7 +288,7 @@ class PostingTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/forum/topics/#{@topic.id}"
     delete "/forum/posts/#{first.id}"
     assert_redirected_to "/forum/forums/#{@topic.forum_id}"
-    assert_equal [0, 0], [Topic.count, Post.count]
+    assert_equal [0, 0], [Topic.count, Post.kept.count]
   end
 
   test "deleting a topic outside any category" do

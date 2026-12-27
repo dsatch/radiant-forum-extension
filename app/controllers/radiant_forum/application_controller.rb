@@ -23,7 +23,9 @@ module RadiantForum
     # visitor is asked to sign in, and a reader told which groups can. The
     # old forum said a topic they couldn't see didn't exist.
     def find_visible(model, id)
-      record = model.find(id)
+      # A topic that was joined to another is found there.
+      record = model == Topic ? JoinedTopic.topic_for(id) : model.find(id)
+      raise ActiveRecord::RecordNotFound unless record
       raise ActiveRecord::RecordNotFound if record.is_a?(::Page) && !record.published?
       return record if visible?(record)
       raise RadiantReader::ReaderError::LoginRequired, t("reader_extension.page_not_public") unless current_reader

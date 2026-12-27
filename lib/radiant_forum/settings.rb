@@ -15,6 +15,8 @@ module RadiantForum
       "forum.email_whole_post?" => { default: false },
       "forum.email_replies?" => { default: false },
       "forum.daily_summaries?" => { default: false },
+      "forum.thanks?" => { default: true },
+      "forum.reports_to" => {},
       "forum.offer_rss?" => { default: false },
       "forum.allow_page_comments?" => { default: true },
       "forum.allow_attachments?" => { default: true },
@@ -34,7 +36,7 @@ module RadiantForum
     SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period
                forum.editable_until_reply? forum.allow_page_comments? forum.commentable_period forum.allow_attachments?
                forum.email_words forum.email_whole_post? forum.email_replies? forum.daily_summaries?
-               forum.offer_rss? forum.attachment.content_types forum.attachment.max_size
+               forum.thanks? forum.reports_to forum.offer_rss? forum.attachment.content_types forum.attachment.max_size
                forum.attachment.picture_size forum.attachment.keep_location?].freeze
 
     module_function
@@ -52,7 +54,10 @@ module RadiantForum
     # Stores each default whose setting the site doesn't have.
     def store_defaults(table = RadiantReader::Settings::ConfigRow)
       have = table.where(key: defaults.keys).pluck(:key)
-      (defaults.keys - have).each { |key| table.create!(key:, value: defaults[key]) }
+      missing = defaults.keys - have
+      missing.each { |key| table.create!(key:, value: defaults[key]) }
+      # Radiant keeps a copy of its settings, which can outlast a restart.
+      ::Radiant::Config.initialize_cache if missing.any?
     end
 
     # nil when it's blank.

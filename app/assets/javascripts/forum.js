@@ -8,7 +8,8 @@
 // - attached files can be put into the text;
 // - attached pictures open over the page;
 // - the search form shows its results in #results, if the layout has one;
-// - the buttons to follow and hide topics work in place;
+// - the buttons to follow and hide topics, and to thank someone, work in
+//   place;
 // - what's being written is kept in the browser until it's posted;
 // - topics like a new one's title are shown under it;
 // - files dropped on a form, or pasted into it, are attached, and listed;
@@ -96,6 +97,30 @@ async function startEditors(box) {
   if (!controls.length || !src) return
   const { startMemberEditor } = await import(src)
   for (const control of controls) await startMemberEditor(control)
+}
+
+// Thanks someone for a post, or takes it back.
+async function thankInPlace(form, button) {
+  const place = button.closest(".thanks")
+  if (place.classList.contains("waiting")) return
+  place.classList.add("waiting")
+  const body = new FormData(form)
+  body.append(button.name, button.value)
+  try {
+    const response = await fetch(button.formAction, { ...AS_FRAGMENT, method: "POST", body })
+    if (!response.ok) throw new Error(`${button.formAction}: ${response.status}`)
+    const box = document.createElement("div")
+    box.innerHTML = await response.text()
+    const answer = box.querySelector(".thanks")
+    if (!answer) throw new Error(`${button.formAction}: no button came back`)
+    place.replaceWith(answer)
+    answer.querySelector("button")?.focus()
+  } catch (error) {
+    console.warn("The thanks couldn't be given in place", error)
+    form.append(Object.assign(document.createElement("input"), { type: "hidden", name: button.name, value: button.value }))
+    form.action = button.formAction
+    form.submit()
+  }
 }
 
 function insertAttachment(button) {
@@ -465,7 +490,10 @@ document.addEventListener("submit", (event) => {
   } else if (form.matches(".topic_choice") && event.submitter?.name) {
     event.preventDefault()
     if (!form.matches(".waiting")) chooseInPlace(form, event.submitter)
-  } else if (form.matches(".forum_post_form, .post_removal form")) {
+  } else if (event.submitter?.closest(".thanks")) {
+    event.preventDefault()
+    thankInPlace(form, event.submitter)
+  } else if (form.matches(".forum_post_form, .post_removal form, .post_report form")) {
     if (form.dataset.sent) return event.preventDefault()
     if (form.querySelector("textarea") && waitForPictures(form)) return event.preventDefault()
     if (form.dataset.draft) saveDraft(form)

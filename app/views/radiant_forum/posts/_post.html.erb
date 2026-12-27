@@ -25,6 +25,8 @@
         <h3 class="person"><%= reader_name(post.reader) %></h3>
         <span class="context"><%= friendly_date(post.created_at) %></span>
         <% if in_topic && new_post?(post) %><span class="new_mark"><%= t('forum_extension.new_mark') %></span><% end %>
+        <% if in_topic && best_answer?(in_topic, post) %><span class="best_mark"><%= t('forum_extension.best_answer.mark') %></span><% end %>
+        <% if in_topic && reported?(post) %><%= link_to t('forum_extension.reporting.mark'), reports_path(anchor: "reported_#{post.id}"), class: 'new_mark' %><% end %>
       <% end %>
     </div>
     <div class="post_body">
@@ -39,6 +41,18 @@
         <% end %>
         <button type="button" class="quote" hidden data-quote="<%= t('forum_extension.wrote', name: reader_name(post.reader)) %>"
                 aria-label="<%= t('forum_extension.quote_post', name: reader_name(post.reader)) %>"><%= t('forum_extension.quote') %></button>
+      <% end %>
+      <% if in_topic %>
+        <%= render 'radiant_forum/posts/thanks', post: post %>
+        <% if in_topic.can_be_best?(post) && in_topic.best_answer_chosen_by?(current_reader) %>
+          <% best = best_answer?(in_topic, post) %>
+          <button form="post_tools" formaction="<%= topic_best_answer_path(in_topic) %>" name="post_id" value="<%= post.id unless best %>"
+                  aria-label="<%= t(best ? 'forum_extension.best_answer.undo_for' : 'forum_extension.best_answer.choose_for', name: reader_name(post.reader)) %>"><%= t(best ? 'forum_extension.best_answer.undo' : 'forum_extension.best_answer.choose') %></button>
+        <% end %>
+        <% if current_reader&.activated? && post.reader_id != current_reader.id %>
+          <%= link_to t('forum_extension.reporting.report'), radiant_forum.report_post_path(post), class: 'remote', id: "report_post_#{post.id}",
+                      'aria-label': t('forum_extension.reporting.report_post', name: reader_name(post.reader)) %>
+        <% end %>
       <% end %>
       <span class="edit_links"><%= render 'radiant_forum/posts/edit_links', post: post %></span>
     </p>

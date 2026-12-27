@@ -1,0 +1,7 @@
+<% content_for :title, t('forum_extension.reporting.heading') %>
+<%= render 'radiant_forum/posts/breadhead' %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <blockquote><%= reader_name(@post.reader) %>: <%= @post.excerpt(40) %></blockquote>
+  <%= render 'radiant_forum/reports/form', report: @report %>
+</div>

@@ -15,6 +15,7 @@
   <%= yield :title %>
 <% end %>
 <% content_for :messages do %>
+  <%= render 'radiant_forum/reports/waiting' if current_reader %>
   <%= render 'radiant_forum/topics/filters' if current_reader %>
   <% if @topics.empty? %>
     <p><%= { 'new' => t('forum_extension.lists.no_new'), 'following' => t('forum_extension.lists.no_following'), 'hidden' => t('forum_extension.lists.no_hidden') }.fetch(@show) { t('forum_extension.no_topics') } %></p>

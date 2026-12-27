@@ -184,10 +184,10 @@ class PicturesTest < ActionDispatch::IntegrationTest
     old = attach(picture, post: nil, pasted: true, created_at: 15.days.ago)
     stays = [attach(picture, post: nil, pasted: true, created_at: 13.days.ago), attach(picture, post: nil, created_at: 1.year.ago),
              attach(picture, pasted: true, created_at: 1.year.ago)]
-    assert_output(/1 deleted/) { run_task("tidy_pictures") }
+    assert_output(/1 deleted/) { run_task("tidy") }
     assert_not Attachment.exists?(old.id)
     assert_equal stays.map(&:id), Attachment.order(:id).ids
-    assert_silent { run_task("tidy_pictures") }
+    assert_silent { run_task("tidy") }
   end
 
   test "taking the place out of the pictures already here" do

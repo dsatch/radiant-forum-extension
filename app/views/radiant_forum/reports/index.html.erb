@@ -1,0 +1,41 @@
+<% content_for :title, t('forum_extension.reporting.reported_posts') %>
+<% content_for :breadhead do %>
+  <span class="breadhead"><%= link_to forum_name, topics_path %></span>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum reported_posts">
+  <% if @posts.empty? %>
+    <p><%= t('forum_extension.reporting.none') %></p>
+  <% end %>
+  <% @posts.each do |post| %>
+    <div class="post pictured" id="reported_<%= post.id %>">
+      <%= post_photo(post.reader, size: 44) %>
+      <div class="wrapper">
+        <div class="post_header">
+          <h2 class="reply"><%= link_to_post(post) %></h2>
+          <p class="context">
+            <%= render 'radiant_forum/posts/context', post: post %>
+            <%= friendly_date(post.created_at).to_s + '.' %>
+            <%= post.forum&.name %>
+          </p>
+        </div>
+        <div class="post_body">
+          <div class="post_text"><%= post.body_html %></div>
+          <%= render 'radiant_forum/posts/attachments', post: post %>
+        </div>
+        <ul class="reports">
+          <% @reports.fetch(post.id, []).each do |report| %>
+            <li>
+              <%= t('forum_extension.reporting.reported_by', reason: report_reason(report.reason), name: reader_name(report.reader), date: friendly_date(report.created_at)) %>
+              <% if report.words.present? %><q><%= report.words %></q><% end %>
+            </li>
+          <% end %>
+        </ul>
+        <%= form_with url: leave_report_path(post), class: 'topic_choice' do %>
+          <button><%= t('forum_extension.reporting.leave_it') %></button>
+          <%= link_to t('forum_extension.remove_post'), remove_post_path(post) %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

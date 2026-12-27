@@ -15,8 +15,17 @@ RadiantForum::Engine.routes.draw do
     end
     resources :posts do
       get :remove, on: :member
+      get :report, on: :member, to: "reports#new"
+      post :report, on: :member, to: "reports#create", as: nil
+      post :thank, on: :member, to: "thanks#update"
     end
+    get "reports", to: "reports#index", as: :reports
+    post "reports/:post_id/leave", to: "reports#leave", as: :leave_report
     post "topics/read", to: "topic_readers#read_all", as: :read_topics
+    post "topics/:id/best_answer", to: "best_answers#update", as: :topic_best_answer
+    post "topics/:id/moderate", to: "moderations#update", as: :moderate_topic
+    match "topics/:id/move", to: "moderations#move", as: :move_topic, via: %i[get post]
+    match "topics/:id/join", to: "moderations#join", as: :join_topic, via: %i[get post]
     post "topics/:id/choice", to: "topic_readers#update", as: :topic_choice
     resources :post_attachments, only: %i[show create]
     # Choosing forum emails, from a link in one.

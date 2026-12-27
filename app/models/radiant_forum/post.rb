@@ -14,6 +14,9 @@ module RadiantForum
     has_many :attachments, -> { order(:position, :id) }, class_name: "RadiantForum::PostAttachment", inverse_of: :post,
                                                          autosave: true, dependent: :destroy
 
+    has_many :thanks, class_name: "RadiantForum::Thank", dependent: :delete_all
+    has_many :reports, class_name: "RadiantForum::Report", dependent: :delete_all
+
     accepts_nested_attributes_for :topic, update_only: true
 
     before_validation :clean_body
@@ -25,6 +28,8 @@ module RadiantForum
     after_destroy :tidy_place, unless: :destroyed_by_association
 
     scope :kept, -> { where(removed_at: nil) }
+    # Deleted by a moderator, and can be put back (see Removal).
+    scope :set_aside, -> { where(restorable: true).where.not(removed_at: nil) }
     scope :newest_first, -> { order(created_at: :desc, id: :desc) }
     scope :latest, ->(count) { newest_first.limit(count) }
     scope :comments, -> { where.not(page_id: nil) }
@@ -82,14 +87,17 @@ module RadiantForum
     def still_editable_for = editable_interval && still_editable? ? created_at + editable_interval - Time.current : 0
     def editable_by?(reader = nil) = !reader.nil? && reader.id == reader_id && still_editable?
 
-    # Administrators can delete anything. Its writer can while they can still
+    # Moderators can delete anything in their categories, and administrators
+    # anything. Its writer can while they can still
     # change it, but not a topic that has been answered, as the replies would
     # go with it (Dean, 24 December 2026).
     def deletable_by?(reader = nil)
       return false if reader.nil?
 
-      reader.is_moderator?(self) || (editable_by?(reader) && !answered?)
+      reader.is_moderator?(self) || deletable_as_writer?(reader)
     end
+
+    def deletable_as_writer?(reader) = editable_by?(reader) && !answered?
 
     # Whether anyone else has answered it. For a reply, that's a comment on
     # it, and for a comment, a later one on the same reply. For a topic's
@@ -109,14 +117,18 @@ module RadiantForum
     # and author go, and its place stays. Deleting the last comment on it
     # deletes that too.
     def remove!
-      return destroy! if first? || answers.none?
+      return destroy! if (kept? && first?) || on_it.none?
 
       transaction do
         attachments.each(&:destroy!)
-        update_columns(body: "", search_text: "", reader_id: nil, removed_at: Time.current)
-        holder.note_last_post
+        [thanks, reports].each(&:delete_all)
+        update_columns(body: "", search_text: "", reader_id: nil, removed_at: removed_at || Time.current, restorable: false)
+        holder&.note_last_post
       end
     end
+
+    # The comments on it, with those a moderator deleted.
+    def on_it = Post.where(parent_id: id)
 
     def visible_to?(reader = nil)
       return false if holder.nil? || (reader.nil? && !Forum.public?)
@@ -143,7 +155,7 @@ module RadiantForum
     end
 
     def tidy_place
-      parent.destroy! if parent && !parent.kept? && parent.answers.none?
+      parent.destroy! if parent && !parent.kept? && !parent.restorable? && parent.on_it.none?
       holder&.note_last_post
     end
 

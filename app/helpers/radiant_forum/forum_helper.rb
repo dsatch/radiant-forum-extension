@@ -76,6 +76,66 @@ module RadiantForum
       [t("forum_extension.post_count", count: replies), (t("forum_extension.on_replies", count: comments) if comments.positive?)].compact.join(", ")
     end
 
+    # Whether deleting this keeps it for a while, as a moderator's does.
+    def sets_aside?(post) = !post.comment? && !post.deletable_as_writer?(current_reader)
+
+    def best_answer_of(topic) = (defined?(@best_answer) ? @best_answer : @best_answer = topic.best_answer)
+    def best_answer?(topic, post) = best_answer_of(topic) == post
+
+    # The thanks for a post, asked for once for all its topic's.
+    def thanks_for(post)
+      return [] unless Thank.on?
+
+      @thanks ||= Thank.where(post_id: Post.kept.where(topic_id: post.topic_id).select(:id)).order(:id).includes(:reader).group_by(&:post_id)
+      @thanks.fetch(post.id, [])
+    end
+
+    # "Thanked by you and 3 others": the reader's own first, then the
+    # earliest.
+    def thanked_by(thanked)
+      return if thanked.empty?
+
+      mine, others = thanked.partition { current_reader && _1.reader_id == current_reader.id }
+      names = mine.map { t("forum_extension.thanks.you") } + others.map { reader_name(_1.reader) }
+      case names.size
+      when 1 then t("forum_extension.thanks.by", name: names.first)
+      when 2 then t("forum_extension.thanks.by_two", name: names.first, other: names.last)
+      else t("forum_extension.thanks.by_more", name: names.first, count: names.size - 1)
+      end
+    end
+
+    # Posts waiting for this reader to look at, and whether one of them is
+    # on the page.
+    def reports_waiting = current_reader&.forum_moderator? ? Report.posts_for(current_reader).count : 0
+
+    def reported?(post)
+      return false unless current_reader&.is_moderator?(post)
+
+      @reported ||= Report.posts_for(current_reader).where(topic_id: post.topic_id).ids
+      @reported.include?(post.id)
+    end
+
+    def report_reason(reason)
+      { "spam" => t("forum_extension.reporting.reasons.spam"), "rude" => t("forum_extension.reporting.reasons.rude"),
+        "category" => t("forum_extension.reporting.reasons.category"), "other" => t("forum_extension.reporting.reasons.other") }[reason]
+    end
+
+    # Who can read a category, for a moderator moving something there.
+    def forum_audience(forum)
+      return t("forum_extension.moderating.everyone") if forum.nil? || forum.groups.empty?
+
+      forum.groups.map(&:name).sort.to_sentence
+    end
+
+    def moderation_words(action)
+      { "delete_post" => t("forum_extension.moderation.did.delete_post"), "delete_topic" => t("forum_extension.moderation.did.delete_topic"),
+        "restore" => t("forum_extension.moderation.did.restore"), "lock" => t("forum_extension.moderation.did.lock"),
+        "unlock" => t("forum_extension.moderation.did.unlock"), "stick" => t("forum_extension.moderation.did.stick"),
+        "unstick" => t("forum_extension.moderation.did.unstick"), "move" => t("forum_extension.moderation.did.move"),
+        "join" => t("forum_extension.moderation.did.join"), "best_answer" => t("forum_extension.moderation.did.best_answer"),
+        "no_best_answer" => t("forum_extension.moderation.did.no_best_answer"), "leave" => t("forum_extension.moderation.did.leave") }[action]
+    end
+
     def reader_name(reader) = reader&.name || t("forum_extension.reader_deleted")
 
     # A forum's description, which administrators write in Textile.

@@ -1,0 +1,8 @@
+<%# What a moderator can do to the topic. %>
+<p class="topic_tools">
+  <span><%= t('forum_extension.moderating.tools') %></span>
+  <button form="post_tools" formaction="<%= moderate_topic_path(topic) %>" name="tool" value="<%= topic.locked? ? 'unlock' : 'lock' %>"><%= t(topic.locked? ? 'forum_extension.moderating.unlock' : 'forum_extension.moderating.lock') %></button>
+  <button form="post_tools" formaction="<%= moderate_topic_path(topic) %>" name="tool" value="<%= topic.sticky? ? 'unstick' : 'stick' %>"><%= t(topic.sticky? ? 'forum_extension.moderating.unstick' : 'forum_extension.moderating.stick') %></button>
+  <%= link_to t('forum_extension.moderating.move'), move_topic_path(topic) if current_reader.moderated_forums.where.not(id: topic.forum_id).exists? %>
+  <%= link_to t('forum_extension.moderating.join'), join_topic_path(topic) %>
+</p>

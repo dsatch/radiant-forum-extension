@@ -78,15 +78,18 @@ module RadiantForum
       end
     end
 
-    # Deleting a topic's first post deletes the topic.
+    # Deleting a topic's first post deletes the topic. What a moderator
+    # deletes can be put back for a while (see Removal).
     def destroy
       whole_topic = @post.topic && @post.first?
+      kept = helpers.sets_aside?(@post)
+      Removal.set_aside(@post, by: current_reader) if kept
       if whole_topic
         forum = @post.topic.forum
-        @post.topic.destroy
+        @post.topic.destroy unless kept
         address = forum ? forum_path(forum) : topics_path
       else
-        @post.remove!
+        @post.remove! unless kept
         address = @post.page ? @post.page.path : topic_path(@post.topic, anchor: @post.parent&.dom_id)
       end
       clear_page_cache
@@ -133,7 +136,7 @@ module RadiantForum
     end
 
     def require_authority
-      refuse_change(why_not) unless current_reader.is_moderator?(@post) || @post.editable_by?(current_reader)
+      refuse_change(why_not) unless current_reader.is_admin? || @post.editable_by?(current_reader)
     end
 
     def require_authority_to_delete

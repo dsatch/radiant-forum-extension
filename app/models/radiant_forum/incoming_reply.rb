@@ -50,7 +50,7 @@ module RadiantForum
       @reader = RadiantReader::Reader.unscoped.find_by(id: code[:reader_id]) or return "ignored"
       return "wrong_address" unless sender == @reader.email.to_s.strip.downcase
 
-      @topic = Topic.find_by(id: code[:topic_id])
+      @topic = JoinedTopic.topic_for(code[:topic_id])
       return "unavailable" unless @reader.activated? && !@reader.disabled && @topic&.visible_to?(@reader)
 
       # Answering a reply comments on it, and answering a comment adds one

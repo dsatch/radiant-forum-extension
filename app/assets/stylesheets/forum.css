@@ -114,6 +114,24 @@ div.post_body td, div.post_body th { border: 1px solid #d6d6d4; padding: 3px 6px
 
 div.forum p.context { margin: 5px 0 10px 0; }
 
+/* The best answer, thanks and reports, and what moderators see. */
+.best_mark { padding: 0.1em 0.5em; font-size: 85%; white-space: nowrap; color: var(--forum-accent-dark); background: var(--forum-tint); border: 1px solid var(--forum-line); border-radius: 5px; }
+div.best_answer { margin: 0.8em 0 1em 58px; padding: 0.8em 1em; max-width: 44em; box-sizing: border-box; background: var(--forum-tint); border-left: 3px solid var(--forum-accent); }
+div.forum div.best_answer h2 { margin: 0 0 0.3em; font-size: 110%; }
+div.best_answer p { margin: 0 0 0.3em; }
+span.thanks.waiting { opacity: 0.5; }
+span.thanks button { margin-right: 0.4em !important; }
+p.topic_tools { display: flex; flex-wrap: wrap; gap: 0.2em 1.1em; align-items: baseline; margin: 0 0 1em; font-size: 85%; color: var(--forum-muted); }
+p.topic_tools button { margin: 0; padding: 0; font: inherit; color: var(--forum-accent); background: none; border: 0; cursor: pointer; }
+p.topic_tools button:hover { color: var(--forum-accent-dark); text-decoration: underline; }
+p.reports_waiting { margin: 1em 0; padding: 0.6em 1em; background: var(--forum-new-tint); border-radius: 8px; }
+p.reports_waiting a { color: var(--forum-new); }
+div.post_report .reasons label { display: block; margin: 0; padding: 0.2em 0; }
+div.post_report textarea { box-sizing: border-box; width: 100%; max-width: 36em; height: auto; }
+ul.reports { margin: 0.6em 0; padding: 0 0 0 1.2em; }
+ul.reports q { display: block; color: var(--forum-muted); }
+@media (max-width: 640px) { div.best_answer { margin-left: 0; } }
+
 p.draft_note, div.similar_topics { margin: 0 0 1em; padding: 0.6em 1em; background: var(--forum-tint); border-radius: 8px; }
 p.draft_note[hidden], div.similar_topics[hidden] { display: none; }
 p.draft_note button, div.files_waiting button { margin: 0 0 0 0.6em; padding: 0; font: inherit; color: var(--forum-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }

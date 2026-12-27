@@ -278,7 +278,7 @@ module RadiantForum
       <pre><code><li><r:forum:post:link /><br /><r:forum:post:context /></li></code></pre>
     }
     tag "forum:post" do |tag|
-      tag.locals.post = Post.find(tag.attr["id"]) if tag.attr["id"].present?
+      tag.locals.post = Post.kept.find(tag.attr["id"]) if tag.attr["id"].present?
       raise TagError, "can't have forum:post without a post" unless tag.locals.post
 
       if tag.double? then tag.expand

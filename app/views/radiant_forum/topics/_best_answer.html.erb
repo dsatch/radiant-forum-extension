@@ -1,0 +1,6 @@
+<%# Under the opening post: the start of the best answer, and where it is. %>
+<div class="best_answer">
+  <h2><%= t('forum_extension.best_answer.heading', name: reader_name(post.reader)) %></h2>
+  <p><%= post.excerpt(50).presence || t('forum_extension.no_words') %></p>
+  <p><a href="#<%= post.dom_id %>"><%= t('forum_extension.best_answer.see') %></a></p>
+</div>

@@ -193,7 +193,7 @@ class ModelsTest < ActiveSupport::TestCase
 
   test "deleting a forum deletes what's in it" do
     made = topic("older", "one", "two", forum: forum)
-    assert_equal 1, made.forum.reload.topics_count
+    assert_equal 1, made.forum.reload.topics.size
     made.forum.destroy
     assert_equal [0, 0], [Topic.count, Post.count]
   end

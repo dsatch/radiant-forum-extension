@@ -15,6 +15,8 @@ module RadiantForum
     # The feed has them all, newest first.
     def show
       @topic = find_visible(Topic, params[:id])
+      return redirect_to(topic_path(@topic, format: params[:format])) unless @topic.id == params[:id].to_i
+
       @forum = @topic.forum
       @posts = @topic.replies.includes(:reader).to_a.reverse if request.format.rss?
       note_reading if current_reader && request.format.html?

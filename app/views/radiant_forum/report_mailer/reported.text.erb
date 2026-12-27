@@ -1,0 +1,12 @@
+<%= raw t('forum_extension.reporting.email.intro', reporter: reader_name(@report.reader), author: reader_name(@post.reader), topic: @post.title) %>
+
+<%= raw t('forum_extension.reporting.email.reason', reason: report_reason(@report.reason)) %>
+<% if @report.words.present? %>
+<%= raw @report.words %>
+<% end %>
+
+<%= t('forum_extension.reporting.email.post') %>
+<%= raw @post.excerpt(60).presence || t('forum_extension.no_words') %>
+
+<%= t('forum_extension.reporting.email.deal_with_it') %>
+<%= @website %><%= RadiantForum::Engine.routes.url_helpers.reports_path %>

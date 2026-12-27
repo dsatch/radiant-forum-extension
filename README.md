@@ -7,9 +7,13 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 ## What it does
 
 - **Forums** (shown as categories) hold topics, and topics hold posts. A reply can have comments, one level deep (`posts.parent_id`). Readers start topics, reply, comment and quote, and can change a post for a while after writing it (`forum.editable_period`), or until someone replies (`forum.editable_until_reply?`), or delete it, unless someone has answered it. A reply removed from above its comments leaves its place, blanked (`posts.removed_at`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
+- **Moderators** (`forum_moderators`) are readers named on a forum's admin page, while they can see it. On the site, in their forums, they delete posts, lock, stick, move and join topics, choose the best answer and settle reports. They can't change anyone's words. Each thing done is in `forum_moderations`, listed under Forum → Moderation.
+- **What a moderator deletes is set aside** (`posts.restorable`, `topics.removed_at`), and an administrator can put it back for 30 days (`RadiantForum::Removal`). `radiant_forum:tidy` then deletes it. The admin's own Remove, and writers' deletes, are for good.
+- **Joined topics**: the old topic's address leads to the other (`forum_joined_topics`), for emailed replies too.
+- **Reports** (`forum_reports`) are emailed to a forum's moderators, or to `forum.reports_to`. **Thanks** (`forum_thanks`) can be turned off with `forum.thanks?`. **Best answers** are `topics.best_answer_id`, chosen by whoever started the topic or a moderator.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, by choosing, dropping or pasting them, then put into its text. The server makes thumbnails of pictures.
-- **Pictures** can be pasted or dragged into the editor. Each is uploaded at once (`post_attachments.pasted`), seen only by its reader until the post is saved, and deleted when it's taken out of the text. Have cron delete those never posted, after two weeks: `30 3 * * * cd /path/to/site && bin/rails radiant_forum:tidy_pictures`
+- **Pictures** can be pasted or dragged into the editor. Each is uploaded at once (`post_attachments.pasted`), seen only by its reader until the post is saved, and deleted when it's taken out of the text. Have cron delete those never posted, after two weeks, and what moderators deleted, after 30 days: `30 3 * * * cd /path/to/site && bin/rails radiant_forum:tidy`
 - **Photos** are made ready when they're added (`RadiantForum::Photo`): no larger than `forum.attachment.picture_size`, turned upright, and without where they were taken unless `forum.attachment.keep_location?` is on. HEIC becomes JPEG, if the server's libvips can read it: `bin/rails runner 'p RadiantForum::Photo.reads_heic?'`. If it can't, HEIC photos are refused, or kept as files when locations are kept. `radiant_forum:clean_photos` takes the location out of pictures already there, which can't be undone.
 - **Drafts** of new posts are kept by the browser (localStorage) for a week, until they're posted or the reader signs out.
 - **Similar topics** are listed as a new topic's title is typed, by the words in topics' titles and posts.
@@ -43,7 +47,7 @@ It needs the [reader extension](https://github.com/dsatch/radiant-reader-extensi
 
 Then copy and run its migration. The server needs [libvips](https://www.libvips.org) for thumbnails. Files are kept by Active Storage, wherever the site's `config/storage.yml` says.
 
-The pages go in the Radiant layout named by `forum.layout`, or else `reader.layout`. The layout needs `<r:content />`, with `<r:forum_css />` and `<r:forum_js />` in its head. It can also show these parts, such as `<r:content part="sidebar" />`: `header`, `section_navigation`, `introduction`, `context`, `sidebar`, `search`, `latest`, `busiest`, `forums`, `newtopic`, `pagination`, `messages`, `first_post`, `reply_form`, `signals`, `controls`, `footer`, `feedlink` and `feedurl`.
+The pages go in the Radiant layout named by `forum.layout`, or else `reader.layout`. The layout needs `<r:content />`, with `<r:forum_css />` and `<r:forum_js />` in its head, and `<r:content part="signals" />` for messages such as "The topics are joined". It can also show these parts, such as `<r:content part="sidebar" />`: `header`, `section_navigation`, `introduction`, `context`, `sidebar`, `search`, `latest`, `busiest`, `forums`, `newtopic`, `pagination`, `messages`, `first_post`, `reply_form`, `signals`, `controls`, `footer`, `feedlink` and `feedurl`.
 
 ### Colours and styles
 
@@ -96,6 +100,8 @@ On the Readers settings page, except the last six.
 | `forum.attachment.max_size` | 10 | MB |
 | `forum.attachment.picture_size` | 2000 | pixels, a picture's longest side; blank or 0 for no limit |
 | `forum.attachment.keep_location?` | false | keeps where photos were taken in them |
+| `forum.thanks?` | true | people can thank each other for posts |
+| `forum.reports_to` | | who's emailed about reports in a forum with no moderators |
 | `forum.cache_duration` | 60 | minutes |
 | `forum.default_forum` | | where a topic goes if its form doesn't say |
 | `forum.paginate_posts?`, `forum.posts_per_page` | true, 20 | |
@@ -137,7 +143,7 @@ Different:
 - `r:forum:posts:each` and the other tags leave out removed replies.
 - The script needs no jQuery. Forms open in place, but saving loads the page.
 
-Not kept: moderators, which had no table; the old email about new posts, which was never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.
+Not kept: the old moderators, which had no table; the old email about new posts, which was never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.
 
 ## Tests
 

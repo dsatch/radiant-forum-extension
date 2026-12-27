@@ -1,7 +1,12 @@
 <div class="post_removal">
   <p class="warning">
     <% kind = post.comment? || post.on_reply? ? 'comment' : post.first? ? 'topic' : 'post' %>
-    <%= t("forum_extension.confirm_removal_of_#{kind}", author: reader_name(post.reader)) %>
+    <% if sets_aside?(post) %>
+      <%= { 'comment' => t('forum_extension.moderating.delete_comment', author: reader_name(post.reader)), 'topic' => t('forum_extension.moderating.delete_topic'), 'post' => t('forum_extension.moderating.delete_post', author: reader_name(post.reader)) }[kind] %>
+      <%= t('forum_extension.moderating.can_put_back', days: RadiantForum::Removal::KEPT_FOR.in_days.to_i) %>
+    <% else %>
+      <%= t("forum_extension.confirm_removal_of_#{kind}", author: reader_name(post.reader)) %>
+    <% end %>
     <%= t('forum_extension.comments_will_stay') if post.reply? && post.answered? %>
   </p>
   <%= form_with url: post_path(post), method: :delete, class: 'friendly' do |f| %>

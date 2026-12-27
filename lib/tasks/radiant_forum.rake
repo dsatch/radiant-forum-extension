@@ -12,14 +12,16 @@ end
 
 # For the site's cron job, once a day:
 #
-#   30 3 * * *  cd /path/to/site && bin/rails radiant_forum:tidy_pictures
+#   30 3 * * *  cd /path/to/site && bin/rails radiant_forum:tidy
 namespace :radiant_forum do
-  desc "Delete pictures that were pasted into a post but never posted"
-  task tidy_pictures: :environment do
+  desc "Delete for good what moderators deleted a month ago, and pictures that were never posted"
+  task tidy: :environment do
     adapter = ActiveJob::Base.queue_adapter
     adapter.immediate = true if adapter.respond_to?(:immediate=)
     count = RadiantForum::PostAttachment.tidy
     puts "Forum pictures never posted: #{count} deleted." if count.positive?
+    count = RadiantForum::Removal.tidy
+    puts "Forum posts and topics moderators had deleted: #{count} deleted for good." if count.positive?
   end
 
   desc "Take the place they were taken out of the pictures already here. This can't be undone."

@@ -8,7 +8,7 @@ module RadiantForum
     SETS = { forum: :forums, topic: :topics, post: :posts }.freeze
 
     PARTS = {
-      forum: { form: %w[edit_name edit_description edit_group edit_emails],
+      forum: { form: %w[edit_name edit_description edit_group edit_moderators edit_emails],
                head: %w[title_header description_header latest_header modify_header],
                body: %w[title_cell description_cell latest_cell modify_cell] },
       topic: { form: %w[edit_name edit_body],

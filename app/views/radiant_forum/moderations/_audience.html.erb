@@ -1,0 +1,6 @@
+<%# When a topic would be read by different people where it's going. %>
+<p class="warning"><%= t('forum_extension.moderating.different_readers') %></p>
+<ul>
+  <li><%= t('forum_extension.moderating.read_now', who: forum_audience(topic.forum)) %></li>
+  <li><%= t('forum_extension.moderating.read_then', forum: forum&.name || forum_name, who: forum_audience(forum)) %></li>
+</ul>

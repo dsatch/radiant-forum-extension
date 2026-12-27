@@ -1,0 +1,42 @@
+<% content_for :title, t('forum_extension.moderating.join_heading') %>
+<% content_for :breadhead do %>
+  <span class="breadhead"><%= link_to_topic(@topic) %></span>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <% if @into %>
+    <p><%= t('forum_extension.moderating.will_join', from: @topic.name, into: @into.name) %></p>
+    <%= render 'radiant_forum/moderations/audience', topic: @topic, forum: @into.forum unless @topic.same_readers_in?(@into.forum) %>
+    <p class="warning"><%= t('forum_extension.moderating.cannot_undo') %></p>
+    <%= form_with url: join_topic_path(@topic), class: 'friendly' do %>
+      <%= hidden_field_tag :into, @into.id, id: nil %>
+      <p class="buttons">
+        <%= submit_tag t('forum_extension.moderating.join_them'), name: nil %>
+        <%= t('or') %>
+        <%= link_to t('cancel'), topic_path(@topic), class: 'cancel' %>
+      </p>
+    <% end %>
+  <% else %>
+    <p><%= t('forum_extension.moderating.join_note') %></p>
+    <%= form_with url: join_topic_path(@topic), method: :get, class: 'friendly' do %>
+      <p>
+        <label><%= t('forum_extension.moderating.find_topic') %>
+          <br>
+          <%= search_field_tag :q, @term, class: 'standard', id: nil %></label>
+        <%= submit_tag t('forum_extension.search'), name: nil %>
+      </p>
+    <% end %>
+    <% if @topics.any? %>
+      <ul class="topics_to_join">
+        <% @topics.each do |topic| %>
+          <li>
+            <%= link_to topic.name, join_topic_path(@topic, into: topic.id) %>
+            <span class="context"><%= topic.forum&.name %>, <%= friendly_date(topic.replied_at || topic.created_at) %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p><%= t('forum_extension.moderating.no_topics_found') %></p>
+    <% end %>
+  <% end %>
+</div>

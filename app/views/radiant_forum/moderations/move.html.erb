@@ -1,0 +1,25 @@
+<% content_for :title, t('forum_extension.moderating.move_heading') %>
+<% content_for :breadhead do %>
+  <span class="breadhead"><%= link_to_topic(@topic) %></span>
+<% end %>
+<%= render 'radiant_forum/shared/standard_forum_parts' %>
+<div class="forum">
+  <%= form_with url: move_topic_path(@topic), class: 'friendly' do %>
+    <% if @chosen %>
+      <%= render 'radiant_forum/moderations/audience', topic: @topic, forum: @chosen %>
+      <%= hidden_field_tag :forum_id, @chosen.id, id: nil %>
+      <%= hidden_field_tag :confirmed, 1, id: nil %>
+    <% else %>
+      <p>
+        <label><%= t('forum_extension.moderating.move_to') %>
+          <br>
+          <%= select_tag :forum_id, options_from_collection_for_select(@forums, :id, :name), class: 'standard', id: nil %></label>
+      </p>
+    <% end %>
+    <p class="buttons">
+      <%= submit_tag t(@chosen ? 'forum_extension.moderating.move_anyway' : 'forum_extension.moderating.move'), name: nil %>
+      <%= t('or') %>
+      <%= link_to t('cancel'), topic_path(@topic), class: 'cancel' %>
+    </p>
+  <% end %>
+</div>

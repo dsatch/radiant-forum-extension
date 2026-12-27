@@ -1,0 +1,4 @@
+<%# For moderators, wherever they come in: how many posts are waiting for them. %>
+<% if (waiting = reports_waiting).positive? %>
+  <p class="reports_waiting"><%= link_to t('forum_extension.reporting.waiting', count: waiting), radiant_forum.reports_path %></p>
+<% end %>

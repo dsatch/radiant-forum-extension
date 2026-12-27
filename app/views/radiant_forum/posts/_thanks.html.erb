@@ -1,0 +1,13 @@
+<%# Who has thanked the writer, and the button to. The forum's script presses it in place. %>
+<% thanked = thanks_for(post) %>
+<% mine = current_reader && thanked.any? { _1.reader_id == current_reader.id } %>
+<% offered = current_reader&.activated? && post.reader_id != current_reader.id %>
+<% if RadiantForum::Thank.on? && (offered || thanked.any?) %>
+  <span class="thanks">
+    <% if offered %>
+      <button form="post_tools" formaction="<%= radiant_forum.thank_post_path(post) %>" name="thanks" value="<%= mine ? 0 : 1 %>"
+              aria-label="<%= t(mine ? 'forum_extension.thanks.take_back_for' : 'forum_extension.thanks.give_for', name: reader_name(post.reader)) %>"><%= t(mine ? 'forum_extension.thanks.take_back' : 'forum_extension.thanks.give') %></button>
+    <% end %>
+    <%= thanked_by(thanked) %>
+  </span>
+<% end %>

@@ -16,6 +16,7 @@ module RadiantForum
       tab.add_item "Topics", "/admin/forum/topics"
       tab.add_item "Forums", "/admin/forum/forums"
       tab.add_item "Posts", "/admin/forum/posts"
+      tab.add_item "Moderation", "/admin/forum/moderations"
       tab.add_item "Settings", "/admin/reader_settings"
     end
 
@@ -27,6 +28,7 @@ module RadiantForum
         scope path: "admin/forum", as: "admin", module: "radiant_forum/admin" do
           resources(:forums, except: :show) { get :remove, on: :member }
           resources(:topics, :posts, only: %i[index edit update destroy]) { get :remove, on: :member }
+          resources(:moderations, only: :index) { post :restore, on: :member }
         end
         mount RadiantForum::Engine, at: "/", as: :radiant_forum
       end

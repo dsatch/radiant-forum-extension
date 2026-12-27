@@ -17,7 +17,7 @@ module RadiantForum
       post = attachment.post
       return head(:not_found) unless post || (attachment.pasted? && current_reader && attachment.reader_id == current_reader.id)
 
-      find_visible(Post, post.id) if post
+      find_visible(Post.kept, post.id) if post
       blob = patiently { attachment.blob_for(params[:size]) }
       return head(:not_found) unless blob
 

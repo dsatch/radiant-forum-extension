@@ -8,6 +8,7 @@
 <%= forum_script %>
 <div class="dashboard_module forum_posts">
   <h3><%= forum_name(t('forum_extension.forum')) %></h3>
+  <%= render 'radiant_forum/reports/waiting' %>
   <h4><%= t('forum_extension.dashboard.new') %></h4>
   <% if shown.any? %>
     <%= render 'radiant_forum/topics/list', topics: shown, heading: :h5 %>

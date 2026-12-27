@@ -14,6 +14,11 @@ module RadiantForum
     def new_posts(topic) = choice(topic) == "hide" ? 0 : fresh.fetch(topic.id, 0)
     def choice(topic) = records[topic.id]&.choice
 
+    def answered?(topic)
+      @answered ||= Post.kept.where(id: @topics.filter_map(&:best_answer_id)).pluck(:id).to_set
+      @answered.include?(topic.best_answer_id)
+    end
+
     # New from its start, so not only the latest posts in it.
     def new_topic?(topic) = new_posts(topic).positive? && topic.created_at > since(topic)
 

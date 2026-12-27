@@ -1,6 +1,6 @@
 # Forum manual
 
-How to use the forum, and how to run it. [Part one](#part-one-using-the-forum) is for everyone who reads and writes in it. [Part two](#part-two-running-the-forum) is for administrators. The [README](../README.md) is for developers.
+How to use the forum, and how to run it. [Part one](#part-one-using-the-forum) is for everyone who reads and writes in it. [Part two](#part-two-running-the-forum) is for administrators and moderators. The [README](../README.md) is for developers.
 
 Your site may call its forum something else, and may have some of these features switched off.
 
@@ -15,22 +15,24 @@ Part one: using the forum
 5. [Writing your message](#5-writing-your-message)
 6. [Pictures and files](#6-pictures-and-files)
 7. [Changing or deleting a post](#7-changing-or-deleting-a-post)
-8. [Searching](#8-searching)
-9. [Forum emails](#9-forum-emails)
-10. [Comments on pages](#10-comments-on-pages)
-11. [Common questions](#11-common-questions)
+8. [Thanks, best answers and reports](#8-thanks-best-answers-and-reports)
+9. [Searching](#9-searching)
+10. [Forum emails](#10-forum-emails)
+11. [Comments on pages](#11-comments-on-pages)
+12. [Common questions](#12-common-questions)
 
 Part two: running the forum
 
-12. [Who can do what](#12-who-can-do-what)
-13. [Categories](#13-categories)
-14. [Private categories](#14-private-categories)
-15. [Emailing a category's groups](#15-emailing-a-categorys-groups)
-16. [Looking after topics and posts](#16-looking-after-topics-and-posts)
-17. [Running page comments](#17-running-page-comments)
-18. [Settings](#18-settings)
-19. [Setting up a new forum](#19-setting-up-a-new-forum)
-20. [Common questions for administrators](#20-common-questions-for-administrators)
+13. [Who can do what](#13-who-can-do-what)
+14. [Categories](#14-categories)
+15. [Private categories](#15-private-categories)
+16. [Emailing a category's groups](#16-emailing-a-categorys-groups)
+17. [Moderators](#17-moderators)
+18. [Looking after topics and posts](#18-looking-after-topics-and-posts)
+19. [Running page comments](#19-running-page-comments)
+20. [Settings](#20-settings)
+21. [Setting up a new forum](#21-setting-up-a-new-forum)
+22. [Common questions for administrators](#22-common-questions-for-administrators)
 
 # Part one: using the forum
 
@@ -63,7 +65,7 @@ If the forum has only one category, the Categories link isn't shown.
 
 On a topic's page, the opening message is at the top. The replies are below it, **oldest first**, so a discussion reads down the page. Comments on a reply are set in underneath it, also oldest first. The form for adding a reply is at the bottom.
 
-In a category, a topic marked as sticky by an administrator stays at the top.
+In a category, a topic marked as sticky by an administrator or moderator stays at the top. A topic with a best answer is marked **Answered** in the lists.
 
 ### What's new
 
@@ -108,11 +110,11 @@ If something is missing, such as the title, the form comes back and says so. You
 
 **To answer the topic,** write under **Add a reply** at the bottom of its page, and choose **Post reply**. If you aren't signed in, you'll be asked to.
 
-**To answer one reply,** choose **Comment** under it, write, and choose **Post comment**. Use this for a side question, or to thank someone. To answer a comment, add another below it: comments don't have comments of their own.
+**To answer one reply,** choose **Comment** under it, write, and choose **Post comment**. Use this for a side question. To answer a comment, add another below it: comments don't have comments of their own.
 
 **To quote someone,** choose **Quote** under what they wrote. It's put in the reply form at the bottom, with their name, and you write below it. To quote only part of a post, select those words first.
 
-If the page says "Sorry: this topic is locked", an administrator has closed it to new replies.
+If the page says "Sorry: this topic is locked", an administrator or moderator has closed it to new replies.
 
 ## 5. Writing your message
 
@@ -181,7 +183,19 @@ Files can only be opened by people who can see the post they're attached to.
 
 After that, or once your time is up, ask an administrator.
 
-## 8. Searching
+**A moderator may delete a post,** but can't change your words. Only administrators can.
+
+## 8. Thanks, best answers and reports
+
+These are for people who are signed in.
+
+**To thank someone,** choose **Thank** under their post. It then says who has thanked them. Choose **Undo thanks** to take it back. Nobody is emailed, and there are no scores. Your forum may not have this.
+
+**To mark the best answer** to a topic you started, choose **Best answer** under the reply. The start of it shows under your opening message, with a link to the whole reply, which stays where it is. People can still add replies. Choose another reply to change it, or **Not the best answer** to undo it. Comments can't be chosen. Moderators can choose it too.
+
+**To report a post,** choose **Report** under it, say what's wrong, and add a few words if it helps. The post stays up until a moderator has looked at it. The moderators see who reported it. The person who wrote it isn't told.
+
+## 9. Searching
 
 Choose **Search** to look for words, and narrow it to one category or one person.
 
@@ -191,7 +205,7 @@ Choose **Search** to look for words, and narrow it to one category or one person
 - Results are newest first, and only from categories you can see.
 - Comments on the website's pages aren't included.
 
-## 9. Forum emails
+## 10. Forum emails
 
 You're emailed about:
 
@@ -223,13 +237,13 @@ This doesn't change other emails you get from the website.
 
 **To stop emails about one topic,** choose **Following** on its page, which stops you following it. If its category emails your group, choose **Hide**.
 
-## 10. Comments on pages
+## 11. Comments on pages
 
-Some of the website's pages have comments at the bottom. Sign in, choose **Add a comment**, and write as you would in the forum. Check it before you save: there's no link to change a comment, so you'd need to ask an administrator.
+Some of the website's pages have comments at the bottom. Sign in, choose **Add a comment**, and write as you would in the forum. Check it before you save: there's no link to change a comment, so you'd need to ask an administrator. The same goes for a comment that shouldn't be there: only forum posts have a **Report** link.
 
 New comments close a while after a page is published, usually 7 days. The page then says "Comments closed", and the comments already there stay.
 
-## 11. Common questions
+## 12. Common questions
 
 **I can't see a category that someone told me about.** It's for groups you aren't in. If you think you should be, ask the office.
 
@@ -238,6 +252,10 @@ New comments close a while after a page is published, usually 7 days. The page t
 **I can't find the edit link.** The time for changing your post has run out, or someone has replied. Ask an administrator.
 
 **I can edit my post, but not delete it.** Someone has answered it. Ask an administrator.
+
+**My post has gone.** A moderator deleted it. An administrator can put it back within 30 days.
+
+**A link opened a different topic.** The two topics were joined. Your posts are in it, in date order.
 
 **My picture shows as a link.** It isn't one of the four kinds the forum can show. Save it as a JPEG and attach that.
 
@@ -249,29 +267,30 @@ New comments close a while after a page is published, usually 7 days. The page t
 
 # Part two: running the forum
 
-## 12. Who can do what
+## 13. Who can do what
 
 | | What they can do |
 |---|---|
 | **Visitor**, not signed in | Read open categories. Nothing, if **Forum public?** is off. |
 | **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while. Delete them in that time too, but not one that someone has answered. |
-| **Administrator** | Also change or delete anyone's posts, make topics sticky or locked, and use the **Forum** tab in Radiant's admin |
+| **Moderator** of a category | In that category, also delete anyone's posts, lock topics, keep them at the top, move and join them, choose the best answer, and deal with reports |
+| **Administrator** | All of that in every category. Also change or delete anyone's posts, make topics sticky or locked, and use the **Forum** tab in Radiant's admin |
 
-Administrators are users of Radiant's admin with the administrator tick. The forum has no other moderators: group admins and page editors are treated as any other reader.
+Administrators are users of Radiant's admin with the administrator tick. Group admins and page editors aren't moderators unless you name them ([section 17](#17-moderators)).
 
 **Administrators can open and post in every category,** but the forum's own lists show only open ones and those for groups they're in. The Forum tab lists everything.
 
-## 13. Categories
+## 14. Categories
 
 They're under **Forum → Categories** in the admin.
 
 - **To add one,** choose **New category**. Give it a name and, if you like, a description, which shows under the name.
 - **To change one,** click its name.
-- **To delete one,** choose **Remove**. **This deletes every topic and reply in it,** and can't be undone. The next page says how many. To keep them, move the topics first ([section 16](#16-looking-after-topics-and-posts)).
+- **To delete one,** choose **Remove**. **This deletes every topic and reply in it,** and can't be undone. The next page says how many. To keep them, move the topics first ([section 18](#18-looking-after-topics-and-posts)).
 
 Have at least one category before opening the forum. With only one, the category links and choices are mostly hidden, as there's nothing to choose between.
 
-## 14. Private categories
+## 15. Private categories
 
 On a category's page, **Access** says **Open** or **Restricted**. Click it, tick the groups, choose **Set access**, then save.
 
@@ -283,7 +302,7 @@ On a category's page, **Access** says **Open** or **Restricted**. Click it, tick
 
 Groups are managed under **Readers → Groups**.
 
-## 15. Emailing a category's groups
+## 16. Emailing a category's groups
 
 On the category's page, tick **Email new posts to these groups**. Everyone active in its groups is then emailed each new topic and reply, except the writer, anyone who has hidden the topic, and anyone who has turned forum emails off.
 
@@ -313,28 +332,61 @@ The category's page tells you if the first isn't ready.
 
 **Think about numbers first.** Ten replies in a day is ten emails to each person. It suits a small group, such as a committee, better than all members.
 
-## 16. Looking after topics and posts
+## 17. Moderators
 
-**On the forum itself,** sign in as an administrator. Each post has two links under it: **Edit** and **Delete**. On a post of your own that you can still change, you'll see **edit your post** and **delete it** instead.
+**To name one,** open the category's page under **Forum → Categories**. Under **Add moderators**, type their email address or full name, with commas between several, then save. To stop someone, tick **remove** beside their name. They don't need a login to Radiant's admin: they work on the forum itself.
+
+- They must be able to open the category. If they lose access to a private category, or their account is closed, they stop being its moderator. The category's page says so beside their name.
+- They can't change anyone's words, or do anything in categories they don't look after.
+
+### What a moderator sees
+
+- **On a topic,** a line of tools: **Lock**, **Keep at the top**, **Move** and **Join to another topic**. **Move** shows only if they look after another category.
+- **On each post,** **Delete**, and **Best answer** on replies.
+- **Reported posts,** on the forum's front page and their account page, when some are waiting.
+
+### Reports
+
+When a post is reported, the category's moderators are emailed. If it has none, the email goes to **Email address for reported posts** in the settings. If that's blank too, nobody is emailed, and the category's page warns you. Administrators can always see the reports from **Forum → Moderation**.
+
+For each reported post, choose **Leave it up** or **Delete post**. Either settles every report of that post. A moderator doesn't see reports of their own posts: an administrator, or another moderator, deals with those.
+
+### Moving a topic
+
+Choose **Move**, then the category. Links to the topic keep working, and nobody is emailed about the move. If different people can read the new category, you're shown who, and asked again. A daily summary may still include that day's posts, if the new category emails its groups.
+
+### Joining two topics
+
+Open the topic that should go, choose **Join to another topic**, and find the other by its words or its address. The posts are put together in date order. Comments stay with their replies, and the old opening message becomes a reply. The other topic keeps its name, links to the old one lead to it, and followers of either follow it. **It can't be undone.** A topic can't be split in two.
+
+### What moderators have done
+
+**Forum → Moderation** lists what's been deleted, moved, joined, locked and so on, by whom and when.
+
+**To put back a deleted post or topic,** choose **Put back** beside it. You have 30 days, then it's gone for good. A topic comes back with all its replies.
+
+## 18. Looking after topics and posts
+
+**On the forum itself,** sign in as an administrator. You have the moderators' tools in every category ([section 17](#17-moderators)). Each post has two links under it: **Edit** and **Delete**. On a post of your own that you can still change, you'll see **edit your post** and **delete it** instead.
 
 **In the admin,** the **Forum** tab lists every topic and post.
 
 | To do this | Do it here |
 |---|---|
-| Keep a topic at the top of its category | Edit the opening message and tick **Sticky** |
-| Stop new replies, from anyone | Edit the opening message and tick **Locked** |
+| Keep a topic at the top of its category | **Keep at the top**, over the topic |
+| Stop new replies, from anyone | **Lock**, over the topic |
 | Rename a topic | Edit the opening message, or **Forum → Topics** |
-| Move a topic to another category | Edit the opening message **on the forum**. The admin's page doesn't have the category. |
+| Move a topic to another category | **Move**, over the topic. The admin's page doesn't have the category. |
 | Correct a post's author or date | **Forum → Posts** |
 | Delete one reply or comment | **Delete** on the forum, or **Forum → Posts → Remove** |
 | Delete a whole topic | **Delete** on its opening message, or **Forum → Topics → Remove** |
 
-- **Deleting can't be undone.** To end an argument but keep the record, lock the topic.
+- **What's deleted on the forum can be put back for 30 days,** from **Forum → Moderation**, except posts people delete themselves. **Remove**, in the admin, is for good. To end an argument but keep the record, lock the topic.
 - **Deleting a reply that has comments keeps the comments.** The page says "This reply was removed" where it was, without its writer, words or files.
 - **Moving a topic changes who can read it,** if either category is private.
 - **When a reader is deleted,** their posts stay, shown as from "Reader deleted".
 
-## 17. Running page comments
+## 19. Running page comments
 
 A page shows comments when its layout has the comments tag, `<r:comments:all />`. On the page's edit form, beside the layout, there are two ticks under **Comments**:
 
@@ -345,7 +397,7 @@ Comments also close by themselves a number of days after the page is published. 
 
 A comment on a restricted page can only be read by those who can see the page. Comments are listed with the forum's messages under **Forum → Posts**, where they can be changed or removed.
 
-## 18. Settings
+## 20. Settings
 
 They're under **Readers → Settings**, in the Forum settings section.
 
@@ -363,8 +415,10 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Posts have attachments? | Off: files can't be added, and those already attached aren't listed |
 | Words of each post in forum emails | How much of a post is emailed, from its start |
 | Whole post in forum emails? | All of each post is emailed, whatever the number above |
-| Forum emails can be answered by email? | People can reply to a forum email, and it's posted, in the categories you choose. Needs a mailbox: see [section 15](#15-emailing-a-categorys-groups). |
-| Offer one daily summary of forum emails? | People can choose one email a day. Your web developer sets it up first: see [section 15](#15-emailing-a-categorys-groups). |
+| Forum emails can be answered by email? | People can reply to a forum email, and it's posted, in the categories you choose. Needs a mailbox: see [section 16](#16-emailing-a-categorys-groups). |
+| Offer one daily summary of forum emails? | People can choose one email a day. Your web developer sets it up first: see [section 16](#16-emailing-a-categorys-groups). |
+| People can thank each other for posts? | Off: the **Thank** links go, and so do the names of those who have |
+| Email address for reported posts | Who's told about a report in a category with no moderators |
 | Show RSS links | Links to feeds, for people who use a feed reader |
 | Permitted content types | The kinds of file allowed, with commas, such as `image/jpeg, image/png, application/pdf`. Blank for any. |
 | Maximum attachment size | In MB, for each file. Photos are measured after they've been made smaller. |
@@ -373,16 +427,17 @@ They're under **Readers → Settings**, in the Forum settings section.
 
 A few others aren't on that page. Your web developer can set them, including `forum.help_url`, which adds a **Help** link to the forum's pages. It could lead to a page made from part one of this manual.
 
-## 19. Setting up a new forum
+## 21. Setting up a new forum
 
 1. **Settings:** choose the layout and a name, and decide whether visitors can read it.
 2. **Categories:** start with a few broad ones. Empty categories make a forum look unused, and more can be added later.
 3. **Private categories:** choose their groups **before** anyone writes there.
 4. **Emails:** check the site has a sender address, then tick the categories that should send them.
-5. **Help and rules:** put a sticky, locked topic at the top of a category, saying what the forum is for and how to behave.
-6. **Test it:** sign in as an ordinary reader. Start a topic, attach a picture, reply and search. Then sign out and check that private categories can't be seen.
+5. **Moderators:** name at least one for each category, or set an address for reported posts.
+6. **Help and rules:** put a sticky, locked topic at the top of a category, saying what the forum is for and how to behave.
+7. **Test it:** sign in as an ordinary reader. Start a topic, attach a picture, reply and search. Then sign out and check that private categories can't be seen.
 
-## 20. Common questions for administrators
+## 22. Common questions for administrators
 
 **Someone can't see a private category.** Check they're in one of its groups, under **Readers**. Being in a group above it or below it isn't enough.
 
@@ -396,6 +451,6 @@ A few others aren't on that page. Your web developer can set them, including `fo
 
 **A visitor doesn't see a new post.** They may have a copy of the page up to an hour old. It's current for anyone signed in.
 
-**Someone wrote in the wrong category.** Edit the opening message on the forum and choose another.
+**Someone wrote in the wrong category.** Choose **Move** over the topic.
 
 **Nobody can comment on a page.** Check the page's **visible** and **closed** ticks, how long ago it was published, and that comments are allowed in the settings.

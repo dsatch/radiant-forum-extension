@@ -12,6 +12,7 @@
       <% if local_assigns.fetch(:show_forum, true) && using_forums? && topic.forum %>
         <%= link_to topic.forum.name, radiant_forum.forum_path(topic.forum), class: 'forum' %>.
       <% end %>
+      <% if list.answered?(topic) %><span class="best_mark"><%= t('forum_extension.best_answer.answered') %></span><% end %>
       <%= t('forum_extension.sticky_mark') if topic.sticky? %>
       <%= t('forum_extension.locked_mark') if topic.locked? %>
       <%= t('forum_extension.posts_and_last', count: list.posts(topic), name: reader_name(topic.replied_by), date: friendly_date(topic.replied_at || topic.created_at)) %>

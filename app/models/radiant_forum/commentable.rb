@@ -13,8 +13,8 @@ module RadiantForum
 
       scope :last_commented, ->(count) { where.not(replied_at: nil).reorder(replied_at: :desc).limit(count) }
       scope :busiest, lambda { |count|
-        counts = Post.unscoped.where("#{reflect_on_association(:posts).foreign_key} = #{quoted_table_name}.id").select("COUNT(*)")
-        reorder(Arel.sql("(#{counts.to_sql}) DESC")).where(id: Post.select(reflect_on_association(:posts).foreign_key)).limit(count)
+        counts = Post.kept.where("#{reflect_on_association(:posts).foreign_key} = #{quoted_table_name}.id").select("COUNT(*)")
+        reorder(Arel.sql("(#{counts.to_sql}) DESC")).where(id: Post.kept.select(reflect_on_association(:posts).foreign_key)).limit(count)
       }
     end
 

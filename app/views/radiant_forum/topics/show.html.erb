@@ -3,7 +3,10 @@
 <% threads = @topic.threads %>
 <% if current_reader&.activated? %>
   <% content_for :topic_choice do %>
+    <%# The buttons on the posts, and a moderator's, send this. %>
+    <%= tag.form id: 'post_tools', method: 'post', action: topic_path(@topic), hidden: true do %><%= hidden_field_tag :authenticity_token, form_authenticity_token, id: nil %><% end %>
     <%= render 'radiant_forum/topics/whats_new', topic: @topic, fresh: threads.flat_map { |reply, comments| [reply, *comments] }.select { new_post?(_1) } %>
+    <%= render 'radiant_forum/topics/tools', topic: @topic if current_reader.is_moderator?(@topic) %>
   <% end %>
 <% end %>
 <% content_for :context do %>
@@ -11,6 +14,7 @@
 <% end %>
 <% content_for :first_post do %>
   <%= render 'radiant_forum/posts/post', post: first, topic: @topic if first %>
+  <%= render 'radiant_forum/topics/best_answer', post: best_answer_of(@topic) if best_answer_of(@topic) %>
 <% end %>
 <% content_for :sidebar do %>
   <%= render 'radiant_forum/topics/latest' %>

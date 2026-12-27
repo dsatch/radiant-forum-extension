@@ -18,6 +18,26 @@
       <% form.edit_group do %>
         <%= render partial: 'radiant_reader/admin/groups/edit_access', locals: { groupee: @forum } %>
       <% end %>
+      <% form.edit_moderators do %>
+        <div class="moderators">
+          <p><strong><%= t('forum_extension.moderation.moderators') %></strong></p>
+          <% @forum.moderators.each do |reader| %>
+            <p>
+              <%= reader.name %>
+              <label class="checkbox"><%= check_box_tag 'forum[remove_moderator_ids][]', reader.id, false, id: nil %> <%= t('forum_extension.remove_attachment') %></label>
+              <% unless @forum.moderated_by?(reader) %><br><small class="warning"><%= t('forum_extension.moderation.cannot_open') %></small><% end %>
+            </p>
+          <% end %>
+          <p>
+            <%= f.label :new_moderators %>
+            <%= f.text_field :new_moderators, class: 'textbox' %>
+            <br>
+            <small><%= t('forum_extension.moderation.moderators_note') %></small>
+            <% @forum.errors[:new_moderators].each do |message| %><br><small class="warning"><%= message %></small><% end %>
+            <% if @forum.persisted? && @forum.working_moderators.empty? && RadiantForum::Settings['forum.reports_to'].nil? %><br><small class="warning"><%= t('forum_extension.moderation.nobody_told') %></small><% end %>
+          </p>
+        </div>
+      <% end %>
       <% form.edit_emails do %>
         <p>
           <%= f.check_box :email_posts %>
