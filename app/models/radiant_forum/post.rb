@@ -7,6 +7,10 @@ module RadiantForum
     belongs_to :reader, class_name: "RadiantReader::Reader", optional: true
     belongs_to :topic, class_name: "RadiantForum::Topic", optional: true
     belongs_to :page, class_name: "::Page", optional: true
+    # The reply this is a comment on, and the comments on this. (A comment
+    # on one of the site's pages is a post with a page.)
+    belongs_to :parent, class_name: "RadiantForum::Post", optional: true
+    has_many :answers, -> { kept.order(:created_at, :id) }, class_name: "RadiantForum::Post", foreign_key: :parent_id, inverse_of: :parent
     has_many :attachments, -> { order(:position, :id) }, class_name: "RadiantForum::PostAttachment", inverse_of: :post,
                                                          autosave: true, dependent: :destroy
 
@@ -14,10 +18,13 @@ module RadiantForum
 
     before_validation :clean_body
     validates :reader, :body, presence: true
+    validate :under_a_reply, on: :create, if: :parent_id
+    before_create { self.threaded = true unless comment? }
     before_save :update_search_text
     after_create { holder&.note_last_post }
-    after_destroy { holder.note_last_post if holder && !destroyed_by_association }
+    after_destroy :tidy_place, unless: :destroyed_by_association
 
+    scope :kept, -> { where(removed_at: nil) }
     scope :newest_first, -> { order(created_at: :desc, id: :desc) }
     scope :latest, ->(count) { newest_first.limit(count) }
     scope :comments, -> { where.not(page_id: nil) }
@@ -27,7 +34,7 @@ module RadiantForum
     scope :from_reader, ->(reader) { where(reader_id: reader) }
     # Posts in topics the reader may see. Comments aren't among them, as
     # before: they're found on their pages.
-    scope :visible_to, ->(reader) { where(topic_id: Topic.visible_to(reader).select(:id)) }
+    scope :visible_to, ->(reader) { kept.where(topic_id: Topic.visible_to(reader).select(:id)) }
     # Posts with every word of a search, but for the common ones.
     scope :matching, lambda { |text|
       stopped(text.to_s).split.inject(all) { |posts, word| posts.where("posts.search_text LIKE ?", "%#{sanitize_sql_like(word)}%") }
@@ -46,6 +53,13 @@ module RadiantForum
     def comment? = !page_id.nil? || !page.nil?
     def first? = holder.nil? || holder.new_record? || holder.posts.first == self
     def reply? = !comment? && !first?
+    def on_reply? = !parent_id.nil?
+    def kept? = removed_at.nil?
+
+    # What an answer to this goes under: this reply, or the one this is a
+    # comment on, as there's only one level. Nothing for a topic's first
+    # post, whose answers are replies.
+    def answered_under = on_reply? ? parent : (self if reply? && kept?)
     def forum = (topic&.forum unless comment?)
     def locked? = !!holder&.locked?
     def page_when_paginated = holder&.page_for(self)
@@ -69,15 +83,32 @@ module RadiantForum
       reader.is_moderator?(self) || (editable_by?(reader) && !answered?)
     end
 
-    # Whether anyone else has posted after it, in its topic or on its page.
+    # Whether anyone else has answered it. For a reply, that's a comment on
+    # it, and for a comment, a later one on the same reply. For a topic's
+    # first post, a comment on a page, and replies written before they could
+    # be commented on, it's anything after them.
     def replied_to?
       return false if holder.nil? || new_record?
 
-      others = holder.posts.where("posts.reader_id IS NULL OR posts.reader_id <> ?", reader_id)
+      others = threaded? && reply? ? (parent || self).answers : holder.posts
+      others = others.where("posts.reader_id IS NULL OR posts.reader_id <> ?", reader_id)
       others.where("posts.created_at > :at OR (posts.created_at = :at AND posts.id > :id)", at: created_at, id:).exists?
     end
 
-    def answered? = !comment? && first? && !!topic&.has_replies?
+    def answered? = !comment? && (first? ? !!topic&.has_replies? : answers.exists?)
+
+    # Deletes it, unless it's a reply with comments: then its words, files
+    # and author go, and its place stays. Deleting the last comment on it
+    # deletes that too.
+    def remove!
+      return destroy! if first? || answers.none?
+
+      transaction do
+        attachments.each(&:destroy!)
+        update_columns(body: "", search_text: "", reader_id: nil, removed_at: Time.current)
+        holder.note_last_post
+      end
+    end
 
     def visible_to?(reader = nil)
       return false if holder.nil? || (reader.nil? && !Forum.public?)
@@ -96,6 +127,17 @@ module RadiantForum
     def excerpt(length) = words.truncate_words(length, omission: "…")
 
     private
+
+    def under_a_reply
+      return if parent && !parent.on_reply? && parent.topic_id == (topic_id || topic&.id) && !parent.first?
+
+      errors.add(:parent, :invalid)
+    end
+
+    def tidy_place
+      parent.destroy! if parent && !parent.kept? && parent.answers.none?
+      holder&.note_last_post
+    end
 
     def clean_body
       return unless formatted? && (body_changed? || formatted_changed?)

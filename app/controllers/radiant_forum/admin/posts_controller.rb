@@ -16,9 +16,15 @@ module RadiantForum
         response_for :update
       end
 
+      def destroy
+        @post.remove!
+        response_for :destroy
+      end
+
       private
 
-      def load_models = self.models = paged(Post.newest_first.includes(:reader, :topic, :page))
+      def load_model = self.model = params[:id] ? Post.kept.find(params[:id]) : Post.new
+      def load_models = self.models = paged(Post.kept.newest_first.includes(:reader, :topic, :page))
     end
   end
 end

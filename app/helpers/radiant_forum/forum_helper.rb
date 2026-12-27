@@ -37,6 +37,24 @@ module RadiantForum
       end
     end
 
+    # The photo or initials beside a post. Their name is there too, so it's
+    # only to look at.
+    def post_photo(reader, size:)
+      return tag.span("", class: "photo initials", "aria-hidden": true, style: "width:#{size}px;height:#{size}px") unless reader
+
+      reader_photo(reader, size:, "aria-hidden": true)
+    end
+
+    # Whether there's a form to answer the topic with, or would be.
+    def can_answer?(topic) = !!current_reader&.activated? && !topic.locked?
+
+    # "3 replies" or "3 replies, 5 comments".
+    def replies_heading(threads)
+      replies = threads.count { |reply, _| reply.kept? }
+      comments = threads.sum { |_, on_it| on_it.size }
+      [t("forum_extension.post_count", count: replies), (t("forum_extension.on_replies", count: comments) if comments.positive?)].compact.join(", ")
+    end
+
     def reader_name(reader) = reader&.name || t("forum_extension.reader_deleted")
 
     # A forum's description, which administrators write in Textile.

@@ -7,11 +7,12 @@ module RadiantForum
       render_page_or_feed(*@topics)
     end
 
-    # The first post, then the replies, newest first.
+    # The first post, then the replies, oldest first, each with its comments.
+    # The feed has them all, newest first.
     def show
       @topic = find_visible(Topic, params[:id])
       @forum = @topic.forum
-      @posts = @topic.replies.includes(:reader, attachments: { file_attachment: :blob }).to_a.reverse
+      @posts = @topic.replies.includes(:reader).to_a.reverse if request.format.rss?
       render_page_or_feed(@topic)
     end
   end

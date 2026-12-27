@@ -80,8 +80,8 @@ module RadiantForum
         @post.topic.destroy
         address = forum ? forum_path(forum) : topics_path
       else
-        @post.destroy
-        address = @post.page ? @post.page.path : topic_path(@post.topic)
+        @post.remove!
+        address = @post.page ? @post.page.path : topic_path(@post.topic, anchor: @post.parent&.dom_id)
       end
       clear_page_cache
       flash[:notice] = t(whole_topic ? "forum_extension.topic_removed" : "forum_extension.post_removed")
@@ -90,10 +90,10 @@ module RadiantForum
 
     private
 
-    def find_post = @post = find_visible(Post, params[:id])
+    def find_post = @post = find_visible(Post.kept, params[:id])
 
     def posted
-      @posted ||= params.fetch(:post, {}).permit(:body, :topic_id, :page_id, files: [], remove_attachments: [],
+      @posted ||= params.fetch(:post, {}).permit(:body, :topic_id, :page_id, :parent_id, files: [], remove_attachments: [],
                                                  topic_attributes: %i[name forum_id sticky locked])
     end
 
@@ -106,6 +106,14 @@ module RadiantForum
       elsif params[:forum_id].present? then @forum = find_visible(Forum, params[:forum_id])
       end
       refuse_locked if (@page || @topic)&.locked?
+      find_parent if @topic && !@page
+    end
+
+    # The reply being commented on. If it was deleted while the comment was
+    # being written, the comment becomes a reply.
+    def find_parent
+      id = params[:parent_id].presence || posted[:parent_id].presence
+      @parent = @topic.posts.find_by(id:)&.answered_under if id
     end
 
     def refuse_locked
@@ -125,7 +133,8 @@ module RadiantForum
     def require_authority_to_delete
       return if @post.deletable_by?(current_reader)
 
-      refuse_change(@post.editable_by?(current_reader) ? "forum_extension.topic_answered" : why_not)
+      answered = @post.first? ? "forum_extension.topic_answered" : "forum_extension.post_answered"
+      refuse_change(@post.editable_by?(current_reader) ? answered : why_not)
     end
 
     def why_not
@@ -142,7 +151,7 @@ module RadiantForum
     end
 
     def build_post
-      post = Post.new(reader: current_reader, page: @page, topic: @topic)
+      post = Post.new(reader: current_reader, page: @page, topic: @topic, parent: @parent)
       post.topic = Topic.new(forum: @forum || Forum.default) unless post.holder
       post
     end

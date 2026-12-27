@@ -36,11 +36,11 @@ module RadiantForum
 
     def message_id(post, reader) = "<#{code(post, reader)}@#{address.split("@").last}>"
 
-    # The topic's and reader's ids from the first true code in the text.
+    # The topic's, post's and reader's ids from the first true code in the text.
     def find(text)
       text.to_s.scan(CODE) do |topic, post, reader, signed|
         right = ActiveSupport::SecurityUtils.secure_compare(signature("#{topic}-#{post}-#{reader}"), signed.downcase)
-        return { topic_id: topic.to_i, reader_id: reader.to_i } if right
+        return { topic_id: topic.to_i, post_id: post.to_i, reader_id: reader.to_i } if right
       end
       nil
     end

@@ -17,7 +17,7 @@
 <% content_for :messages do %>
   <% if @posts.any? %>
     <%= yield :pagination if @posts.previous_page %>
-    <%= render partial: 'radiant_forum/posts/post', collection: @posts, as: :post, locals: { with_context: true, headless: false } %>
+    <%= render partial: 'radiant_forum/posts/post', collection: @posts, as: :post, locals: { with_context: true } %>
     <%= yield :pagination if @posts.next_page %>
   <% elsif searching? %>
     <p class="has_error"><%= t('forum_extension.no_search_results') %></p>

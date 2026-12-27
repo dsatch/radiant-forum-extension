@@ -43,15 +43,56 @@ class PagesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "a topic shows its first post, then the newest replies first" do
+  test "a topic shows its first post, then the replies, oldest first" do
     made = topic("older", "original", "second", "third")
     get "/forum/topics/#{made.id}"
     assert_select ".post_body" do |bodies|
-      assert_equal %w[original third second], bodies.map { _1.text.strip }
+      assert_equal %w[original second third], bodies.map { _1.text.strip }
     end
     assert_select ".new_post a.remote.post[href='/forum/topics/#{made.id}/posts/new']"
     get "/forum/forums/9/topics/#{made.id}"
     assert_response :success
+  end
+
+  test "comments are under the reply they're on" do
+    made = topic("older", "original", "second", "third")
+    second, third = made.posts.to_a.last(2)
+    comment = reply(made, "on second", parent: second, by: reader("Another"))
+    get "/forum/topics/#{made.id}"
+    assert_equal %w[original second on\ second third], css_select(".post_text").map { _1.text.strip }
+    assert_select "h2", "2 replies, one comment"
+    assert_select "#post_#{second.id} > .comments > #post_#{comment.id} h3", "Another"
+    assert_select "#post_#{third.id} > .comments *", 0
+    assert_select ".post_actions a, .replyform", 0, "nothing to press until they sign in"
+    assert_select "#post_#{second.id} > .photo.initials[aria-hidden=true]", "NN"
+
+    sign_in author
+    get "/forum/topics/#{made.id}"
+    link = "a.remote[href^='/forum/topics/#{made.id}/posts/new'][href$='parent_id=#{second.id}'][data-into='comments_#{second.id}']"
+    assert_select "#post_#{second.id} > .wrapper #{link}", "Comment"
+    assert_select "a[id^=comment_on]", 2, "not the first post or a comment"
+    assert_select "button[data-quote='Another wrote:'][hidden]", 1
+    assert_select ".replyform textarea#post_body_new", 1
+    assert_operator response.body.index("on second"), :<, response.body.index("replyform")
+
+    made.update!(locked: true)
+    get "/forum/topics/#{made.id}"
+    assert_select "a[id^=comment_on], button.quote", 0
+  end
+
+  test "a removed reply keeps its place while it has comments" do
+    made = topic("older", "original", "second")
+    second = made.posts.last
+    on_it = reply(made, "on second", parent: second)
+    second.remove!
+    get "/forum/topics/#{made.id}"
+    assert_select "#post_#{second.id}.removed .note", "This reply was removed."
+    assert_select "#post_#{second.id} .comments #post_#{on_it.id}"
+    assert_select "h2", "No replies, one comment"
+    get "/forum/posts"
+    assert_select ".post", 2
+    get "/forum/posts/#{second.id}"
+    assert_response :not_found
   end
 
   test "a locked topic says so" do

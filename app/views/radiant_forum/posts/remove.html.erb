@@ -1,4 +1,4 @@
-<% content_for :title, t(@post.page ? 'forum_extension.confirm_remove_comment' : @post.first? ? 'forum_extension.confirm_remove_topic' : 'forum_extension.confirm_remove_post') %>
+<% content_for :title, t(@post.page || @post.on_reply? ? 'forum_extension.confirm_remove_comment' : @post.first? ? 'forum_extension.confirm_remove_topic' : 'forum_extension.confirm_remove_post') %>
 <%= render 'radiant_forum/posts/breadhead' %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <%= render 'radiant_forum/posts/confirm_delete', post: @post %>

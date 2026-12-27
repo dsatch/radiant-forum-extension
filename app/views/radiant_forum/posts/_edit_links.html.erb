@@ -1,6 +1,6 @@
 <% if current_reader && post.editable_by?(current_reader) %>
   <% if post.editable_until_reply? %>
-    <%= t('forum_extension.until_someone_replies') %>
+    <%= t(post.reply? && post.threaded? && !post.on_reply? ? 'forum_extension.until_someone_comments' : 'forum_extension.until_someone_replies') %>
   <% elsif post.editable_interval %>
     <%= t('forum_extension.time_remaining_to_edit', time: distance_of_time_in_words(post.still_editable_for)) %>
   <% end %>

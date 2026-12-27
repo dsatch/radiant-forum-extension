@@ -7,6 +7,8 @@
       <%= t('forum_extension.posted') %>
     <% elsif post.first? %>
       <%= t('forum_extension.new_topic_started') %>
+    <% elsif post.on_reply? %>
+      <%= t('forum_extension.comment_posted') %>
     <% else %>
       <%= t('forum_extension.reply_posted') %>
     <% end %>

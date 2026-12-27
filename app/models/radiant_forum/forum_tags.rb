@@ -367,7 +367,7 @@ module RadiantForum
     tag "forum:post:context" do |tag|
       post = tag.locals.post
       # The old tag had the last two the wrong way round.
-      kind = if post.page then "new_comment_from"
+      kind = if post.page || post.on_reply? then "new_comment_from"
              elsif post.first? then "new_topic_from"
              else "new_reply_from"
              end
@@ -678,7 +678,7 @@ module RadiantForum
     def latest_public_posts(limit)
       return [] unless limit.positive?
 
-      posts = Post.where(topic_id: public_topics.select(:id)).or(Post.where.not(page_id: nil)).latest(limit)
+      posts = Post.kept.merge(Post.where(topic_id: public_topics.select(:id)).or(Post.where.not(page_id: nil))).latest(limit)
       batches = (0..).lazy.map { |batch| posts.offset(batch * limit).to_a }.take_while(&:any?)
       batches.flat_map(&:itself).select { |post| post.visible_to?(nil) && (post.page.nil? || post.page.published?) }.first(limit)
     end

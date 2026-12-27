@@ -110,7 +110,9 @@ class ModelsTest < ActiveSupport::TestCase
     answer = reply(made, "an answer")
     answer.update_columns(reader_id: reader("Another").id)
     assert_not first.reload.editable_by?(author)
-    assert_not more.reload.editable_by?(author), "every post before it"
+    assert more.reload.editable_by?(author), "nobody has commented on it"
+    more.update_columns(threaded: false)
+    assert_not more.reload.editable_by?(author), "but one from before there were comments may have been answered"
     assert answer.reload.editable_by?(answer.reader)
     answer.update_columns(created_at: more.created_at)
     assert_not more.reload.editable_by?(author), "in the same second"
@@ -118,6 +120,54 @@ class ModelsTest < ActiveSupport::TestCase
     assert_not first.reload.editable_by?(author), "someone since deleted"
     answer.destroy
     assert first.reload.editable_by?(author), "the reply is gone"
+  end
+
+  test "a reply can be changed until someone comments on it, and a comment until the next" do
+    settings("forum.editable_until_reply?" => "true")
+    another = reader("Another")
+    made = topic("older", "original", "second")
+    second = made.posts.last
+    mine = reply(made, "my own", parent: second)
+    assert second.reload.editable_by?(author)
+    other = reply(made, "theirs", parent: second, by: another)
+    assert_not second.reload.editable_by?(author)
+    assert_not mine.reload.editable_by?(author)
+    assert other.editable_by?(another)
+    reply(made, "a later reply")
+    assert other.reload.editable_by?(another), "it isn't an answer to that"
+  end
+
+  test "comments go on replies only, one level deep" do
+    made = topic("older", "original", "second")
+    first, second = made.posts.to_a
+    on_it = reply(made, "comment", parent: second)
+    assert_equal [nil, second, second], [first, second, on_it].map(&:answered_under)
+    [first, on_it, topic("other", "x", "y").posts.last].each do |parent|
+      assert_not Post.new(topic: made, reader: author, body: "x", parent:).valid?
+    end
+    assert_equal [[second, [on_it]]], made.threads
+  end
+
+  test "removing a reply keeps comments, and removing the last of those tidies up" do
+    made = topic("older", "original", "second", at: 2.days.ago)
+    second = made.posts.last
+    two = [reply(made, "one", parent: second, at: 2.hours.ago), reply(made, "two", parent: second, at: 1.hour.ago)]
+    second.remove!
+    assert_equal ["", "", nil], second.reload.values_at(:body, :search_text, :reader_id)
+    assert_equal 3, made.posts.count
+    assert_not second.visible_to?(nil) && Post.visible_to(nil).exists?(second.id)
+    two.last.remove!
+    assert_in_delta 2.hours.ago, made.reload.replied_at, 5
+    assert Post.exists?(second.id)
+    two.first.remove!
+    assert_not Post.exists?(second.id)
+    assert_equal 1, made.posts.count
+
+    third = reply(made)
+    reply(made, "x", parent: third)
+    third.remove!
+    made.destroy
+    assert_equal 0, Post.count
   end
 
   test "an editor post is cleaned as it's saved, and must say something" do

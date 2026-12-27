@@ -40,8 +40,9 @@ Part two: running the forum
 |---|---|
 | **Category** | A broad subject that topics are filed under, such as "Growing" or "Milling". |
 | **Topic** | One discussion: a title, an opening message, and the replies to it. |
-| **Post** | Any one message, whether it opens a topic or replies to one. |
-| **Comment** | A message on one of the website's ordinary pages, not in the forum. |
+| **Reply** | An answer to the topic. |
+| **Comment** | An answer to one reply, shown underneath it. A message on one of the website's ordinary pages is called a comment too. |
+| **Post** | Any one message: an opening message, a reply or a comment. |
 
 **Reading** is usually open to everyone. **Writing** needs an account on the website, and you must be signed in.
 
@@ -60,7 +61,7 @@ The links on the forum's pages lead to:
 
 If the forum has only one category, the Categories link isn't shown.
 
-On a topic's page, the opening message is at the top. The replies are below it, **newest first**.
+On a topic's page, the opening message is at the top. The replies are below it, **oldest first**, so a discussion reads down the page. Comments on a reply are set in underneath it, also oldest first. The form for adding a reply is at the bottom.
 
 In a category, a topic marked as sticky by an administrator stays at the top.
 
@@ -72,14 +73,17 @@ Your own account page lists your latest posts and comments.
 2. Give it a **Discussion title** that says what it's about. "Pruning cypress in winter" gets better answers than "Question".
 3. Choose the category under **File in category**, if you're asked. A category for certain groups can only be read by those groups.
 4. Write your message, and attach any files.
-5. Choose **Save post**.
+5. Choose **Post topic**.
 
 If something is missing, such as the title, the form comes back and says so. Your message is kept, but choose any files again.
 
 ## 4. Replying
 
-1. Open the topic and choose **Add a reply**. If you aren't signed in, you'll be asked to.
-2. Write your reply and choose **Save post**.
+**To answer the topic,** write under **Add a reply** at the bottom of its page, and choose **Post reply**. If you aren't signed in, you'll be asked to.
+
+**To answer one reply,** choose **Comment** under it, write, and choose **Post comment**. Use this for a side question, or to thank someone. To answer a comment, add another below it: comments don't have comments of their own.
+
+**To quote someone,** choose **Quote** under what they wrote. It's put in the reply form at the bottom, with their name, and you write below it. To quote only part of a post, select those words first.
 
 If the page says "Sorry: this topic is locked", an administrator has closed it to new replies.
 
@@ -133,9 +137,9 @@ Files can only be opened by people who can see the post they're attached to.
 
 **You can change your own post for a short time,** usually 30 minutes. While you can, it says how long you have left, with links to **edit your post** or **delete it**. When you change a topic's opening message you can also change its title and category.
 
-**Some forums let you change it until someone replies,** however long that takes. It says so beside the post. Once anyone else has posted after yours, only an administrator can change it. Adding another post yourself doesn't count as a reply.
+**Some forums let you change it until someone replies,** however long that takes. It says so under the post. After that, only an administrator can change it. A topic's opening message counts as answered when someone else replies, and a reply when someone else comments on it. In discussions from before replies had comments, it's when anyone else posted after yours.
 
-**Deleting can't be undone.** You'll be asked to confirm it. Deleting your topic's opening message deletes the topic, so you can only do that while nobody has replied. Once someone has, the **delete it** link goes.
+**Deleting can't be undone.** You'll be asked to confirm it. Deleting your topic's opening message deletes the topic, so you can only do that while nobody has replied. You can only delete a reply while it has no comments. After that, the **delete it** link goes.
 
 After that, or once your time is up, ask an administrator.
 
@@ -153,7 +157,7 @@ Choose **Search** to look for words, and narrow it to one category or one person
 
 A category can be set to email its groups. If you're in one of them, you're emailed each new topic and reply, except your own. The email has the start of the message and a link to the rest.
 
-**To answer,** follow the link to the website. In some categories you can also reply to the email itself: it says **Please reply above this line** at the top if so.
+**To answer,** follow the link to the website. In some categories you can also reply to the email itself: it says **Please reply above this line** at the top if so. Your answer to an email about a reply or a comment is added as a comment under that reply. Your answer to one about a new topic is added as a reply.
 
 **When you reply by email:**
 
@@ -187,7 +191,7 @@ New comments close a while after a page is published, usually 7 days. The page t
 
 **I can't find the edit link.** The time for changing your post has run out, or someone has replied. Ask an administrator.
 
-**I can edit my topic, but not delete it.** Someone has replied. Ask an administrator.
+**I can edit my post, but not delete it.** Someone has answered it. Ask an administrator.
 
 **My picture shows as a link.** It isn't one of the four kinds the forum can show. Save it as a JPEG and attach that.
 
@@ -204,7 +208,7 @@ New comments close a while after a page is published, usually 7 days. The page t
 | | What they can do |
 |---|---|
 | **Visitor**, not signed in | Read open categories. Nothing, if **Forum public?** is off. |
-| **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while. Delete them in that time too, but not a topic someone has replied to. |
+| **Reader**, signed in | Also read their groups' categories, start topics, reply and comment, and change their own posts for a while. Delete them in that time too, but not one that someone has answered. |
 | **Administrator** | Also change or delete anyone's posts, make topics sticky or locked, and use the **Forum** tab in Radiant's admin |
 
 Administrators are users of Radiant's admin with the administrator tick. The forum has no other moderators: group admins and page editors are treated as any other reader.
@@ -253,7 +257,6 @@ Nothing is sent:
 
 The category's page tells you if the first isn't ready.
 
-
 - Only a reply from the address on someone's account is posted, and only if they can still see the topic and it isn't locked.
 - Nobody can post more than 10 an hour this way.
 - Each email is kept in the mailbox, in the folder **Posted** or **Not posted**. Look there if someone says their reply never appeared. Empty the folders now and then.
@@ -262,7 +265,7 @@ The category's page tells you if the first isn't ready.
 
 ## 16. Looking after topics and posts
 
-**On the forum itself,** sign in as an administrator. Each post has two small links beside its date: **e** to edit it and **x** to delete it. On a post of your own that you can still change, you'll see **edit your post** and **delete it** instead.
+**On the forum itself,** sign in as an administrator. Each post has two links under it: **Edit** and **Delete**. On a post of your own that you can still change, you'll see **edit your post** and **delete it** instead.
 
 **In the admin,** the **Forum** tab lists every topic and post.
 
@@ -273,10 +276,11 @@ The category's page tells you if the first isn't ready.
 | Rename a topic | Edit the opening message, or **Forum → Topics** |
 | Move a topic to another category | Edit the opening message **on the forum**. The admin's page doesn't have the category. |
 | Correct a post's author or date | **Forum → Posts** |
-| Delete one reply | **x** on the forum, or **Forum → Posts → Remove** |
-| Delete a whole topic | **x** on its opening message, or **Forum → Topics → Remove** |
+| Delete one reply or comment | **Delete** on the forum, or **Forum → Posts → Remove** |
+| Delete a whole topic | **Delete** on its opening message, or **Forum → Topics → Remove** |
 
 - **Deleting can't be undone.** To end an argument but keep the record, lock the topic.
+- **Deleting a reply that has comments keeps the comments.** The page says "This reply was removed" where it was, without its writer, words or files.
 - **Moving a topic changes who can read it,** if either category is private.
 - **When a reader is deleted,** their posts stay, shown as from "Reader deleted".
 
@@ -303,7 +307,7 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Forum layout | The Radiant layout its pages use |
 | Enable editing toolbar | The row of buttons. Off: messages are plain text. It needs the CKEditor extension. |
 | Posts editable for | How many minutes people can change their own posts. Blank for no limit. |
-| Posts editable until someone replies? | People can change their own post until someone else posts after it in the topic, or comments after it on the page. Then only an administrator can. While this is on, **Posts editable for** isn't used. |
+| Posts editable until someone replies? | People can change a topic until someone else replies, a reply until someone else comments on it, and a comment on a page until someone else comments after it. Then only an administrator can. While this is on, **Posts editable for** isn't used. |
 | Page comments allowed? | Off: no new comments on any page |
 | Pages commentable for | How many days after publishing a page takes comments. 0 for no limit. |
 | Posts have attachments? | Off: files can't be added, and those already attached aren't listed |

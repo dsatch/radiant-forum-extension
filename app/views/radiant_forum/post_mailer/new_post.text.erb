@@ -3,7 +3,7 @@
 <%= t('forum_extension.email.reply_goes_to', forum: @forum.name) %>
 
 <% end %>
-<%= t(@post.first? ? 'forum_extension.email.new_topic' : 'forum_extension.email.new_reply', name: @post.reader&.name || t('forum_extension.reader_deleted'), topic: @post.title, forum: @forum.name) %>
+<%= t(@post.first? ? 'forum_extension.email.new_topic' : @post.on_reply? ? 'forum_extension.email.new_comment' : 'forum_extension.email.new_reply', name: @post.reader&.name || t('forum_extension.reader_deleted'), topic: @post.title, forum: @forum.name, whose: @post.parent&.reader&.name || t('forum_extension.reader_deleted')) %>
 
 <%= raw(@text.presence || t('forum_extension.no_words')) %>
 <% if @more %>

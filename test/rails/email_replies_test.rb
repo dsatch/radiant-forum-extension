@@ -134,6 +134,20 @@ class EmailRepliesTest < ActionDispatch::IntegrationTest
     assert_equal post, EmailReply.last.post
   end
 
+  test "answering a reply's email comments on it, and a comment's goes after it" do
+    second = reply(@topic, "In autumn", by: @writer)
+    @email = RadiantForum::PostMailer.new_post(second, @ann, "https://www.example.nz").message
+    assert_equal "posted", take(answer("Why then?"))
+    comment = Post.order(:id).last
+    assert_equal ["Why then?", second], [comment.body, comment.parent]
+    text = RadiantForum::PostMailer.new_post(comment, @writer, "https://www.example.nz").message.body.decoded
+    assert_match "#{@ann.name} commented on a reply from #{@writer.name}", text
+    @email = RadiantForum::PostMailer.new_post(comment, @ann, "https://www.example.nz").message
+    second.remove!
+    assert_equal "posted", take(answer("Still here"))
+    assert_equal second, Post.order(:id).last.parent
+  end
+
   test "where the editor is used it's HTML, with nothing in it run" do
     Object.const_set(:RadiantCkEditorFilter, Module.new) unless defined?(::RadiantCkEditorFilter)
     made = RadiantCkEditorFilter.const_set(:MemberText, Module.new) unless defined?(::RadiantCkEditorFilter::MemberText)

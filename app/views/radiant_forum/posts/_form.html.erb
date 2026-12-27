@@ -1,7 +1,7 @@
 <%# Its script sets up the file list, and is the same one the r:forum_js tag gives. %>
-<% textarea = "post_body_#{post.id || 'new'}" %>
+<% textarea = ["post_body", post.id || "new", *post.parent_id].join("_") %>
 <%= form_with model: post, scope: :post, url: post.persisted? ? post_path(post) : posts_path, multipart: true,
-              id: "post_form_#{post.id}", class: 'friendly forum_post_form' do |f| %>
+              id: ["post_form", *post.id, *post.parent_id].join("_"), class: 'friendly forum_post_form' do |f| %>
   <% if post.errors.any? %>
     <ul class="error_list">
       <% post_errors(post).each do |message| %>
@@ -37,6 +37,7 @@
     <% end %>
   <% else %>
     <%= f.hidden_field :topic_id %>
+    <%= f.hidden_field :parent_id if post.on_reply? %>
   <% end %>
   <p>
     <% if post.first? && !post.page %>
@@ -48,7 +49,7 @@
   <%= forum_editor(textarea, post) %>
   <%= render 'radiant_forum/posts/uploader', post: post, f: f, textarea: textarea %>
   <p class="buttons">
-    <%= f.submit t('forum_extension.save_post') %>
+    <%= f.submit t(post.persisted? ? 'forum_extension.save_post' : post.first? && !post.page ? 'forum_extension.post_topic' : post.page || post.on_reply? ? 'forum_extension.post_comment' : 'forum_extension.post_reply') %>
     <% if local_assigns[:inline] %>
       <%= t('or') %>
       <%= link_to t('cancel'), '#', class: 'cancel' %>

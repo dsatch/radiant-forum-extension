@@ -3,6 +3,8 @@
 //
 // - links with the class "remote", in a post or where one's to be added,
 //   open their form in place;
+// - a comment's form opens under the reply it's on, after its comments;
+// - "Quote" puts a post, or what's selected in it, into the reply form;
 // - attached files can be put into the text;
 // - attached pictures open over the page;
 // - the search form shows its results in #results, if the layout has one;
@@ -32,7 +34,8 @@ async function openForm(link, holder) {
     box.innerHTML = html
     const wrapper = holder.querySelector(":scope > .wrapper")
     if (wrapper) wrapper.hidden = true
-    holder.append(box)
+    // In the post's place, ahead of any comments on it.
+    wrapper ? wrapper.after(box) : holder.append(box)
     box.addEventListener("click", (event) => {
       if (!event.target.closest(".cancel")) return
       event.preventDefault()
@@ -41,13 +44,31 @@ async function openForm(link, holder) {
     })
     prepare(box)
     await startEditors(box)
-    box.querySelector("input:not([type=hidden]), textarea")?.focus()
+    startWriting(box)
   } catch (error) {
     console.warn("The form couldn't be opened in place", error)
     window.location.assign(link.href)
   } finally {
     link.classList.remove("waiting")
   }
+}
+
+// CKEditor, when it's in a text box's place.
+const editorFor = (textarea) => textarea.parentElement.querySelector(".ck-editor__editable")?.ckeditorInstance
+
+// The cursor at the end of what's written.
+function goToEnd(textarea) {
+  const editor = editorFor(textarea)
+  if (editor) editor.model.change((writer) => writer.setSelection(editor.model.document.getRoot(), "end"))
+  else textarea.setSelectionRange(textarea.value.length, textarea.value.length)
+}
+
+// The cursor in the form's first field, or in the editor in its place.
+function startWriting(box) {
+  const field = box.querySelector("input:not([type=hidden]), textarea")
+  const editor = field?.matches("textarea") && editorFor(field)
+  editor ? editor.editing.view.focus() : field?.focus()
+  box.scrollIntoView({ block: "nearest" })
 }
 
 function closeForm(holder) {
@@ -66,14 +87,45 @@ async function startEditors(box) {
 }
 
 function insertAttachment(button) {
-  const textarea = document.getElementById(button.dataset.insertInto)
-  const html = button.dataset.html
+  insertHtml(document.getElementById(button.dataset.insertInto), button.dataset.html)
+}
+
+function insertHtml(textarea, html) {
   const event = new CustomEvent("member-editor:insert", { cancelable: true, detail: { html } })
   // The editor takes it. Without one, it goes in the text box.
   if (textarea && textarea.dispatchEvent(event)) {
     textarea.setRangeText(html, textarea.selectionStart, textarea.selectionEnd, "end")
     textarea.focus()
   }
+}
+
+// What a reader has selected in the post, or else all of it but for what it
+// quotes itself.
+function quotedHtml(post) {
+  const text = post.querySelector(":scope > .wrapper .post_text")
+  const chosen = window.getSelection()
+  const box = document.createElement("div")
+  if (chosen.rangeCount && !chosen.isCollapsed && text.contains(chosen.getRangeAt(0).commonAncestorContainer)) {
+    box.append(chosen.getRangeAt(0).cloneContents())
+  } else {
+    box.append(...text.cloneNode(true).childNodes)
+    box.querySelectorAll("blockquote").forEach((quote) => quote.remove())
+  }
+  if (!box.querySelector("p, ul, ol, table, figure, h1, h2, h3, h4, h5, h6, pre, div")) box.innerHTML = `<p>${box.innerHTML}</p>`
+  return box.innerHTML.trim()
+}
+
+function quote(button) {
+  const form = document.querySelector(".replyform:not(.comments .replyform) .forum_post_form")
+  const textarea = form?.querySelector("textarea")
+  if (!textarea) return
+  const who = document.createElement("strong")
+  who.textContent = button.dataset.quote
+  // After anything written already, ready to write below it.
+  goToEnd(textarea)
+  insertHtml(textarea, `<blockquote><p>${who.outerHTML}</p>${quotedHtml(button.closest(".post"))}</blockquote><p>&nbsp;</p>`)
+  goToEnd(textarea)
+  form.scrollIntoView({ block: "center" })
 }
 
 function openPicture(link) {
@@ -112,12 +164,13 @@ async function searchInPlace(form, results) {
 // Buttons that need the script are hidden until it's here.
 function prepare(box) {
   box.querySelectorAll("button[data-insert-into]").forEach((button) => { button.hidden = false })
+  if (document.querySelector(".replyform")) box.querySelectorAll("button[data-quote]").forEach((button) => { button.hidden = false })
 }
 
 document.addEventListener("click", (event) => {
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const link = event.target.closest("a.remote")
-  const holder = link?.closest(".post:not(a), .new_post")
+  const holder = link && (document.getElementById(link.dataset.into) || link.closest(".post:not(a), .new_post"))
   const picture = event.target.closest(".post_attachments a.thumbnail")
   const insert = event.target.closest("button[data-insert-into]")
   if (holder) {
@@ -126,6 +179,8 @@ document.addEventListener("click", (event) => {
   } else if (picture) {
     event.preventDefault()
     openPicture(picture)
+  } else if (event.target.closest("button[data-quote]")) {
+    quote(event.target.closest("button[data-quote]"))
   } else if (insert) {
     insertAttachment(insert)
   }

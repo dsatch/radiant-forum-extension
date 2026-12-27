@@ -6,7 +6,9 @@ module RadiantForum
     extend ActiveSupport::Concern
 
     included do
-      has_many :posts, -> { order(:created_at, :id) }, class_name: "RadiantForum::Post", dependent: :destroy
+      # Not those removed while they had comments, which only keep a place
+      # (see Topic#threads).
+      has_many :posts, -> { kept.order(:created_at, :id) }, class_name: "RadiantForum::Post", dependent: :destroy
       belongs_to :replied_by, class_name: "RadiantReader::Reader", optional: true
 
       scope :last_commented, ->(count) { where.not(replied_at: nil).reorder(replied_at: :desc).limit(count) }

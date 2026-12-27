@@ -1,9 +1,13 @@
+<%# A post: on its topic's page, with what can be done to it, or in a list with its topic's name (with_context). %>
 <% with_context = local_assigns.fetch(:with_context, false) %>
 <% first = post.first? %>
-<div class="<%= first ? 'post first' : 'post reply' %>" id="<%= post.dom_id %>">
-  <div class="post_header">
-    <% unless local_assigns.fetch(:headless, first) %>
-      <% if with_context %>
+<% in_topic = local_assigns[:topic] %>
+<% comments = local_assigns[:comments] %>
+<div class="post pictured <%= first ? 'first' : post.on_reply? ? 'reply comment' : 'reply' %>" id="<%= post.dom_id %>">
+  <%= post_photo(post.reader, size: post.on_reply? && in_topic ? 34 : 44) %>
+  <div class="wrapper">
+    <div class="post_header">
+      <% if with_context && !in_topic %>
         <h2 class="reply">
           <% if post.comment? %>
             <%= t('forum_extension.comment_on') %>
@@ -12,20 +16,32 @@
           <% end %>
           <%= link_to_post(post) %>
         </h2>
+        <p class="context">
+          <%= render 'radiant_forum/posts/context', post: post %>
+          <%= friendly_date(post.created_at).to_s + '.' %>
+        </p>
       <% else %>
-        <h2><%= reader_name(post.reader) %></h2>
+        <h3 class="person"><%= reader_name(post.reader) %></h3>
+        <span class="context"><%= friendly_date(post.created_at) %></span>
       <% end %>
-    <% end %>
-    <p class="context">
-      <%= render 'radiant_forum/posts/context', post: post if with_context %>
-      <%= friendly_date(post.created_at).to_s + '.' %>
-      <%= render 'radiant_forum/posts/edit_links', post: post %>
-    </p>
-  </div>
-  <div class="wrapper">
+    </div>
     <div class="post_body">
-      <%= post.body_html %>
+      <div class="post_text"><%= post.body_html %></div>
       <%= render 'radiant_forum/posts/attachments', post: post %>
     </div>
+    <p class="post_actions">
+      <% if in_topic && can_answer?(in_topic) %>
+        <% unless first || post.on_reply? %>
+          <%= link_to t('forum_extension.comment'), radiant_forum.new_topic_post_path(in_topic, parent_id: post.id), class: 'remote', id: "comment_on_#{post.id}",
+                      'aria-label': t('forum_extension.comment_on_reply', name: reader_name(post.reader)), data: { into: "comments_#{post.id}" } %>
+        <% end %>
+        <button type="button" class="quote" hidden data-quote="<%= t('forum_extension.wrote', name: reader_name(post.reader)) %>"
+                aria-label="<%= t('forum_extension.quote_post', name: reader_name(post.reader)) %>"><%= t('forum_extension.quote') %></button>
+      <% end %>
+      <span class="edit_links"><%= render 'radiant_forum/posts/edit_links', post: post %></span>
+    </p>
   </div>
+  <% if comments %>
+    <div class="comments" id="comments_<%= post.id %>"><%= render partial: 'radiant_forum/posts/post', collection: comments, as: :post, locals: { topic: in_topic, comments: nil } %></div>
+  <% end %>
 </div>

@@ -1,0 +1,10 @@
+<%# A reply and the comments on it. A reply removed while it had comments keeps its place. %>
+<% if reply.kept? %>
+  <%= render 'radiant_forum/posts/post', post: reply, topic: topic, comments: comments %>
+<% else %>
+  <div class="post pictured reply removed" id="<%= reply.dom_id %>">
+    <%= post_photo(nil, size: 44) %>
+    <div class="wrapper"><p class="note"><%= t('forum_extension.reply_was_removed') %></p></div>
+    <div class="comments"><%= render partial: 'radiant_forum/posts/post', collection: comments, as: :post, locals: { topic: topic, comments: nil } %></div>
+  </div>
+<% end %>

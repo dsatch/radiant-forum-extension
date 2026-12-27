@@ -1,4 +1,4 @@
-<% content_for :title, t(@post.page ? 'forum_extension.edit_comment' : @post.first? ? 'forum_extension.edit_topic' : 'forum_extension.edit_reply') %>
+<% content_for :title, t(@post.page || @post.on_reply? ? 'forum_extension.edit_comment' : @post.first? ? 'forum_extension.edit_topic' : 'forum_extension.edit_reply') %>
 <%= render 'radiant_forum/posts/breadhead' %>
 <%= render 'radiant_forum/shared/standard_forum_parts' %>
 <div class="forum">

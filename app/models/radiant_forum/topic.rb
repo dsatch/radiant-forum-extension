@@ -6,6 +6,8 @@ module RadiantForum
 
     belongs_to :forum, class_name: "RadiantForum::Forum", counter_cache: true, optional: true
 
+    has_many :removed_posts, -> { where.not(removed_at: nil) }, class_name: "RadiantForum::Post", dependent: :delete_all
+
     validates :name, presence: true, length: { maximum: 255 }
 
     scope :bydate, -> { order(replied_at: :desc, id: :desc) }
@@ -18,6 +20,17 @@ module RadiantForum
     def visible_to?(reader = nil) = forum ? forum.visible_to?(reader) : (!reader.nil? || Forum.public?)
 
     def first_post = posts.first
+
+    # The replies, oldest first, each with the comments on it. Among them is
+    # any reply that was removed while it had comments.
+    def threads
+      all = Post.where(topic_id: id).order(:created_at, :id).includes(attachments: { file_attachment: :blob }, reader: { photo_attachment: :blob }).to_a
+      opener = all.find(&:kept?)
+      replies = all.reject { _1 == opener }
+      tops, comments = replies.partition { _1.parent_id.nil? || _1.parent_id == opener&.id }
+      comments = comments.group_by(&:parent_id)
+      tops.map { |reply| [reply, comments.fetch(reply.id, [])] }.select { |reply, on_it| reply.kept? || on_it.any? }
+    end
     def reader = first_post&.reader
     def title = name
     def dom_id = "topic_#{id}"

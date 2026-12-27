@@ -4,6 +4,6 @@
 <% elsif !current_reader.activated? %>
   <%= render 'radiant_reader/reader_activations/activation_required' %>
 <% else %>
-  <%= render 'radiant_forum/posts/reply', heading: t('forum_extension.add_reply'), inline: local_assigns[:inline],
+  <%= render 'radiant_forum/posts/reply', heading: @parent ? t('forum_extension.comment_on_reply', name: reader_name(@parent.reader)) : t('forum_extension.add_reply'), inline: local_assigns[:inline],
              post: @post || RadiantForum::Post.new(topic: topic, reader: current_reader) %>
 <% end %>

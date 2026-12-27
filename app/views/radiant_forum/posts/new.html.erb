@@ -1,4 +1,4 @@
-<% content_for :title, t(@post.page ? 'forum_extension.new_comment' : @post.topic.persisted? ? 'forum_extension.new_reply' : 'forum_extension.new_topic') %>
+<% content_for :title, t(@post.page || @post.on_reply? ? 'forum_extension.new_comment' : @post.topic.persisted? ? 'forum_extension.new_reply' : 'forum_extension.new_topic') %>
 <% content_for :breadhead do %>
   <% if @post.page %>
     <%= link_to @post.page.title, @post.page.path, class: 'breadhead' %>

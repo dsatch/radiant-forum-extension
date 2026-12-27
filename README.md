@@ -6,12 +6,12 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_forum`.
 
 ## What it does
 
-- **Forums** (shown as categories) hold topics, and topics hold posts. Readers start topics and reply, and can change a post for a while after writing it (`forum.editable_period`), or until someone replies (`forum.editable_until_reply?`), or delete it, unless it's a topic someone has answered. Administrators can change and delete anyone's posts, and make a topic sticky or locked.
+- **Forums** (shown as categories) hold topics, and topics hold posts. A reply can have comments, one level deep (`posts.parent_id`). Readers start topics, reply, comment and quote, and can change a post for a while after writing it (`forum.editable_period`), or until someone replies (`forum.editable_until_reply?`), or delete it, unless someone has answered it. A reply removed from above its comments leaves its place, blanked (`posts.removed_at`). Administrators can change and delete anyone's posts, and make a topic sticky or locked.
 - **Groups**: give a forum reader groups, and only they can see it, its topics, posts and attached files, or post there. A signed-out visitor is asked to sign in; a reader in none of its groups is told which groups can see it.
 - **Files** can be attached to a post, then put into its text. The server makes thumbnails of pictures.
 - **Emails**: tick "Email new posts to these groups" on a forum and everyone active in its groups is emailed each new topic and reply, except the person who wrote it. Each email has a link that stops them, and there's a tick on the reader's account page. Nothing is sent for a forum without groups, for page comments, or to the membership manager's placeholder addresses.
 - **Page comments**: put `<r:comments:all />` in a layout. Each page's edit form has ticks for whether comments are shown, and whether they're closed.
-- **Answering by email**: with `forum.email_replies?` on, and a forum's own tick for it, people can reply to that forum's emails, and what they write above the marked line is posted as theirs. Each email has a signed code for its reader and topic, in its Message-ID and its last line, and a reply must also come from the address on the reader's account. Anything refused is answered with the reason, except automatic emails and strangers', which are ignored. Attachments aren't posted. To set it up:
+- **Answering by email**: with `forum.email_replies?` on, and a forum's own tick for it, people can reply to that forum's emails, and what they write above the marked line is posted as theirs: as a comment, if the email was about a reply or a comment. Each email has a signed code for its reader and topic, in its Message-ID and its last line, and a reply must also come from the address on the reader's account. Anything refused is answered with the reason, except automatic emails and strangers', which are ignored. Attachments aren't posted. To set it up:
   1. Make a mailbox only for this, such as `forum@example.org`.
   2. Put it in the site's encrypted credentials (`bin/rails credentials:edit`). It's read by IMAP, on port 993. Add `address` if the username isn't the email address.
 
@@ -39,6 +39,18 @@ Then copy and run its migration. The server needs [libvips](https://www.libvips.
 
 The pages go in the Radiant layout named by `forum.layout`, or else `reader.layout`. The layout needs `<r:content />`, with `<r:forum_css />` and `<r:forum_js />` in its head. It can also show these parts, such as `<r:content part="sidebar" />`: `header`, `section_navigation`, `introduction`, `context`, `sidebar`, `search`, `latest`, `busiest`, `forums`, `newtopic`, `pagination`, `messages`, `first_post`, `reply_form`, `signals`, `controls`, `footer`, `feedlink` and `feedurl`.
 
+### Colours and styles
+
+The forum's stylesheet uses the site's own fonts. Its colours are five custom properties, which a site can set on `:root` in its own stylesheet, wherever that's linked:
+
+    :root {
+      --forum-accent: #17508a;       /* links and buttons */
+      --forum-accent-dark: #0f3559;  /* the same, when pointed at */
+      --forum-tint: #f1f5fa;         /* behind quotes and initials */
+      --forum-line: #d8e1ec;         /* between posts */
+      --forum-muted: #566270;        /* dates and notes */
+    }
+
 ### Emails
 
 They come from `email.name` and `email.address`, on the Readers settings page, and nothing is sent until there's an address. Links use the `site.host` setting, or else the address the post was written at.
@@ -63,7 +75,7 @@ On the Readers settings page, except the last six.
 | `forum.layout` | | |
 | `forum.toolbar?` | true | use the editor |
 | `forum.editable_period` | 30 | minutes; blank for no limit |
-| `forum.editable_until_reply?` | false | people can change a post until someone else posts after it, whatever the editable period |
+| `forum.editable_until_reply?` | false | people can change a post until someone else answers it, whatever the editable period |
 | `forum.allow_page_comments?` | true | |
 | `forum.commentable_period` | 7 | days after a page is published; 0 for no limit |
 | `forum.allow_attachments?` | true | |
@@ -84,7 +96,7 @@ With `reader.login_to` set to `forum`, signing in leads to the forum. More pictu
 
 ## Moving an old site
 
-The tables keep their names, so everything carries over. The migration adds only what's missing. Then bring in the attached files:
+The tables keep their names, so everything carries over. The migrations add only what's missing. Discussions already there stay as they were, with every answer a reply, and keep the rule that a post is answered when anyone else posts after it. Then bring in the attached files:
 
     bundle exec rake "radiant_forum:import_files[/path/to/old/post_attachments]"
 
@@ -110,6 +122,8 @@ Different:
 - Web pages and SVG files are downloaded, not shown. A file's type comes from the file, not from the browser.
 - `r:forum:topics:latest`, `r:forum:topics:each` and `r:forum:posts:each` list what a signed-out visitor can see.
 - The search form offers people with posts the visitor can see.
+- A topic's replies are oldest first, with the form for adding one at the end. They were newest first.
+- `r:forum:posts:each` and the other tags leave out removed replies.
 - The script needs no jQuery. Forms open in place, but saving loads the page.
 
 Not kept: moderators, which had no table; the old email about new posts, which was never sent; the panel for the dashboard extension; and the parts for several sites in one Radiant.

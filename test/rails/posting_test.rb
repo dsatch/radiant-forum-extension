@@ -37,6 +37,51 @@ class PostingTest < ActionDispatch::IntegrationTest
     assert_equal another, @topic.reload.replied_by
   end
 
+  test "commenting on a reply" do
+    second = reply(@topic, "second")
+    sign_in another = reader("Another")
+    get "/forum/topics/#{@topic.id}/posts/new", params: { parent_id: second.id }, headers: JS
+    assert_select ".replyform h2", "Comment on Normal's reply"
+    assert_select "input[name='post[parent_id]'][value='#{second.id}']"
+    assert_select "textarea#post_body_new_#{second.id}"
+    assert_no_difference("Post.count") { post "/forum/posts", params: { post: { topic_id: @topic.id, parent_id: second.id, body: "" } } }
+    assert_select "input[name='post[parent_id]'][value='#{second.id}']"
+    post "/forum/posts", params: { post: { topic_id: @topic.id, parent_id: second.id, body: "on it" } }
+    made = Post.last
+    assert_redirected_to "/forum/topics/#{@topic.id}#post_#{made.id}"
+    assert_equal [second, another, true], [made.parent, made.reader, made.threaded]
+    assert_equal another, @topic.reload.replied_by
+
+    { made.id => second, @topic.first_post.id => nil, reply(topic("other"), "x").id => nil, 0 => nil }.each do |id, parent|
+      post "/forum/posts", params: { post: { topic_id: @topic.id, parent_id: id, body: "x" } }
+      parent ? assert_equal(parent, Post.last.parent) : assert_nil(Post.last.parent)
+    end
+    @topic.update!(locked: true)
+    assert_no_difference("Post.count") { post "/forum/posts", params: { post: { topic_id: @topic.id, parent_id: second.id, body: "x" } } }
+  end
+
+  test "a reply with comments can't be deleted by its writer, and leaves its place for an administrator" do
+    mine = reply(@topic, "my words")
+    on_it = reply(@topic, "a comment", parent: mine, by: reader("Another"))
+    sign_in author
+    get "/forum/topics/#{@topic.id}"
+    assert_select "#delete_post_#{mine.id}", 0
+    assert_select "#revise_post_#{mine.id}"
+    delete "/forum/posts/#{mine.id}"
+    assert_response :forbidden
+    assert_match "someone has commented on this reply", response.body
+    reset!
+    sign_in reader("Admin", user: user("boss", admin: true))
+    get "/forum/posts/#{mine.id}/remove"
+    assert_match "comments on it will stay", response.body
+    delete "/forum/posts/#{mine.id}"
+    assert_not mine.reload.kept?
+    get "/forum/posts/#{mine.id}/edit"
+    assert_response :not_found
+    delete "/forum/posts/#{on_it.id}"
+    assert_equal [@topic.first_post], Post.where(topic: @topic).to_a
+  end
+
   test "an empty reply comes back with the form" do
     sign_in author
     assert_no_difference("Post.count") { post "/forum/posts", params: { post: { topic_id: @topic.id, body: " " } } }
@@ -187,12 +232,12 @@ class PostingTest < ActionDispatch::IntegrationTest
     mine = reply(@topic, "my words", at: 1.day.ago)
     sign_in author
     get "/forum/topics/#{@topic.id}"
-    assert_match "Until someone replies, you can", response.body
+    assert_match "Until someone comments on it, you can", response.body
     assert_no_match(/left to/, response.body)
     patch "/forum/posts/#{mine.id}", params: { post: { body: "better words" } }
     assert_equal "better words", mine.reload.body
 
-    reply(@topic, "an answer").update_columns(reader_id: reader("Another").id)
+    reply(@topic, "an answer", parent: mine).update_columns(reader_id: reader("Another").id)
     get "/forum/topics/#{@topic.id}"
     assert_select "a[href='/forum/posts/#{mine.id}/edit']", 0
     [-> { get "/forum/posts/#{mine.id}/edit" }, -> { patch "/forum/posts/#{mine.id}", params: { post: { body: "too late" } } }, -> { delete "/forum/posts/#{mine.id}" }].each do |attempt|

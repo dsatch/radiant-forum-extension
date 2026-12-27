@@ -30,7 +30,7 @@ module RadiantForum
       post = nil
       Post.transaction do
         record = EmailReply.create!(message_id: @key, reader: @reader, outcome:)
-        post = Post.create!(reader: @reader, topic: @topic, **body) if outcome == "posted"
+        post = Post.create!(reader: @reader, topic: @topic, parent: @parent, **body) if outcome == "posted"
         record.update!(post:) if post
       end
       post ? announce(post) : refuse(outcome)
@@ -53,6 +53,9 @@ module RadiantForum
       @topic = Topic.find_by(id: code[:topic_id])
       return "unavailable" unless @reader.activated? && !@reader.disabled && @topic&.visible_to?(@reader)
 
+      # Answering a reply comments on it, and answering a comment adds one
+      # after it. If what's answered has gone, it's a reply to the topic.
+      @parent = @topic.posts.find_by(id: code[:post_id])&.answered_under
       @words = ReplyText.from(@mail, EmailReplies.marker)
       return "website_only" unless EmailReplies.for?(@topic.forum)
       return "locked" if @topic.locked?
