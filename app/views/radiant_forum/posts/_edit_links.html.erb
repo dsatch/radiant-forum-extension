@@ -1,5 +1,7 @@
 <% if current_reader && post.editable_by?(current_reader) %>
-  <% if post.editable_interval %>
+  <% if post.editable_until_reply? %>
+    <%= t('forum_extension.until_someone_replies') %>
+  <% elsif post.editable_interval %>
     <%= t('forum_extension.time_remaining_to_edit', time: distance_of_time_in_words(post.still_editable_for)) %>
   <% end %>
   <%= link_to t('forum_extension.edit_your_post'), radiant_forum.edit_post_path(post), class: 'remote', id: "revise_post_#{post.id}" %>

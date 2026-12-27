@@ -119,13 +119,18 @@ module RadiantForum
     end
 
     def require_authority
-      refuse_change unless current_reader.is_moderator?(@post) || @post.editable_by?(current_reader)
+      refuse_change(why_not) unless current_reader.is_moderator?(@post) || @post.editable_by?(current_reader)
     end
 
     def require_authority_to_delete
       return if @post.deletable_by?(current_reader)
 
-      refuse_change(@post.editable_by?(current_reader) ? "forum_extension.topic_answered" : "forum_extension.sorry_cannot_edit")
+      refuse_change(@post.editable_by?(current_reader) ? "forum_extension.topic_answered" : why_not)
+    end
+
+    def why_not
+      mine = @post.reader_id == current_reader.id
+      mine && @post.editable_until_reply? ? "forum_extension.post_replied_to" : "forum_extension.sorry_cannot_edit"
     end
 
     def refuse_change(reason = "forum_extension.sorry_cannot_edit")

@@ -10,6 +10,7 @@ module RadiantForum
       "forum.cache_duration" => { default: 60, type: :integer, units: "minutes" },
       "forum.toolbar?" => { default: true },
       "forum.editable_period" => { type: :integer, default: 30, units: "minutes" },
+      "forum.editable_until_reply?" => { default: false },
       "forum.offer_rss?" => { default: false },
       "forum.allow_page_comments?" => { default: true },
       "forum.allow_attachments?" => { default: true },
@@ -24,9 +25,9 @@ module RadiantForum
     }.freeze
 
     # On the reader's settings page, in this order, as before.
-    SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period forum.allow_page_comments?
-               forum.commentable_period forum.allow_attachments? forum.offer_rss? forum.attachment.content_types
-               forum.attachment.max_size].freeze
+    SHOWN = %w[forum.name forum.public? forum.cached? forum.layout forum.toolbar? forum.editable_period
+               forum.editable_until_reply? forum.allow_page_comments? forum.commentable_period forum.allow_attachments?
+               forum.offer_rss? forum.attachment.content_types forum.attachment.max_size].freeze
 
     module_function
 

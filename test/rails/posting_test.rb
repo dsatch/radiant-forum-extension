@@ -182,6 +182,31 @@ class PostingTest < ActionDispatch::IntegrationTest
     assert_not Topic.exists?(made.id)
   end
 
+  test "a post can be changed until someone replies, then only by an administrator" do
+    settings("forum.editable_until_reply?" => "true")
+    mine = reply(@topic, "my words", at: 1.day.ago)
+    sign_in author
+    get "/forum/topics/#{@topic.id}"
+    assert_match "Until someone replies, you can", response.body
+    assert_no_match(/left to/, response.body)
+    patch "/forum/posts/#{mine.id}", params: { post: { body: "better words" } }
+    assert_equal "better words", mine.reload.body
+
+    reply(@topic, "an answer").update_columns(reader_id: reader("Another").id)
+    get "/forum/topics/#{@topic.id}"
+    assert_select "a[href='/forum/posts/#{mine.id}/edit']", 0
+    [-> { get "/forum/posts/#{mine.id}/edit" }, -> { patch "/forum/posts/#{mine.id}", params: { post: { body: "too late" } } }, -> { delete "/forum/posts/#{mine.id}" }].each do |attempt|
+      attempt.call
+      assert_response :forbidden
+      assert_match "someone has replied", response.body
+    end
+    assert_equal "better words", mine.reload.body
+
+    sign_in reader("Admin", user: user("boss", admin: true))
+    patch "/forum/posts/#{mine.id}", params: { post: { body: "put right" } }
+    assert_equal "put right", mine.reload.body
+  end
+
   test "nobody else's posts can be changed or deleted" do
     mine = reply(@topic, "my words")
     sign_in reader("Another")

@@ -50,6 +50,7 @@ en:
       cached?: Forum pages cached?
       commentable_period: Pages commentable for
       editable_period: Posts editable for
+      editable_until_reply?: Posts editable until someone replies?
       layout: Forum layout
       name: Forum name
       offer_rss?: Show RSS links
@@ -225,6 +226,8 @@ en:
     to_reply: To reply
     top_topics: Top topics
     topic: topic
+    until_someone_replies: 'Until someone replies, you can '
+    post_replied_to: 'Sorry: someone has replied, so you can''t change or delete this post. Please ask an administrator.'
     topic_answered: 'Sorry: someone has replied, so you can''t delete this topic. Please ask an administrator.'
     topic_body: Opening message
     topic_empty: Topic empty!

@@ -99,6 +99,27 @@ class ModelsTest < ActiveSupport::TestCase
     assert post.editable_by?(author), "no limit when it's blank"
   end
 
+  test "editable until someone replies" do
+    settings("forum.editable_until_reply?" => "true", "forum.editable_period" => "30")
+    made = topic
+    first = made.first_post
+    first.update_columns(created_at: 1.year.ago)
+    assert first.editable_by?(author), "however old"
+    more = reply(made, "and another thing")
+    assert first.reload.editable_by?(author), "their own doesn't count"
+    answer = reply(made, "an answer")
+    answer.update_columns(reader_id: reader("Another").id)
+    assert_not first.reload.editable_by?(author)
+    assert_not more.reload.editable_by?(author), "every post before it"
+    assert answer.reload.editable_by?(answer.reader)
+    answer.update_columns(created_at: more.created_at)
+    assert_not more.reload.editable_by?(author), "in the same second"
+    answer.update_columns(reader_id: nil)
+    assert_not first.reload.editable_by?(author), "someone since deleted"
+    answer.destroy
+    assert first.reload.editable_by?(author), "the reply is gone"
+  end
+
   test "an editor post is cleaned as it's saved, and must say something" do
     post = topic.first_post
     post.update!(body: "<p>x<script>alert(1)</script></p>", formatted: true)

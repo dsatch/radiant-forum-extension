@@ -51,9 +51,12 @@ module RadiantForum
     def page_when_paginated = holder&.page_for(self)
     def dom_id = "post_#{id}"
 
-    # nil when there's no limit.
-    def editable_interval = Settings.number("forum.editable_period")&.minutes
-    def still_editable? = editable_interval.nil? || created_at > editable_interval.ago
+    # With forum.editable_until_reply? on, its writer can change it until
+    # someone else posts after it, however long that is (Dean, 27 December
+    # 2026). Otherwise they have the editable period: nil when there's no limit.
+    def editable_until_reply? = Settings.on?("forum.editable_until_reply?")
+    def editable_interval = (Settings.number("forum.editable_period")&.minutes unless editable_until_reply?)
+    def still_editable? = editable_until_reply? ? !replied_to? : (editable_interval.nil? || created_at > editable_interval.ago)
     def still_editable_for = editable_interval && still_editable? ? created_at + editable_interval - Time.current : 0
     def editable_by?(reader = nil) = !reader.nil? && reader.id == reader_id && still_editable?
 
@@ -64,6 +67,14 @@ module RadiantForum
       return false if reader.nil?
 
       reader.is_moderator?(self) || (editable_by?(reader) && !answered?)
+    end
+
+    # Whether anyone else has posted after it, in its topic or on its page.
+    def replied_to?
+      return false if holder.nil? || new_record?
+
+      others = holder.posts.where("posts.reader_id IS NULL OR posts.reader_id <> ?", reader_id)
+      others.where("posts.created_at > :at OR (posts.created_at = :at AND posts.id > :id)", at: created_at, id:).exists?
     end
 
     def answered? = !comment? && first? && !!topic&.has_replies?

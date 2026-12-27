@@ -133,6 +133,8 @@ Files can only be opened by people who can see the post they're attached to.
 
 **You can change your own post for a short time,** usually 30 minutes. While you can, it says how long you have left, with links to **edit your post** or **delete it**. When you change a topic's opening message you can also change its title and category.
 
+**Some forums let you change it until someone replies,** however long that takes. It says so beside the post. Once anyone else has posted after yours, only an administrator can change it. Adding another post yourself doesn't count as a reply.
+
 **Deleting can't be undone.** You'll be asked to confirm it. Deleting your topic's opening message deletes the topic, so you can only do that while nobody has replied. Once someone has, the **delete it** link goes.
 
 After that, or once your time is up, ask an administrator.
@@ -174,7 +176,7 @@ New comments close a while after a page is published, usually 7 days. The page t
 
 **A link says the page isn't public.** Sign in first, and you'll be taken there if you're in the right group.
 
-**I can't find the edit link.** The time for changing your post has run out. Ask an administrator.
+**I can't find the edit link.** The time for changing your post has run out, or someone has replied. Ask an administrator.
 
 **I can edit my topic, but not delete it.** Someone has replied. Ask an administrator.
 
@@ -278,6 +280,7 @@ They're under **Readers → Settings**, in the Forum settings section.
 | Forum layout | The Radiant layout its pages use |
 | Enable editing toolbar | The row of buttons. Off: messages are plain text. It needs the CKEditor extension. |
 | Posts editable for | How many minutes people can change their own posts. Blank for no limit. |
+| Posts editable until someone replies? | People can change their own post until someone else posts after it in the topic, or comments after it on the page. Then only an administrator can. While this is on, **Posts editable for** isn't used. |
 | Page comments allowed? | Off: no new comments on any page |
 | Pages commentable for | How many days after publishing a page takes comments. 0 for no limit. |
 | Posts have attachments? | Off: files can't be added, and those already attached aren't listed |
