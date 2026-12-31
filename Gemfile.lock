@@ -1,13 +1,13 @@
 GIT
   remote: https://github.com/dsatch/radiant-ck_editor_filter-extension.git
-  revision: 0e9712f0f729e8b95fa4cfb3c1ea8f93234cc268
+  revision: 6d544fb8ddfcd07353462b8f241ff75f32369ad0
   branch: rails8
   specs:
     radiant_ck_editor_filter (1.0.0.pre)
 
 GIT
   remote: https://github.com/dsatch/radiant-reader-extension.git
-  revision: 952bd016817c34d54a41818ea7230095a1f9ef70
+  revision: 26a8283bf74a7c9ba821dc71df69ece0c6cf7c0b
   branch: rails8
   specs:
     radiant_reader (4.0.0.alpha)
@@ -21,14 +21,14 @@ GIT
 
 GIT
   remote: https://github.com/dsatch/radiant-share-layouts-extension.git
-  revision: a5bc24485f88f4e8e4453b288b0ab6e26f8cbcc2
+  revision: 159259452cd8c558e8a0074f69dd7899095d8051
   branch: rails8
   specs:
     radiant_layouts (2.0.0.pre)
 
 GIT
   remote: https://github.com/radiant/radiant.git
-  revision: 52f772c173d6063637bf79ac2a784bc88aec81e9
+  revision: b029cb1488cd5cbd717dd98286e9f921561c7b91
   branch: rails8
   specs:
     radiant (1.1.4)
@@ -322,6 +322,8 @@ GEM
     stringex (2.8.6)
     thor (1.5.0)
     timeout (0.6.1)
+    trilogy (2.13.3)
+      bigdecimal
     tsort (0.2.0)
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
@@ -359,6 +361,7 @@ DEPENDENCIES
   radiant_reader!
   rake
   sqlite3 (>= 2.1)
+  trilogy
 
 CHECKSUMS
   RedCloth (4.3.4) sha256=5231b2fdd91a933915cba330e5fd1a74025e77b56f57b7404c7191ebf2812297
@@ -479,6 +482,7 @@ CHECKSUMS
   stringex (2.8.6) sha256=c7b382d2b2a47a1e1646f256df201c48d487d6296fbb289d76802f67f5e929c4
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
+  trilogy (2.13.3) sha256=02a2cfc1506b14dd8cf2d9956c157dcc534e157537baf384607a68f60fb10b7d
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   turbo-rails (2.0.23) sha256=ee0d90733aafff056cf51ff11e803d65e43cae258cc55f6492020ec1f9f9315f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b

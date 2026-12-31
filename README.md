@@ -151,7 +151,7 @@ Not kept: the old moderators, which had no table; the old email about new posts,
 
 ## Acknowledgements
 
-William Ross of spanner ltd wrote the original, based on Beast, the Ruby on Rails forum by Rick Olson and Josh Goebel. Benny Degezelle, Craig Ambrose and Robert Guthrie worked on it after that. Rails 8 version by Dean Satchell.
+William Ross of spanner ltd wrote the original, based on Beast, the Ruby on Rails forum by Rick Olson and Josh Goebel, whose licence says its "Ruby and JavaScript source are MIT/BSD licensed". Benny Degezelle, Craig Ambrose and Robert Guthrie worked on it after that. Rails 8 version by Dean Satchell.
 
 ## Licence
 
