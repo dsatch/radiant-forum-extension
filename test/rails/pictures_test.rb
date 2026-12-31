@@ -81,7 +81,8 @@ class PicturesTest < ActionDispatch::IntegrationTest
       made = attach(path)
       assert_equal ["IMG_3.heic", false], [made.filename, made.image?]
     end
-    assert_not Attachment.new(upload: upload(path), post: @topic.first_post).valid?
+    # Where others can be opened, this one is broken.
+    RadiantForum::Photo.stub(:reads_heic?, true) { assert_not Attachment.new(upload: upload(path), post: @topic.first_post).valid? }
   end
 
   test "pasting a picture into a post" do
