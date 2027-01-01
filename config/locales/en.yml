@@ -486,3 +486,18 @@ en:
       fields:
         number:
           label: "How many"
+  site_tags:
+    forum_topics_each:
+      name: "Each of the latest topics"
+      said: "of the forum's latest topics%{limit}"
+      place: "a forum topic"
+      fields: { limit: { label: "How many", said: ", up to %{value}" } }
+    group_latest_topics_each:
+      name: "Each of its latest topics"
+      said: "of the group's latest topics%{count}"
+      fields: { count: { label: "How many", said: ", up to %{value}" } }
+    group_if_topics: { name: "It has topics", said: "the group has forum topics", said_not: "the group has no forum topics" }
+    forum_topic_link: { name: "A link to the topic", said: "a link to the topic" }
+    forum_topic_name: { name: "The topic's name", said: "the topic's name" }
+    forum_topic_author: { name: "Who started it", said: "who started the topic" }
+    forum_topic_date: { name: "When it was started", said: "when the topic was started" }
