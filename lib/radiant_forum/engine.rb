@@ -1,4 +1,5 @@
 require "radiant/extension"
+require "radiant_forum/editor_forms"
 
 module RadiantForum
   # The forum as a Radiant extension (Rails engine): forums, their topics
@@ -56,6 +57,7 @@ module RadiantForum
       RadiantReader::Accounts.add_form_fields("forum_email_choice")
       Settings.register
       Regions.install
+      EditorForms.add
     end
   end
 end

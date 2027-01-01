@@ -476,3 +476,13 @@ en:
   # Radiant has the other units its settings use.
   units:
     pixels: pixels
+  # The page editor's form, in "Add from the site" (EditorForms).
+  site_forms:
+    latest_topics:
+      name: "Latest forum topics"
+      about: "What people are talking about, as a list of links"
+      said: "the latest %{number}"
+      note: "Topics a signed-out visitor couldn't see are left out."
+      fields:
+        number:
+          label: "How many"

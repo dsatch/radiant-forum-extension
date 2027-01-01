@@ -73,6 +73,8 @@ They're sent by Active Job, so a writer isn't kept waiting. Rails' own default q
 
 With the [CKEditor extension](https://github.com/dsatch/radiant-ck_editor_filter-extension) installed, posts are written in an editor with headings, lists, quotes, alignment, links, pictures and tables. Without it, or with `forum.toolbar?` off, they're written in a text box, in Textile with smilies, as before, now shown as emoji.
 
+The page editor's **Add from the site** menu has **Latest forum topics**, to list them on any page.
+
 What's shown is always cleaned: scripts, most styles and all Radius tags are removed.
 
 ## Settings
